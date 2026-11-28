@@ -8,10 +8,10 @@
 #include <string_view>
 #include <vector>
 
-#include "flags.hpp"
+#include "common/flags.hpp"
 #include "keymod.hpp"
-#include "logging.hpp"
-#include "number.hpp"
+#include "common/logging.hpp"
+#include "common/number.hpp"
 
 #include "kern.hpp"
 

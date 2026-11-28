@@ -31,7 +31,7 @@
 //                    sum is above it: for comparing structures failing badly
 //   --fast           faster computations whose results may differ from those of TestU01 in rounding (the
 //                    Anderson-Darling statistics of SampleProd and SampleMean summed on GPU)
-//   --pidfile F      write the process ID to the file F (see pidfile.hpp)
+//   --pidfile F      write the process ID to the file F (see common/pidfile.hpp)
 //
 // testu01_stest --score=M[,M...] [--seed --tests --scale --keylist --streams --offset --deadline ...]
 // : the score mode for searches. For every structure of stdin (one per line), the tests
@@ -74,13 +74,13 @@
 #include <vector>
 
 #include "arx.hpp"
-#include "flags.hpp"
-#include "gpu_runtime.hpp"
+#include "common/flags.hpp"
+#include "common/gpu_runtime.hpp"
 #include "keymod.hpp"
-#include "logging.hpp"
-#include "number.hpp"
-#include "pidfile.hpp"
-#include "signal.hpp"
+#include "common/logging.hpp"
+#include "common/number.hpp"
+#include "common/pidfile.hpp"
+#include "common/signal.hpp"
 #include "testu01_gpu.hpp"
 
 ABSL_FLAG(uint32_t, seed, 1, "the key is that of melty2_init(N, 0, 0, 0), modified by MELTY2_KEYMOD");
@@ -93,7 +93,7 @@ ABSL_FLAG(std::string, streams, "-", "test the interleaved outputs of 2^b stream
 ABSL_FLAG(uint64_t, memory, 2048, "the device memory of the large tests in MiB");
 ABSL_FLAG(bool, log_sum, false, "(the score modes) the score is the sum of log(1 + z) of the largest z-scores");
 ABSL_FLAG(bool, fast, false, "faster computations whose results may differ from those of TestU01 in rounding");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 ABSL_FLAG(std::string, score, "", "the score mode for the steps M[,M...]");
 ABSL_FLAG(std::string, plan, "", "the score mode of the stages of the file");
 ABSL_FLAG(int, deadline, 12, "(the score modes) the deadline of arx::keys_propagated_by");

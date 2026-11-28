@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// GPU implementation (HIP or CUDA, see gpu_runtime.hpp) of metric::bias_per_key() in metric.hpp.
+// GPU implementation (HIP or CUDA, see common/gpu_runtime.hpp) of metric::bias_per_key() in metric.hpp.
 //
 // The structure is interpreted on the device: ops are packed into constant memory, and each thread
 // traces kPairs counter pairs. Histograms of up to kMaxGroup depths at a time are accumulated in shared memory,
@@ -10,8 +10,8 @@
 #include <algorithm>
 #include <cstring>
 
-#include "gpu_runtime.hpp"
-#include "logging.hpp"
+#include "common/gpu_runtime.hpp"
+#include "common/logging.hpp"
 #include "metric.hpp"
 
 namespace metric {

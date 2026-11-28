@@ -17,7 +17,7 @@ Options:
 * `MELTY2_SEARCH_CPU` (ON): the tools with the CPU metric, `check` and `state`.
 * `MELTY2_SEARCH_GPU` (OFF): the tools with the GPU metric.
 * `MELTY2_SEARCH_STEST` (OFF): `testu01_stest`, with an installed [testu01_gpu](../testu01_gpu) (found by `find_package`, e.g. with `CMAKE_PREFIX_PATH`), or else `../testu01_gpu` built along with its options (`TestU01_ROOT` for the prefix of TestU01, and `TESTU01_GPU_HOST_FLAGS=-march=native` for the SIMD of the host in LinearComp).
-* `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([gpu_runtime.hpp](gpu_runtime.hpp)), and `../testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
+* `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([common/gpu_runtime.hpp](common/gpu_runtime.hpp)), and `../testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
 * `MELTY2_SEARCH_NATIVE` (ON): `-march=native` for the code of the CPU (not the GPU code).
 * `CMAKE_HIP_ARCHITECTURES` (gfx1030): the GPU architectures of the HIP code.
 * `CMAKE_CUDA_ARCHITECTURES` (native, the GPUs of the build machine): the GPU architectures of the CUDA code.
@@ -39,7 +39,7 @@ The kernel of melty2 1.0 is `arx::kMelty2` in [arx.hpp](arx.hpp), and `build/che
 
 The tools take the required arguments as positional arguments, and the optional ones as flags: those of C++ by [abseil's flags](https://abseil.io/docs/cpp/guides/flags) (`--name=value` or `--name value`; a boolean flag `--name`, or `--noname`; `--help` lists them; no short forms, and flags and positional arguments in any order, `--` ending the flags); those of Python by `argparse`.
 
-The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or SIGTERM (a structure or key of `rank`, `weakkeys`, `state` and `testu01_stest`, an iteration of `sa`), exiting with the status 3, and a second one quits at once ([signal.hpp](signal.hpp): a thread waits for the signals, and the tools poll a flag); the results printed so far are kept, a structure of the score modes stopped midway printing no line.
+The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or SIGTERM (a structure or key of `rank`, `weakkeys`, `state` and `testu01_stest`, an iteration of `sa`), exiting with the status 3, and a second one quits at once ([common/signal.hpp](common/signal.hpp): a thread waits for the signals, and the tools poll a flag); the results printed so far are kept, a structure of the score modes stopped midway printing no line.
 
 * `prof [--seed=N] [--weak_words=N] [--pidfile=F] structure mlo mhi nkeys n`
 

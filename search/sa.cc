@@ -7,7 +7,7 @@
 //   --keyset N          0: the keys above (default); 1: also keys with sparse v[4] and v[5]
 //   --objective N       0: the sum below (default); 1: the last biased depth first (see below)
 //   --checkpoint F      save the state to the file F, and resume from it if it exists (see below)
-//   --pidfile F         write the process ID to the file F (see pidfile.hpp)
+//   --pidfile F         write the process ID to the file F (see common/pidfile.hpp)
 //   --subtract          also use subtractions (S ops): a move changes an addition, an xor or a
 //                       subtraction into one of the other two
 //   --reject_repeats      reject the structures repeating an addition, a subtraction or an xor (see
@@ -53,7 +53,7 @@
 // and the best structures with their objectives) is saved every 100 iterations and on SIGUSR1, by
 // writing a temporary file and renaming it. If the file exists at the start, the search resumes from
 // it, and continues exactly as without the interruption; the other arguments must be the same. On
-// SIGTERM or SIGINT (see signal.hpp), the search stops at the end of the iteration: the best structure so far is
+// SIGTERM or SIGINT (see common/signal.hpp), the search stops at the end of the iteration: the best structure so far is
 // logged, the state is saved (with a checkpoint file), and sa exits with the status 3; a second one quits at once.
 //
 // The defaults (16 keys, 2^20 pairs, weak_words = 6, keyset = 0) are those used to find the melty2
@@ -75,12 +75,12 @@
 #include <string>
 #include <string_view>
 
-#include "flags.hpp"
-#include "logging.hpp"
+#include "common/flags.hpp"
+#include "common/logging.hpp"
 #include "metric.hpp"
-#include "number.hpp"
-#include "pidfile.hpp"
-#include "signal.hpp"
+#include "common/number.hpp"
+#include "common/pidfile.hpp"
+#include "common/signal.hpp"
 
 ABSL_FLAG(int, nkeys, 16, "number of keys");
 ABSL_FLAG(int, pairs, 1 << 20, "counter pairs per key and delta");
@@ -88,7 +88,7 @@ ABSL_FLAG(int, weak_words, 6, "words given a zero or a rotation relation in the 
 ABSL_FLAG(int, keyset, 0, "0: the keys of metric::random_keys; 1: also keys with sparse v[4] and v[5]");
 ABSL_FLAG(int, objective, 0, "0: the sum of the biases; 1: the last biased depth first");
 ABSL_FLAG(std::string, checkpoint, "", "save the state to this file, and resume from it if it exists");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 ABSL_FLAG(bool, subtract, false, "also use subtractions (S ops)");
 ABSL_FLAG(bool, reject_repeats, false, "reject the structures repeating an addition, a subtraction or an xor");
 ABSL_FLAG(bool, common_seeds, false, "compare a candidate with the current structure at the same seed");
@@ -411,7 +411,7 @@ int run(int argc, char **argv) {
                 fb = fc;
             }
         }
-        // SIGUSR1: save the checkpoint; SIGINT or SIGTERM: save it and exit (see signal.hpp)
+        // SIGUSR1: save the checkpoint; SIGINT or SIGTERM: save it and exit (see common/signal.hpp)
         const bool usr1 = signals::take(SIGUSR1), stop = signals::stop_requested();
         if ((it + 1) % 100 == 0 || usr1 || stop) {
             LOG(INFO) << std::format("it={} cur={:.2f} best={:.2f} {}", it + 1, fc, fb, arx::to_string(best));

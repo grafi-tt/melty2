@@ -18,7 +18,7 @@
 #include <string_view>
 #include <vector>
 
-#include "number.hpp"
+#include "common/number.hpp"
 
 namespace arx {
 

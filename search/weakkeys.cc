@@ -3,7 +3,7 @@
 // weakkeys [flags] "structure" mlo mhi n list : differential bias of structured keys.
 //   --nbase N        number of base keys (default 2)
 //   --dump FILE      file to write the bias of every key at every depth
-//   --pidfile F      write the process ID to the file F (see pidfile.hpp)
+//   --pidfile F      write the process ID to the file F (see common/pidfile.hpp)
 //
 // Every line of the list file is a key modification spec (see keymod.hpp), applied to the keys of the
 // seeds 1..nbase. 64 keys of the seeds 1000..1063 are the control. For every depth, the control
@@ -20,17 +20,17 @@
 #include <string>
 #include <string_view>
 
-#include "flags.hpp"
+#include "common/flags.hpp"
 #include "keymod.hpp"
-#include "logging.hpp"
+#include "common/logging.hpp"
 #include "metric.hpp"
-#include "number.hpp"
-#include "pidfile.hpp"
-#include "signal.hpp"
+#include "common/number.hpp"
+#include "common/pidfile.hpp"
+#include "common/signal.hpp"
 
 ABSL_FLAG(int, nbase, 2, "number of base keys");
 ABSL_FLAG(std::string, dump, "", "file to write the bias of every key at every depth");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 
 namespace {
 

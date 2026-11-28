@@ -6,7 +6,7 @@
 #   MELTY2_SEARCH_STEST   build/testu01_stest by the library testu01_gpu: an installed one (find_package; of the same
 #                         backend), or else ../testu01_gpu built along (with its options: TestU01_ROOT,
 #                         TESTU01_GPU_HOST_FLAGS; its backend is that of the search) (OFF)
-#   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see gpu_runtime.hpp); default: HIP if a HIP
+#   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
 #   CMAKE_HIP_ARCHITECTURES   (HIP) the GPU architectures of the HIP code (default gfx1030)
@@ -79,15 +79,15 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
 set(root ${CMAKE_CURRENT_SOURCE_DIR}/..)
 find_package(absl REQUIRED)
-# the logging, the flags and the signals of the tools (logging.hpp, flags.hpp, signal.hpp)
+# the logging, the flags and the signals of the tools (common/: logging.hpp, flags.hpp, signal.hpp)
 set(absl_libs absl::log absl::check absl::log_initialize absl::log_globals absl::flags absl::flags_parse
                absl::flags_usage)
 set(cpu_flags $<$<BOOL:${MELTY2_SEARCH_NATIVE}>:-march=native>)
 # the warnings of the GPU code (nvcc passes those of the host compiler by -Xcompiler)
 set(gpu_warnings $<$<COMPILE_LANGUAGE:HIP>:-Wall> $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-Wall>)
 
-# the CPU code common to the tools: melty2_init (C) and the signals (signal.cc); metric_common (which calls the metric) goes with each metric
-add_library(melty2_search_common STATIC ${root}/src/melty2_init.c signal.cc)
+# the CPU code common to the tools: melty2_init (C) and the signals (common/signal.cc); metric_common (which calls the metric) goes with each metric
+add_library(melty2_search_common STATIC ${root}/src/melty2_init.c common/signal.cc)
 target_include_directories(melty2_search_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${root}/include)
 target_link_libraries(melty2_search_common PUBLIC ${absl_libs})
 target_compile_options(melty2_search_common PRIVATE ${cpu_flags})

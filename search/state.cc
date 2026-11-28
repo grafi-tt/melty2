@@ -41,10 +41,10 @@
 
 #include "arx.hpp"
 #include "keymod.hpp"
-#include "flags.hpp"
-#include "logging.hpp"
-#include "number.hpp"
-#include "signal.hpp"
+#include "common/flags.hpp"
+#include "common/logging.hpp"
+#include "common/number.hpp"
+#include "common/signal.hpp"
 
 ABSL_FLAG(int, ops, 12, "the number of ops of the head");
 ABSL_FLAG(std::vector<std::string>, words, (std::vector<std::string>{"0", "1", "2", "3"}), "the words of the state, comma-separated");

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// The watcher thread of the signals (see signal.hpp).
-#include "signal.hpp"
+// The watcher thread of the signals (see common/signal.hpp).
+#include "common/signal.hpp"
 
 #include <pthread.h>
 
@@ -15,7 +15,7 @@
 #include <thread>
 #include <utility>
 
-#include "logging.hpp"
+#include "common/logging.hpp"
 
 namespace signals {
 

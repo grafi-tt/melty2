@@ -5,21 +5,21 @@
 // maximum bias is clearly above the noise.
 //   --seed N            seed of the keys and the counters (default 1)
 //   --weak_words N      words given a zero or a rotation relation in the weak keys (default 0, none)
-//   --pidfile F         write the process ID to the file F (see pidfile.hpp)
+//   --pidfile F         write the process ID to the file F (see common/pidfile.hpp)
 #include <format>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
 
-#include "flags.hpp"
-#include "logging.hpp"
+#include "common/flags.hpp"
+#include "common/logging.hpp"
 #include "metric.hpp"
-#include "number.hpp"
-#include "pidfile.hpp"
+#include "common/number.hpp"
+#include "common/pidfile.hpp"
 
 ABSL_FLAG(uint64_t, seed, 1, "seed of the keys and the counters");
 ABSL_FLAG(int, weak_words, 0, "words given a zero or a rotation relation in the weak keys (0: none)");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 
 namespace {
 
