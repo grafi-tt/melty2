@@ -25,7 +25,7 @@ if [ ! -f "$d/kern.hpp" ] || [ "$here/mkkern.py" -nt "$d/kern.hpp" ]; then
     mv "$d/kern.hpp.tmp.$$" "$d/kern.hpp"
 fi
 stale=0
-for f in "$here/$tool.cc" "$here/../keymod.hpp" "$here/../arx.hpp" "$here/../common/number.hpp" "$here/../common/logging.hpp" "$here/../common/flags.hpp" \
+for f in "$here/$tool.cc" "$here/../keymod.hpp" "$here/../arx.hpp" "$here/../common/number.hpp" "$here/../common/logging.hpp" "$here/../common/flags.hpp" "$here/../common/flags.cc" \
          "$d/kern.hpp"; do
     [ "$f" -nt "$d/$tool" ] && stale=1
 done
@@ -37,7 +37,7 @@ if [ ! -x "$d/$tool" ] || [ $stale = 1 ]; then
     absl_libs=${ABSL_LIBS-$(pkg-config --libs $absl)}
     ${CC:-cc} -std=c99 -O3 -march=native ${CFLAGS} -I"$root/include" -c "$root/src/melty2_init.c" -o "$d/melty2_init.o.$$"
     if ! ${CXX:-c++} -std=c++20 -O3 -march=native ${CXXFLAGS} $absl_cflags -I"$d" -I"$here/.." -I"$root/include" \
-        -o "$d/$tool.tmp.$$" "$here/$tool.cc" -x none "$d/melty2_init.o.$$" ${LDFLAGS} $libs $absl_libs; then
+        -o "$d/$tool.tmp.$$" "$here/$tool.cc" "$here/../common/flags.cc" -x none "$d/melty2_init.o.$$" ${LDFLAGS} $libs $absl_libs; then
         rm -f "$d/melty2_init.o.$$"
         exit 1
     fi

@@ -8,30 +8,14 @@
 // "--" ends the flags. usage() prints the usage message and exits with 1, for wrong arguments.
 #pragma once
 
-#include <cstdlib>
-#include <format>
-#include <iostream>
 #include <string_view>
 #include <vector>
 
+// (for ABSL_FLAG and absl::GetFlag in the tools)
 #include "absl/flags/flag.h"
-#include "absl/flags/parse.h"
-#include "absl/flags/usage.h"
-#include "absl/flags/usage_config.h"
 
 // the positional arguments of the command line, after its flags are parsed; usage is "tool [flags] args...: what"
-inline std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage) {
-    absl::SetProgramUsageMessage(usage);
-    // --help lists the flags of the tools (by default only those of a file named as the program, e.g. sa_cpu.cc),
-    // not those of abseil (--helpfull)
-    absl::FlagsUsageConfig config;
-    config.contains_help_flags = config.contains_helpshort_flags = [](std::string_view file) { return file.find("absl/") == file.npos; };
-    absl::SetFlagsUsageConfig(config);
-    const std::vector<char *> args = absl::ParseCommandLine(argc, argv);
-    return {args.begin() + 1, args.end()};
-}
+std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage);
 
-[[noreturn]] inline void usage() {
-    std::cerr << std::format("usage: {}\n(--help for the flags)\n", absl::ProgramUsageMessage());
-    std::exit(1);
-}
+// the usage message to stderr, and exit with 1
+[[noreturn]] void usage();

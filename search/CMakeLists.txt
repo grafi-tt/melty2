@@ -86,8 +86,8 @@ set(cpu_flags $<$<BOOL:${MELTY2_SEARCH_NATIVE}>:-march=native>)
 # the warnings of the GPU code (nvcc passes those of the host compiler by -Xcompiler)
 set(gpu_warnings $<$<COMPILE_LANGUAGE:HIP>:-Wall> $<$<COMPILE_LANGUAGE:CUDA>:-Xcompiler=-Wall>)
 
-# the CPU code common to the tools: melty2_init (C) and the signals (common/signal.cc); metric_common (which calls the metric) goes with each metric
-add_library(melty2_search_common STATIC ${root}/src/melty2_init.c common/signal.cc)
+# the CPU code common to the tools: melty2_init (C), the flags (common/flags.cc) and the signals (common/signal.cc); metric_common (which calls the metric) goes with each metric
+add_library(melty2_search_common STATIC ${root}/src/melty2_init.c common/flags.cc common/signal.cc)
 target_include_directories(melty2_search_common PUBLIC ${CMAKE_CURRENT_SOURCE_DIR} ${root}/include)
 target_link_libraries(melty2_search_common PUBLIC ${absl_libs})
 target_compile_options(melty2_search_common PRIVATE ${cpu_flags})
