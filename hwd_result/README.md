@@ -13,7 +13,7 @@ The 17-step kernel is detected by the weight-1 signatures in the default counter
 
 ```sh
 S="R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5"
-search/gen/run.sh gen "$S" M 1 SWAP | search/hwd/hwd32 1e14 --progress --low-pv=1e-20
+search/verify/run.sh gen "$S" M 1 SWAP | search/hwd/hwd32 1e14 --progress --low-pv=1e-20
 ```
 
 with M = 20 or 17, and SWAP = 0 (default counter order) or 1 (halves swapped).

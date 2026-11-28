@@ -24,7 +24,7 @@ A counter-based generator must make the outputs for nearby counters look unrelat
 
 The **margin** of a structure is its length minus the last depth whose maximum bias over keys is clearly above the noise. The bias decreases roughly by one or two orders of magnitude per step, so a resolution of 2^22 to 2^28 pairs per delta identifies the depth within about one step.
 
-The metric has a blind spot: the least significant bits of ARX outputs mix slowly (an addition has no carry into bit 0), which a bias of the top 8 bits of differences doesn't capture well. So the stream of the lower bits of the outputs is tested separately by PractRand (`search/gen/genlow.cc`).
+The metric has a blind spot: the least significant bits of ARX outputs mix slowly (an addition has no carry into bit 0), which a bias of the top 8 bits of differences doesn't capture well. So the stream of the lower bits of the outputs is tested separately by PractRand (`search/verify/genlow.cc`).
 
 ## Valid structures
 
@@ -64,7 +64,7 @@ The finalists were evaluated in the following order, as each stage is more expen
 4. **Pairs of keys sharing words**: PractRand on the xor, the interleaving and the difference of two streams whose keys share some words (`genpair`), as related keys appear when parts of seeds are shared.
 5. **Output tests**: PractRand up to 64GB, including structured keys, a subset of BigCrush for structured keys (`bcsub`), full BigCrush, and the Hamming-weight dependency test.
 
-Both counter orders are tested everywhere, as the lower and the upper word of the counter are injected into different words. This matters: an earlier 20-step candidate failed the permutation test of BigCrush only with the swapped counter order, for some keys (`search/gen/fperm.cc` reproduces the statistic quickly).
+Both counter orders are tested everywhere, as the lower and the upper word of the counter are injected into different words. This matters: an earlier 20-step candidate failed the permutation test of BigCrush only with the swapped counter order, for some keys (`search/verify/fperm.cc` reproduces the statistic quickly).
 
 ## Results
 

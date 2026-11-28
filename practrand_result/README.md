@@ -19,7 +19,7 @@ The tools are in [search/](../search). The outputs were made by
 
 ```sh
 S="R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5"
-MELTY2_KEYMOD=MOD search/gen/run.sh gen "$S" 20 SEED SWAP | RNG_test stdin32 -tlmax 64GB -tlfail
+MELTY2_KEYMOD=MOD search/verify/run.sh gen "$S" 20 SEED SWAP | RNG_test stdin32 -tlmax 64GB -tlfail
 ```
 
 with MOD = `''`, `0=z` or `4=o` (see [search/keymod.h](../search/keymod.h)), and SWAP = 0 (default counter order) or 1 (halves swapped).

@@ -22,7 +22,7 @@ Options:
 * `CMAKE_HIP_ARCHITECTURES` (gfx1030): the GPU architectures of the HIP code.
 * `CMAKE_CUDA_ARCHITECTURES` (native, the GPUs of the build machine): the GPU architectures of the CUDA code.
 
-The tools are written in C++20, and the GPU metric in HIP or CUDA (C++20 as well), as they log by [abseil](https://abseil.io/docs/cpp/guides/logging) (`LOG` and `CHECK` to stderr; the results go to stdout), whose installed package (`find_package(absl)`, e.g. `dev-cpp/abseil-cpp`) is required and is built in C++20 on current systems; `gen/run.sh` finds it by `pkg-config`. `melty2_init.c` of the library is compiled as C, and so is `hwd/prngs_hwd.c`, which is included into `hwd.c`. The GPU metric is about 50 times faster than the single-threaded CPU one (Radeon RX 6800 vs a core of Ryzen 9 9950X). The CPU and GPU tools compute the same statistic, but use different random counters, so they agree only statistically.
+The tools are written in C++20, and the GPU metric in HIP or CUDA (C++20 as well), as they log by [abseil](https://abseil.io/docs/cpp/guides/logging) (`LOG` and `CHECK` to stderr; the results go to stdout), whose installed package (`find_package(absl)`, e.g. `dev-cpp/abseil-cpp`) is required and is built in C++20 on current systems; `verify/run.sh` finds it by `pkg-config`. `melty2_init.c` of the library is compiled as C, and so is `hwd/prngs_hwd.c`, which is included into `hwd.c`. The GPU metric is about 50 times faster than the single-threaded CPU one (Radeon RX 6800 vs a core of Ryzen 9 9950X). The CPU and GPU tools compute the same statistic, but use different random counters, so they agree only statistically.
 
 ## Structures
 
@@ -75,9 +75,9 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
   The statistical margins of a structure by `testu01_stest`, per group of keys with a target margin: by default the normal keys (3), the weak-key classes of probability 2^-32 (3), about 2^-48 (2, a sample of the kinds of `weak/gen_weak.py weak48`) and 2^-64 (1), and counter streams of several keys (3). A key fails at `M` steps if a p-value is below 1e-6 or 3 are outside [0.001, 0.999], or a test fails completely (e.g. runs out of its counters), or it has no result; the margin is the number of steps passing beyond the largest failing `M`. By default each group is tested only at `L - target` (a verdict); `--scan` finds the exact margins. A group file (lines `name target spec spec ...`) can take e.g. all 570 classes of `weak/gen_weak.py weak48`. The tests are by default SimpPoker, CouponCollector, Gap, MaxOft, CollisionOver, BirthdaySpacings and Fourier3 at the samples of BigCrush, and Permutation and Run at 4 times the samples, as their biases depend on the counter range. A test left out of the objective tends to get worse, so the objective should take every test, step count and stream setting judged. See `sa_stat.py --help`.
 
-* `gen/run.sh TOOL structure M args...`
+* `verify/run.sh TOOL structure M args...`
 
-  Builds `TOOL` with the first `M` ops of the structure compiled in (cached in `build/gen/`, and rebuilt when the source is updated), and runs it with `args...`. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
+  Builds `TOOL` with the first `M` ops of the structure compiled in (cached in `build/verify/`, and rebuilt when the source is updated), and runs it with `args...`. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
 
   * `gen seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand.
   * `genlow [--shift=N] seed swap nbits`: the lower `nbits` bits of the outputs (after `>> shift`), packed.
@@ -96,5 +96,5 @@ cmake -B build -DMELTY2_SEARCH_GPU=ON && cmake --build build
 build/check
 build/prof_gpu "$(sed -n 's/^gr10_4: //p' candidates.txt)" 10 20 16 4194304
 build/weakkeys_gpu --nbase=8 "$(sed -n 's/^gr10_4: //p' candidates.txt)" 15 20 4194304 weak/weak32.lst
-MELTY2_KEYMOD='4=z,5=z' gen/run.sh gen "$(sed -n 's/^gr10_4: //p' candidates.txt)" 20 1 0 | RNG_test stdin32 -tlmax 64GB
+MELTY2_KEYMOD='4=z,5=z' verify/run.sh gen "$(sed -n 's/^gr10_4: //p' candidates.txt)" 20 1 0 | RNG_test stdin32 -tlmax 64GB
 ```

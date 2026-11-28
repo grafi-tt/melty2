@@ -4,7 +4,7 @@
 block(k, c0, swp, out) computes the outputs for the LANES consecutive counters from c0 with the key k
 into out. The ops are unrolled into straight-line code, which compilers vectorize over the lanes. With
 swp, the upper and lower 32bit of the counter are swapped before the injection (the other counter
-order). kKernM is M, and kLanes is LANES. gen/run.sh compiles the tools in gen/ with the generated
+order). kKernM is M, and kLanes is LANES. verify/run.sh compiles the tools in verify/ with the generated
 kern.hpp.
 """
 import argparse
