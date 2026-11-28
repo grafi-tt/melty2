@@ -3,6 +3,7 @@
 
 #define melty2_rotl(x, s) ((x) << (s) | (x) >> (32 - (s)))
 
+/* the halves of the counter swapped, for melty2_bulkgen_swap32ctr (see src/CMakeLists.txt) */
 #ifdef MELTY2_INTERNAL_SWAP32_CTR
 #define MELTY2_INTERNAL_FST(a, b) (b)
 #define MELTY2_INTERNAL_SND(a, b) (a)

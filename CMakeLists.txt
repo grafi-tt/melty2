@@ -8,7 +8,6 @@ option(MELTY2_ENABLE_BIGCRUSH "Enable bigcrush targets" OFF)
 option(MELTY2_ENABLE_BENCHMARK "Enable the CPU benchmark target" OFF)
 set(MELTY2_GPU_TEST "" CACHE STRING "Build the GPU test by CUDA or HIP (empty to disable)")
 set(MELTY2_GPU_BENCHMARK "" CACHE STRING "Build the GPU benchmark by CUDA or HIP (empty to disable)")
-option(MELTY2_INTERNAL_SWAP32_CTR "Swap 32bits of counter for testing (internal use)" OFF)
 
 if(MELTY2_ENABLE_CPU_FEATURES)
   # Build cpu_featurs as static library
