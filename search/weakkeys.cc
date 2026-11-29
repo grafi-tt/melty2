@@ -32,6 +32,8 @@ ABSL_FLAG(int, nbase, 2, "number of base keys");
 ABSL_FLAG(std::string, dump, "", "file to write the bias of every key at every depth");
 ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 
+namespace melty2::search {
+
 namespace {
 
 constexpr int kControls = 64;
@@ -134,7 +136,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {

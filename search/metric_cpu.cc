@@ -6,7 +6,7 @@
 
 #include "metric.hpp"
 
-namespace metric {
+namespace melty2::search::metric {
 
 namespace {
 
@@ -89,4 +89,4 @@ std::vector<double> bias_per_key(const arx::Arx &a, int mlo, int mhi, const std:
     return per_key;
 }
 
-}  // namespace metric
+}  // namespace melty2::search::metric

@@ -7,6 +7,7 @@
 #include "melty2_internal_kernel.h"
 
 int main() {
+    using namespace melty2::search;
     const arx::Arx a = arx::parse(arx::kMelty2);
     uint64_t x = 1;
     const auto next = [&x] {

@@ -13,7 +13,7 @@
 #include <stdexcept>
 #include <string>
 
-namespace pidfile {
+namespace melty2::search::pidfile {
 
 inline std::string &path_() {
     static std::string path;
@@ -31,4 +31,4 @@ inline void write(const std::string &path) {
     std::atexit([] { unlink(path_().c_str()); });
 }
 
-}  // namespace pidfile
+}  // namespace melty2::search::pidfile

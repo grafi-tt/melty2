@@ -97,6 +97,8 @@ ABSL_FLAG(int, freeze, 0, "keep the first K ops of init, and move only the later
 ABSL_FLAG(int, key_deadline, 0, "reject the structures where a key word doesn't propagate into the other words by the first K ops (0: none)");
 ABSL_FLAG(bool, rotations_only, false, "change only the rotation amounts");
 
+namespace melty2::search {
+
 namespace {
 
 // the objective covers the last kW + 1 depths, L - kW to L
@@ -436,7 +438,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM, SIGUSR1});
     try {

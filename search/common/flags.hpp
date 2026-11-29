@@ -14,8 +14,12 @@
 // (for ABSL_FLAG and absl::GetFlag in the tools)
 #include "absl/flags/flag.h"
 
+namespace melty2::search {
+
 // the positional arguments of the command line, after its flags are parsed; usage is "tool [flags] args...: what"
 std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage);
 
 // the usage message to stderr, and exit with 1
 [[noreturn]] void usage();
+
+}  // namespace melty2::search

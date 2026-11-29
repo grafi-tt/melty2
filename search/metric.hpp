@@ -19,7 +19,7 @@
 
 #include "arx.hpp"
 
-namespace metric {
+namespace melty2::search::metric {
 
 using arx::Key;
 
@@ -66,4 +66,4 @@ class SplitMix64 {
     uint64_t state_;
 };
 
-}  // namespace metric
+}  // namespace melty2::search::metric

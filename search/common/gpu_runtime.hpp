@@ -30,7 +30,9 @@
 #define gpuMemcpyHostToDevice cudaMemcpyHostToDevice
 #define gpuMemcpyDeviceToHost cudaMemcpyDeviceToHost
 // the static shared memory of a block: 48 KiB in CUDA (more only as dynamic shared memory)
+namespace melty2::search {
 inline constexpr int kGpuStaticSharedBytes = 48 * 1024;
+}  // namespace melty2::search
 
 #else
 
@@ -56,7 +58,9 @@ inline constexpr int kGpuStaticSharedBytes = 48 * 1024;
 #define gpuMemcpyHostToDevice hipMemcpyHostToDevice
 #define gpuMemcpyDeviceToHost hipMemcpyDeviceToHost
 // the LDS of a block (64 KiB on the AMD GPUs)
+namespace melty2::search {
 inline constexpr int kGpuStaticSharedBytes = 64 * 1024;
+}  // namespace melty2::search
 
 #endif
 

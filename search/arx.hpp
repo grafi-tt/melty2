@@ -20,7 +20,7 @@
 
 #include "common/number.hpp"
 
-namespace arx {
+namespace melty2::search::arx {
 
 // the maximum number of ops (the GPU metric keeps the ops in a constant array of this size)
 inline constexpr int kMaxOps = 48;
@@ -213,4 +213,4 @@ inline constexpr std::string_view kMelty2Dev20 =
 inline constexpr std::string_view kMelty2Orig22 =
     "R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 0;R2 1 13;A3 2;R0 3 18;A0 2";
 
-}  // namespace arx
+}  // namespace melty2::search::arx

@@ -21,7 +21,7 @@
 #include <functional>
 #include <initializer_list>
 
-namespace signals {
+namespace melty2::search::signals {
 
 // the exit status of a tool stopped by a stop signal
 constexpr int kInterrupted = 3;
@@ -48,4 +48,4 @@ bool take(int sig);
 // the name of the signal, e.g. "SIGINT"
 const char *name(int sig);
 
-}  // namespace signals
+}  // namespace melty2::search::signals

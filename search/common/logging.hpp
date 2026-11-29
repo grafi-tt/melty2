@@ -13,7 +13,11 @@
 #include "absl/log/initialize.h"
 #include "absl/log/log.h"
 
+namespace melty2::search {
+
 inline void init_logging() {
     absl::InitializeLog();
     absl::SetStderrThreshold(absl::LogSeverityAtLeast::kInfo);
 }
+
+}  // namespace melty2::search

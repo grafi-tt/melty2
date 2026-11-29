@@ -54,6 +54,8 @@ ABSL_FLAG(uint64_t, seed, 1, "the seed of the counters");
 ABSL_FLAG(double, broken, 6, "the z above which a delta counts as broken");
 ABSL_FLAG(bool, verbose, false, "a line per key and delta");
 
+namespace melty2::search {
+
 namespace {
 
 constexpr int kDeltas = 64;
@@ -220,7 +222,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {

@@ -99,6 +99,8 @@ ABSL_FLAG(std::string, plan, "", "the score mode of the stages of the file");
 ABSL_FLAG(int, deadline, 12, "(the score modes) the deadline of arx::keys_propagated_by");
 ABSL_FLAG(bool, verbose, false, "(the score modes) a line per key, step count and counter order");
 
+namespace melty2::search {
+
 namespace {
 
 using testu01_gpu::Summary;
@@ -403,7 +405,10 @@ int run_main(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {

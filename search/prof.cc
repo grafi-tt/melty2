@@ -21,6 +21,8 @@ ABSL_FLAG(uint64_t, seed, 1, "seed of the keys and the counters");
 ABSL_FLAG(int, weak_words, 0, "words given a zero or a rotation relation in the weak keys (0: none)");
 ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 
+namespace melty2::search {
+
 namespace {
 
 int run(int argc, char **argv) {
@@ -45,7 +47,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);

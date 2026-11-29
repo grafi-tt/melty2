@@ -18,6 +18,8 @@
 
 #include "kern.hpp"
 
+namespace melty2::search {
+
 namespace {
 
 int run(int argc, char **argv) {
@@ -72,7 +74,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);

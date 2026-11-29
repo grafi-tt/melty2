@@ -15,7 +15,7 @@
 #include <system_error>
 #include <type_traits>
 
-namespace number {
+namespace melty2::search::number {
 
 template <typename T>
 std::optional<T> take(std::string_view &s, int base = 0) {
@@ -56,4 +56,4 @@ T parse(std::string_view s, int base = 0) {
     return *v;
 }
 
-}  // namespace number
+}  // namespace melty2::search::number

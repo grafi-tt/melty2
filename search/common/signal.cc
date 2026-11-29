@@ -17,7 +17,7 @@
 
 #include "common/logging.hpp"
 
-namespace signals {
+namespace melty2::search::signals {
 
 namespace {
 
@@ -119,4 +119,4 @@ const char *name(int sig) {
     }
 }
 
-}  // namespace signals
+}  // namespace melty2::search::signals

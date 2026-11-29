@@ -28,6 +28,8 @@ extern "C" {
 ABSL_FLAG(std::string, battery, "", "small, crush or big for the whole SmallCrush, Crush or BigCrush (default: the selected tests)");
 ABSL_FLAG(std::string, streams, "", "the interleaved outputs of 2^b streams \"ctr:b:c\" (b <= 12), as testu01_stest --streams");
 
+namespace melty2::search {
+
 namespace {
 
 // the generator state for next(), which TestU01 calls without arguments
@@ -126,7 +128,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);

@@ -23,7 +23,7 @@
 #include "melty2.h"
 #include "common/number.hpp"
 
-namespace keymod {
+namespace melty2::search::keymod {
 
 // Apply the spec to the key k in place; an empty one does nothing. Throws std::invalid_argument for an
 // invalid spec.
@@ -103,4 +103,4 @@ inline arx::Key seed_key(uint32_t seed) {
     return key;
 }
 
-}  // namespace keymod
+}  // namespace melty2::search::keymod

@@ -11,6 +11,8 @@
 #include "absl/flags/usage.h"
 #include "absl/flags/usage_config.h"
 
+namespace melty2::search {
+
 std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage) {
     absl::SetProgramUsageMessage(usage);
     // --help lists the flags of the tools (by default only those of a file named as the program, e.g. sa_cpu.cc),
@@ -26,3 +28,5 @@ void usage() {
     std::cerr << std::format("usage: {}\n(--help for the flags)\n", absl::ProgramUsageMessage());
     std::exit(1);
 }
+
+}  // namespace melty2::search

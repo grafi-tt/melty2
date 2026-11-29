@@ -4,7 +4,7 @@
 
 #include "metric.hpp"
 
-namespace metric {
+namespace melty2::search::metric {
 
 std::vector<Key> random_keys(int nk, uint64_t seed, int weak_words) {
     SplitMix64 next(seed * UINT64_C(0x2545f4914f6cdd1d) + 12345);
@@ -69,4 +69,4 @@ Profile profile(const arx::Arx &a, int mlo, int mhi, int nk, int n, uint64_t see
     return p;
 }
 
-}  // namespace metric
+}  // namespace melty2::search::metric

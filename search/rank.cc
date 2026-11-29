@@ -40,6 +40,8 @@ ABSL_FLAG(int, weak_words, 6, "words given a zero or a rotation relation in the 
 ABSL_FLAG(int, keyset, 1, "0: the keys of metric::random_keys; 1: also sparse v[4] and v[5]");
 ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
 
+namespace melty2::search {
+
 namespace {
 
 constexpr int kW = 10;
@@ -85,7 +87,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {

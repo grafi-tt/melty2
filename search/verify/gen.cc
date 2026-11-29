@@ -30,6 +30,8 @@
 ABSL_FLAG(std::string, shm, "",
           "the POSIX shared memory object (e.g. /melty2-hwd-1234) of the ring buffer to write to, instead of stdout");
 
+namespace melty2::search {
+
 namespace {
 
 // wait a little longer as spins grows: spinning first, then sched_yield, then sleeping 20us
@@ -95,7 +97,10 @@ int run(int argc, char **argv) {
 
 }  // namespace
 
+}  // namespace melty2::search
+
 int main(int argc, char **argv) {
+    using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);
