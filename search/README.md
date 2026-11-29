@@ -82,7 +82,7 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
   Builds `TOOL` with the first `M` ops of the structure compiled in (cached in `build/verify/`, and rebuilt when the source is updated), and runs it with `args...`. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
 
-  * `gen seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand.
+  * `gen [--shm=NAME] seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand, or to the ring buffer in the POSIX shared memory object `NAME` with `--shm` (for `hwd32`).
   * `genlow [--shift=N] seed swap nbits`: the lower `nbits` bits of the outputs (after `>> shift`), packed.
   * `genpair seed swap mask mode`: two streams of keys sharing the words in `mask`, combined by xor, interleaving or subtraction.
   * `fperm seed swap N r t`: the permutation test of `t`-tuples.
@@ -94,11 +94,11 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
 * `verify/hwd.sh structure M seed swap [options...]`
 
-  The Hamming-weight dependency test on the output stream of `gen`: `verify/run.sh gen structure M seed swap | build/hwd32 options...`, by default with `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes). `HWD32` gives another `hwd32`.
+  The Hamming-weight dependency test on the output stream of `gen`: `build/hwd32 options...` reads the stream of `verify/run.sh gen --shm=NAME structure M seed swap` from a ring buffer in POSIX shared memory ([verify/simple_shm_ringbuffer.h](verify/simple_shm_ringbuffer.h)), which is faster than a pipe (about 3.2 instead of 2.5 GB/s on a Ryzen 9 9950X), by default with `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes). `HWD32` gives another `hwd32`.
 
 * `verify/hwd/prngs_hwd.c`
 
-  The input of `hwd32` from stdin (32bit little-endian words), included by `hwd.c` (see `MELTY2_VERIFY_HWD`).
+  The input of `hwd32` from the shared memory, included by `hwd.c` (see `MELTY2_VERIFY_HWD`).
 
 ## Example
 
