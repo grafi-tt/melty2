@@ -78,7 +78,8 @@ inline Cost cost(const Arx &a) {
 // - additions and subtractions, e.g. "A3 4;A3 4" is v[3] += 2 * v[4] (losing the MSB of v[4]), and
 //   "A3 4;S3 4" does nothing;
 // - xors, e.g. "X3 4;X3 4" does nothing.
-// valid() doesn't reject them, so that the search reproduces the kernel of melty2 1.0; sa -R does.
+// valid() doesn't reject them, so that the search reproduces the 20-step kernel of the development
+// versions; sa --reject_repeats does.
 inline bool repeated(const Arx &a) {
     for (size_t j = 1; j < a.size(); ++j) {
         const Op &b = a[j];
@@ -116,7 +117,7 @@ inline bool keys_propagated_by(const Arx &a, int k) {
 // op, e.g. "A5 2" as the last op without any other use of v[5], just adds a constant of the key to the
 // output, and hardly takes part in the mixing; the outputs of two keys differing only in that word
 // differ by a constant. valid() doesn't reject such structures, as it would change the search
-// reproducing the kernel of melty2 1.0; sa -P does.
+// reproducing the 20-step kernel of the development versions; sa --propagate_keys does.
 inline bool keys_propagated(const Arx &a) { return keys_propagated_by(a, static_cast<int>(a.size()) - 1); }
 
 // Validity used by the search:

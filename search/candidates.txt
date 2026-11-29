@@ -1,10 +1,25 @@
-# Structures compared in the search (name: structure). See ../doc/kernel_search.md.
+# Structures compared in the search (name: structure). See ../doc/kernel_search.md, and
+# ../doc/searched_kernels/ for their C sources and verdicts.
 # The original 22-step kernel
 orig22: R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 0;R2 1 13;A3 2;R0 3 18;A0 2
-# 20 steps, 6 key words (gr10_4 is the kernel of melty2 1.0)
+# 20 steps, 6 key words (gr10_4 is the kernel of the development versions before melty2 0.1)
 gr10_4: R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5
 gr10_3: R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;R4 5 5;R2 4 29;A4 2;R1 4 27;A2 1;R3 2 26;A1 3;R1 4 17;A3 1;X3 0;A3 0;R0 3 20;X1 0;R4 1 29;X4 2
 # 17-step core with 5 key words (160bit key), and its 20-step extensions
 core17: R1 3 8;R2 1 30;X3 2;R4 3 2;A0 4;R2 0 12;A2 0;R1 2 5;R1 2 24;A3 1;R0 3 15;X2 3;R3 0 6;A2 0;R3 2 28;A3 2;X4 3
 e3_r1_1: R1 3 8;R2 1 30;X3 2;R4 3 2;A0 4;R2 0 12;A2 0;R1 2 5;R1 2 24;A3 1;R0 3 15;X2 3;R3 0 6;A2 0;R3 2 28;A3 2;X4 3;R3 1 28;A3 2;X4 3
 e3_r1_s102: R1 3 8;R2 1 30;X3 2;R4 3 2;A0 4;R2 0 12;A2 0;R1 2 5;R1 2 24;A3 1;R0 3 15;X2 3;R3 0 6;A2 0;R3 2 28;A3 2;X4 3;R0 3 21;A0 3;A4 0
+# 18 steps: by the differential metric, then tuned against the GPU tests of BigCrush
+s801: R1 0 5;A2 1;R3 2 10;A1 3;R5 1 13;A3 5;R2 3 22;R1 2 16;X4 2;A4 1;R3 4 10;A0 3;R1 0 20;R0 1 15;A1 0;R2 1 17;R1 2 25;A1 0
+or_s806: R1 0 7;A2 1;X3 2;R5 3 12;A5 3;R0 5 24;A0 5;X4 0;R1 4 16;A0 1;R3 0 10;A0 3;R2 0 11;R0 2 15;R2 0 2;R2 5 16;X2 4;A2 4
+s805: R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;X3 5;A2 3;R4 2 30;R1 4 17;A3 1;R3 4 26;A0 3;R1 0 12;R0 1 25;R3 0 24;R3 0 23;X0 3;A0 2
+s10b: R1 0 22;A2 1;R3 2 9;A1 3;R5 1 13;R3 5 29;A2 3;R4 2 30;R1 4 17;A3 1;R3 4 24;A0 3;R1 0 12;R0 1 8;R3 0 28;R3 0 23;X0 3;A0 2
+s805d: R1 0 5;A2 1;R3 2 23;A1 3;R5 1 13;X3 5;A2 3;R4 2 30;R1 4 17;A3 1;R3 4 26;A0 3;R1 0 12;R0 1 25;R3 0 24;R3 0 23;X0 3;A0 2
+s805s: R1 0 5;R2 1 7;R3 2 23;A1 3;R5 1 13;X3 5;A2 3;R4 2 18;R1 4 17;S3 1;R3 4 26;A0 3;R1 0 12;R0 1 25;R3 0 22;R3 0 25;X0 3;A0 2
+tx7: R1 0 11;A2 1;R3 2 5;A1 3;R4 1 18;A3 4;R5 3 16;S1 5;R2 1 10;A2 5;R0 2 18;A0 4;R1 0 12;R0 1 25;R3 0 24;R3 0 27;X0 3;A0 2
+# 19 steps (a7w is the kernel of melty2 0.1)
+u22v1: R1 0 27;A2 1;R3 2 24;A4 3;R5 4 30;A0 5;R2 0 16;A2 4;R1 2 10;A3 1;R3 5 18;A0 3;R1 0 14;A2 1;R3 2 8;A0 3;R3 1 30;R3 0 21;A3 2
+u22a: R1 3 7;A2 1;R3 2 26;A1 3;R4 1 20;S3 4;R5 3 16;S0 5;R0 3 30;S1 0;R2 0 26;S0 2;R3 0 15;S0 3;R1 0 19;A0 1;R0 2 24;R0 3 23;A0 1
+a7: R1 3 7;A2 1;R3 2 30;A1 3;R4 1 20;S3 4;R5 3 16;A0 5;R0 3 30;S1 0;R2 0 26;S0 2;R3 0 5;A0 3;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1
+a7w21: R1 3 21;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1
+a7w: R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1
