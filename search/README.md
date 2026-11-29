@@ -28,6 +28,8 @@ Options:
 
 The tools are written in C++20, and the GPU metric in HIP or CUDA (C++20 as well), as they log by [abseil](https://abseil.io/docs/cpp/guides/logging) (`LOG` and `CHECK` to stderr; the results go to stdout), whose installed package (`find_package(absl)`, e.g. `dev-cpp/abseil-cpp`) is required and is built in C++20 on current systems; `verify/run.sh` finds it by `pkg-config`. `melty2_init.c` of the library is compiled as C, and so is `verify/hwd/prngs_hwd.c`, which is included into `hwd.c`. The GPU metric is about 50 times faster than the single-threaded CPU one (Radeon RX 6800 vs a core of Ryzen 9 9950X). The CPU and GPU tools compute the same statistic, but use different random counters, so they agree only statistically.
 
+The tools are checked to build and run only on Ubuntu 26.04, and assume its compilers, CMake and Python (3.14, for the scripts and `verify/mkkern.py` of the build).
+
 ## Structures
 
 A structure is written as ops separated by `;`, after the counter injection `v0 ^= lo; v1 += hi; v2 ^= hi; v3 += lo`:

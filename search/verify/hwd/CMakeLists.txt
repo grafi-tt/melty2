@@ -15,7 +15,7 @@ FetchContent_Declare(hwd
   DOWNLOAD_NO_EXTRACT TRUE
 )
 FetchContent_MakeAvailable(hwd)
-find_package(Python3 3.6 REQUIRED COMPONENTS Interpreter)
+find_package(Python3 3.14 REQUIRED COMPONENTS Interpreter)
 set(kern ${CMAKE_CURRENT_BINARY_DIR}/kern.hpp)
 add_custom_command(OUTPUT ${kern}
   COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/../mkkern.py --prefixes "${MELTY2_VERIFY_HWD_STRUCTURE}"
