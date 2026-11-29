@@ -12,8 +12,9 @@ Outputs of the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php
 The 17-step kernel is detected by the weight-1 signatures in the default counter order; its p-value goes below 10^-4 at about 3 × 10^13 bytes. The tools are in [search/](../search) (`hwd32` by `MELTY2_VERIFY_HWD`). The outputs were made by
 
 ```sh
-S="R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5"
-search/verify/hwd.sh "$S" M 1 SWAP 1e14 --progress --low-pv=1e-20
+cmake -S search -B search/build -DMELTY2_VERIFY_HWD=ON -DMELTY2_VERIFY_HWD_STRUCTURE=kMelty2Dev20
+cmake --build search/build --target hwd32
+MELTY2_HWD_M=M MELTY2_HWD_SEED=1 MELTY2_HWD_SWAP=SWAP search/build/hwd32 1e14 --progress --low-pv=1e-20
 ```
 
 with M = 20 or 17, and SWAP = 0 (default counter order) or 1 (halves swapped).

@@ -11,6 +11,7 @@
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
 #   MELTY2_VERIFY_PRACTRAND  build/RNG_test of PractRand 0.94, downloaded from SourceForge (OFF)
 #   MELTY2_VERIFY_HWD     build/hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr) (OFF)
+#   MELTY2_VERIFY_HWD_STRUCTURE  the structure of hwd32: a name of arx.hpp, or @FILE (kMelty2)
 #   CMAKE_HIP_ARCHITECTURES   (HIP) the GPU architectures of the HIP code (default gfx1030)
 #   CMAKE_CUDA_ARCHITECTURES  (CUDA) the GPU architectures of the CUDA code (default native: the GPUs of the build
 #                         machine)
@@ -155,8 +156,8 @@ if(MELTY2_SEARCH_STEST)
   endif()
 endif()
 
-# The statistical test suites on the output streams of verify/ (verify/practrand.sh and verify/hwd.sh), their sources
-# downloaded at the configuration
+# The statistical test suites on the output streams (verify/practrand.sh, and hwd32 with the structure compiled in),
+# their sources downloaded at the configuration
 if(MELTY2_VERIFY_PRACTRAND)
   add_subdirectory(verify/practrand)
 endif()
