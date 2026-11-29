@@ -10,6 +10,8 @@ appeared ("final" for stdout), e.g. "L20_gr_s601@1200".
 import argparse
 import os
 
+import arx
+
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 parser.add_argument("files", nargs="+", help="stderr (.err) and stdout (.out) files of sa")
 args = parser.parse_args()
@@ -33,7 +35,7 @@ for path in args.files:
                 if len(fields) == 4:
                     found.append((fields[0][3:], fields[3].strip()))
     for where, structure in found:
-        structure = structure.rstrip(";")
+        structure = arx.to_string(arx.parse(structure))  # the same form for the same structure
         if structure and structure not in seen:
             seen.add(structure)
             print(f"{job}@{where}\t{structure}")

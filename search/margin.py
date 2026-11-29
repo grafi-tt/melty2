@@ -26,6 +26,8 @@ import subprocess
 import sys
 import tempfile
 
+import arx
+
 DEFAULT_STEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "testu01_stest")
 
 DEFAULT_GROUPS = [
@@ -48,10 +50,6 @@ def read_groups(path):
             if w and not w[0].startswith("#"):
                 groups.append((w[0], int(w[1]), w[2:]))
     return groups
-
-
-def count_ops(st):
-    return sum(1 for o in st.split(";") if o.strip())
 
 
 def norm(spec, seed=1):
@@ -105,8 +103,12 @@ def main():
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
     ap.add_argument("structure")
     a = ap.parse_args()
-    st = a.structure.strip().rstrip(";")
-    L = a.steps or count_ops(st)
+    try:
+        ops = arx.parse(a.structure)
+    except ValueError as e:
+        ap.error(str(e))
+    st = arx.to_string(ops)
+    L = a.steps or len(ops)
     groups = read_groups(a.groups) if a.groups else DEFAULT_GROUPS
     if a.only:
         groups = [g for g in groups if g[0] in a.only.split(",")]

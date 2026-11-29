@@ -20,7 +20,7 @@ set(kern ${CMAKE_CURRENT_BINARY_DIR}/kern.hpp)
 add_custom_command(OUTPUT ${kern}
   COMMAND Python3::Interpreter ${CMAKE_CURRENT_SOURCE_DIR}/../mkkern.py --prefixes "${MELTY2_VERIFY_HWD_STRUCTURE}"
           --output ${kern} --depfile ${kern}.d
-  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../mkkern.py
+  DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/../mkkern.py ${CMAKE_CURRENT_SOURCE_DIR}/../../arx.py
   DEPFILE ${kern}.d
   WORKING_DIRECTORY ${CMAKE_SOURCE_DIR}
   COMMENT "kern.hpp of hwd32: ${MELTY2_VERIFY_HWD_STRUCTURE}"

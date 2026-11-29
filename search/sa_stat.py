@@ -16,7 +16,7 @@ the later ops are kept); with --sub, a new op type may also be S (a subtraction,
 the first N ops alternate R and A (or S with --sub), from an R: their moves keep their kind. With
 --max-sub K, a candidate has at most K S ops (S is for sparse keys; many make a structure obscure). A candidate
 must be arx::valid, propagate every key word by DEADLINE ops and repeat no op (as sa -R -P -D; checked
-here as in arx.hpp).
+by arx.py, as arx.hpp).
 
 The Metropolis test draws the threshold first and passes it to testu01_stest, which stops the tests of a
 candidate once its z-score is above it: so a candidate failing badly costs only its first failing tests. The
@@ -33,107 +33,48 @@ and the best structures are printed to stdout ("it N best Z<TAB>structure", "end
 objective by VERIFY with --verify, followed by "(plan Z')").
 """
 import argparse
+import dataclasses
 import math
 import os
 import random
 import subprocess
 import sys
 
+import arx
+from arx import Arx, Kind
+
 DEFAULT_STEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "testu01_stest")
 
 
-def parse(st):
-    ops = []
-    for s in st.split(";"):
-        f = s.split()
-        if not f:
-            continue
-        ops.append([f[0][0], int(f[0][1:]), int(f[1]), int(f[2]) if len(f) > 2 else 0])
-    return ops
-
-
-def fmt(ops):
-    return ";".join(f"{t}{d} {s} {r}" if t == "R" else f"{t}{d} {s}" for t, d, s, r in ops)
-
-
-def valid(ops):
-    """arx::valid: every word reaches the output, and the output mixes every word by an addition."""
-    need = [False] * 6
-    need[ops[-1][1]] = True
-    for t, d, s, r in reversed(ops):
-        if not need[d]:
-            return False
-        need[s] = True
-    if not all(need):
-        return False
-    dep = [1 << j for j in range(6)]
-    mixed = [0] * 6
-    for t, d, s, r in ops:
-        nd = dep[d] | dep[s]
-        nm = mixed[d] | mixed[s]
-        if t in "AS":
-            nm |= nd
-        dep[d], mixed[d] = nd, nm
-    return mixed[ops[-1][1]] == 63
-
-
-def propagated_by(ops, k):
-    """arx::keys_propagated_by: every word is read (directly or through others) by the first k ops."""
-    dep = [1 << j for j in range(6)]
-    read = 0
-    for t, d, s, r in ops[:k]:
-        read |= dep[s]
-        dep[d] |= dep[s]
-    return read == 63
-
-
-def repeated(ops):
-    """arx::repeated: an additive (A, S) or X op repeats the last op on its destination (A and S being of
-    a kind), its source unchanged since."""
-    def kind(t):
-        return "A" if t == "S" else t
-
-    for j in range(1, len(ops)):
-        tb, db, sb, _ = ops[j]
-        if tb not in "AXS":
-            continue
-        for i in range(j - 1, -1, -1):
-            ti, di, si, _ = ops[i]
-            if di == db:
-                if kind(ti) == kind(tb) and si == sb:
-                    return True
-                break
-            if di == sb:
-                break
-    return False
-
-
-def alternates(ops, n):
+def alternates(a: Arx, n: int) -> bool:
     """the first n ops alternate R and an additive op (A or S), from an R"""
-    return all((t == "R") == (i % 2 == 0) and t in "RAS" for i, (t, d, s, r) in enumerate(ops[:n]))
+    return all((o.kind is Kind.Rot) == (i % 2 == 0) and o.kind is not Kind.Xor for i, o in enumerate(a[:n]))
 
 
-def mutate(ops, lo, hi, rnd, types="AXR", alt=0):
-    c = [o[:] for o in ops]
+def mutate(a: Arx, lo: int, hi: int, rnd: random.Random, kinds: list[Kind], alt: int = 0) -> Arx | None:
+    c = list(a)
     i = rnd.randrange(lo, hi)
+    o = c[i]
     k = rnd.random()
-    if k < 0.4 and c[i][0] == "R":
-        c[i][3] = rnd.randrange(1, 32)
+    if k < 0.4 and o.kind is Kind.Rot:
+        o = dataclasses.replace(o, r=rnd.randrange(1, 32))
     elif k < 0.6:
         if i < alt:  # keep the kind: R stays R, an additive op may become the other one
-            if c[i][0] == "R" or "S" not in types:
+            if o.kind is Kind.Rot or Kind.Sub not in kinds:
                 return None
-            c[i][0] = "S" if c[i][0] == "A" else "A"
+            o = dataclasses.replace(o, kind=Kind.Sub if o.kind is Kind.Add else Kind.Add)
         else:
-            t = rnd.choice(types)
-            c[i][0], c[i][3] = t, (rnd.randrange(1, 32) if t == "R" else 0)
+            t = rnd.choice(kinds)
+            o = dataclasses.replace(o, kind=t, r=rnd.randrange(1, 32) if t is Kind.Rot else 0)
     elif k < 0.75:
-        c[i][1] = rnd.randrange(6)
+        o = dataclasses.replace(o, d=rnd.randrange(arx.NUM_WORDS))
     elif k < 0.9:
-        c[i][2] = rnd.randrange(6)
+        o = dataclasses.replace(o, s=rnd.randrange(arx.NUM_WORDS))
     elif i + 1 < hi and i + 1 >= alt:
         c[i], c[i + 1] = c[i + 1], c[i]
-    if c[i][1] == c[i][2]:
+        o = c[i]
+    c[i] = o
+    if o.d == o.s:
         return None
     return c
 
@@ -178,10 +119,10 @@ def main():
         ap.error("--log and --log-sum are exclusive")
     rnd = random.Random(a.seed)
     m0 = a.moves or min(plan_ms(a.plan))
-    cur = parse(a.structure)
+    cur = arx.parse(a.structure)
     if not alternates(cur, a.alt):
         ap.error(f"the first {a.alt} ops of the structure do not alternate R and A/S")
-    nsub = lambda ops: sum(o[0] == "S" for o in ops)
+    nsub = lambda ops: sum(o.kind is Kind.Sub for o in ops)
     if a.max_sub is not None and nsub(cur) > a.max_sub:
         ap.error(f"the structure has more than {a.max_sub} S ops")
     if a.pidfile:
@@ -219,7 +160,7 @@ def main():
 
     def score(kind, ops, limit):
         # the objective of the plan kind, or a lower bound of it above limit
-        return obj(run(kind, fmt(ops), zlim(limit)))
+        return obj(run(kind, arx.to_string(ops), zlim(limit)))
 
     def verified(ops, bv):
         # the objective of VERIFY of a candidate better than the best by PLAN (a lower bound above bv, the best's)
@@ -228,6 +169,8 @@ def main():
     def tag(bz, bv):
         return f"{bv:.2f} (plan {bz:.2f})" if a.verify else f"{bz:.2f}"
 
+    # the kinds of the moves, in the order of arx.Kind (A, X, R, S), which rnd.choice takes
+    kinds = [k for k in Kind if a.sub or k is not Kind.Sub]
     try:
         cz = score("plan", cur, math.inf)  # cz, bz: the objectives of the current and the best structures by PLAN
         bv = verified(cur, math.inf) if a.verify else None  # the best's by VERIFY
@@ -237,9 +180,9 @@ def main():
             temp = a.t0 * (a.t1 / a.t0) ** (it / max(1, a.iters - 1))
             cand = None
             while cand is None:
-                c = mutate(cur, a.freeze, m0, rnd, "AXRS" if a.sub else "AXR", a.alt)
-                if c and valid(c) and propagated_by(c, a.deadline) and not repeated(c) and alternates(c, a.alt) and \
-                        (a.max_sub is None or nsub(c) <= a.max_sub):
+                c = mutate(cur, a.freeze, m0, rnd, kinds, a.alt)
+                if c and arx.valid(c) and arx.keys_propagated_by(c, a.deadline) and not arx.repeated(c) and \
+                        alternates(c, a.alt) and (a.max_sub is None or nsub(c) <= a.max_sub):
                     cand = c
             limit = cz - temp * math.log(1 - rnd.random())  # accepted if z <= limit (Metropolis, by PLAN)
             z = score("plan", cand, limit)
@@ -248,13 +191,13 @@ def main():
                 if z < bz:
                     if not a.verify:
                         best, bz = cand, z
-                        print(f"it {it} best {tag(bz, bv)}\t{fmt(best)}", flush=True)
+                        print(f"it {it} best {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
                     elif zlim(z) < a.verify_below and (v := verified(cand, bv)) < bv:
                         best, bz, bv = cand, z, v
-                        print(f"it {it} best {tag(bz, bv)}\t{fmt(best)}", flush=True)
+                        print(f"it {it} best {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
             if it % 100 == 0:
                 print(f"it {it} T={temp:.2f} cur {cz:.2f} best {tag(bz, bv)}", flush=True)
-        print(f"end {tag(bz, bv)}\t{fmt(best)}", flush=True)
+        print(f"end {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
     finally:
         for p in procs.values():
             p.stdin.close()

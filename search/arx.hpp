@@ -192,15 +192,15 @@ inline Arx parse(std::string_view str) {
     return a;
 }
 
-// the text form, every op followed by ';'
+// the text form, the ops separated by ';' (e.g. "R1 0 5;A2 1")
 inline std::string to_string(const Arx &a) {
     std::string s;
     for (const Op &o : a) {
         static constexpr char kName[] = {'A', 'X', 'R', 'S'};
+        if (!s.empty()) s += ';';
         s += kName[o.t];
         s += std::to_string(o.d) + ' ' + std::to_string(o.s);
         if (o.t == kRot) s += ' ' + std::to_string(o.r);
-        s += ';';
     }
     return s;
 }

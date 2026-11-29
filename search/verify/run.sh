@@ -3,7 +3,7 @@
 # run.sh TOOL "structure" M args... : build TOOL (gen, genlow, genpair, fperm or bcsub) with the first M
 # ops of the structure compiled in, and run it with the arguments args...
 # Builds are cached in ../build/verify/, and rebuilt when the source of the tool, the headers it uses or
-# mkkern.py is newer. The tools are C++20 (CXX, CXXFLAGS), as the abseil of their logging and flags (found by pkg-config,
+# mkkern.py or ../arx.py is newer. The tools are C++20 (CXX, CXXFLAGS), as the abseil of their logging and flags (found by pkg-config,
 # or ABSL_CFLAGS and ABSL_LIBS), and melty2_init.c of the library is compiled as C (CC, CFLAGS); LDFLAGS is
 # added to the link, e.g. for the location of TestU01.
 # Concurrent runs may build the same structure: every run writes its own temporary files and renames
@@ -16,7 +16,7 @@ tool=$1; shift
 st=$1; M=$2; shift 2
 h=$(printf '%s|%s' "$st" "$M" | sha1sum | cut -c1-16)
 d=$here/../build/verify/$h
-if [ ! -f "$d/kern.hpp" ] || [ "$here/mkkern.py" -nt "$d/kern.hpp" ]; then
+if [ ! -f "$d/kern.hpp" ] || [ "$here/mkkern.py" -nt "$d/kern.hpp" ] || [ "$here/../arx.py" -nt "$d/kern.hpp" ]; then
     mkdir -p "$d"
     if ! python3 "$here/mkkern.py" "$st" "$M" > "$d/kern.hpp.tmp.$$"; then
         rm -f "$d/kern.hpp.tmp.$$"
