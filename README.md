@@ -9,7 +9,7 @@
 * **Reproducibility independent of parallelism.** The value for a given (seed, counter) never depends on the number of threads, the scheduling, or the vector width, so a simulation gives bitwise identical results on different machines, e.g. on a CPU and on a GPU running the same kernel.
 * **Tiny footprint.** Only the 192bit key and the counter have to be held, and the counter is often derived from indices already at hand (e.g. particle ID and time step). Taking a snapshot or a checkpoint of the generator is just saving the counter.
 
-**It uses only 32bit additions, xors and rotations (ARX), and no multiplication.** One output costs only 20 ARX steps, so it runs efficiently on GPUs and on processors without an integer multiplier. The C library dispatches SIMD implementations (AVX-512, AVX2, SSE2, SVE and NEON) at runtime, and a header-only implementation for CUDA and HIP is also provided. The statistical quality is checked by PractRand, TestU01 BigCrush and the Hamming-weight dependency test, including keys with structure (see [Algorithm detail](#algorithm-detail)).
+**It uses only 32bit additions, subtractions, xors and rotations (ARX), and no multiplication.** One output costs only 19 ARX steps, so it runs efficiently on GPUs and on processors without an integer multiplier. The C library dispatches SIMD implementations (AVX-512, AVX2, SSE2, SVE and NEON) at runtime, and a header-only implementation for CUDA and HIP is also provided. The statistical quality is checked by PractRand, TestU01 BigCrush and the Hamming-weight dependency test, including keys with structure (see [Algorithm detail](#algorithm-detail)).
 
 **Melty2 is not a cryptographically secure generator.** It is designed for simulations and tests, where statistical quality, speed and reproducibility matter, and its outputs may be predictable to an adversary. Don't use it for keys, nonces, tokens, passwords or anything security-sensitive; use the random source of the OS (e.g. `getrandom`) or a cryptographically secure generator instead.
 
@@ -106,7 +106,7 @@ auto err = melty2::gpu::fill(key, 0, n, out);  /* cudaSuccess or hipSuccess if l
 
 It runs asynchronously on the stream given as the optional last argument, and returns the error of the kernel launch. The types of the stream and the error are `cudaStream_t` and `cudaError_t` for CUDA, or `hipStream_t` and `hipError_t` for HIP.
 
-To generate numbers in your own kernel, the simplest way is that all threads share a key, and each thread uses its own range of counters, e.g. with the thread ID in the upper 32bit of the counter. Each number costs only 20 ARX steps.
+To generate numbers in your own kernel, the simplest way is that all threads share a key, and each thread uses its own range of counters, e.g. with the thread ID in the upper 32bit of the counter. Each number costs only 19 ARX steps.
 
 ```cpp
 #include "melty2_gpu.h"
@@ -211,18 +211,18 @@ The following known-answer vectors are for checking other implementations and po
 ```
 seed 00000000 00000000 00000000 00000000
 key  c30e842c 3b7f9ace 88e11b18 1e1a71ef 72e14c98 416f21b9
-  counter 0, 1, ..., 7          008ae4d0 ca526536 795aec72 ae2f853d 0efca306 d9ddd678 4e83cc9f d53cc98f
-  counter 0xffffffff            0ae8a21f
-  counter 0x100000000           d5ecaa16
-  counter 0xffffffffffffffff    f82ad70e
+  counter 0, 1, ..., 7          d97ce047 7b4ad437 45c9b258 3d7bc10f 61829fb0 b518a90e 47479248 95b9bcd5
+  counter 0xffffffff            6305f9b6
+  counter 0x100000000           babe0c72
+  counter 0xffffffffffffffff    2196f7d1
 
 seed 00000001 00000002 00000003 00000004
 key  1e444cd1 fbc46f8f b288d91b 665b68cf 26d92a11 f1beebf6
-  counter 0, 1, 2, 3            4072f684 02971477 fddc8798 d376f585
+  counter 0, 1, 2, 3            7ed2bd18 f35044e5 c5bacb7c 93f824c1
 
 seed 89abcdef 01234567 fedcba98 76543210   (melty2_init_u64 with 0x0123456789abcdef, 0x76543210fedcba98)
 key  2a333ca4 8f796a69 04a1065b 8458d96d 329e894d 9387f08e
-  counter 0, 1, 2, 3            4b0d0558 5663812d 79a140c2 c6e3bf39
+  counter 0, 1, 2, 3            d5516e1e 513a9cdf c092d4a6 c921816f
 ```
 
 ## Benchmark
@@ -308,7 +308,7 @@ Most generators, such as Mersenne Twister, xoshiro and PCG, hold a state, and pr
 
 A counter-based generator (Salmon et al., [*Parallel random numbers: as easy as 1, 2, 3*](https://dl.acm.org/doi/10.1145/2063384.2063405), SC'11) instead computes the `n`-th number directly as `f(key, n)`, where `f` is a fixed mixing function like a reduced-round block cipher. The key selects a stream, and the counter selects a position in it. Nothing is updated, so an arbitrary number of threads can compute any of the numbers independently.
 
-The price is that every number has to go through the whole mixing function, while a state-based generator mixes its state only a little per number. So the mixing function must be designed to be both cheap and strong enough: the outputs for counters close to each other (differing in a few bits, or by a small integer) must look unrelated. Melty2 achieves this with 20 ARX steps for each 32bit number, and the counter-differential metric described below measures exactly this property.
+The price is that every number has to go through the whole mixing function, while a state-based generator mixes its state only a little per number. So the mixing function must be designed to be both cheap and strong enough: the outputs for counters close to each other (differing in a few bits, or by a small integer) must look unrelated. Melty2 achieves this with 19 ARX steps for each 32bit number, and the counter-differential metric described below measures exactly this property.
 
 ### Key derivation
 
@@ -322,20 +322,20 @@ The key consists of six 32bit words `v[0..5]`. The 64bit counter `(hi, lo)` is i
 v[0] ^= lo; v[1] += hi; v[2] ^= hi; v[3] += lo;
 ```
 
-and then 20 ARX steps (7 additions, 3 xors and 10 xor-rotations) are applied, where the last written word is the output. See [`include/melty2_internal_kernel.h`](include/melty2_internal_kernel.h) for the exact definition.
+and then 19 ARX steps (4 additions, 3 subtractions, 1 xor and 11 xor-rotations) are applied, where the last written word is the output. See [`include/melty2_internal_kernel.h`](include/melty2_internal_kernel.h) for the exact definition.
 
 The kernel consists of two phases.
 
-* In the first half (steps 1 to 11), all the six words are mixed together. The words `v[0..3]`, into which the counter is injected, are mixed first. Then `v[5]` and `v[4]` are absorbed by additions, so that every key word affects the remaining state.
-* In the second half (steps 12 to 20), the state is narrowed down to the four words `v[0]`, `v[1]`, `v[3]` and `v[5]` (`v[2]` is only read once, and `v[4]` is no longer used). As each step updates one of the four words, every word is updated more frequently than in a six-word state, which yields stronger diffusion per step toward the output.
+* In the first phase (steps 1 to 8), all the six words are mixed together. The words `v[1..3]`, into which the counter is injected, are mixed first (`v[0]`, the other one, takes in the mixed state at step 8). Then `v[4]` and `v[5]` are absorbed, each by a xor-rotation followed by an addition into `v[3]` or a subtraction from `v[0]`, so that every key word affects the remaining state.
+* In the second phase (steps 9 to 19), the state is narrowed down to the four words `v[0..3]` (`v[4]` and `v[5]` are no longer used). The output word `v[0]` is updated by 7 of the 11 steps, each time taking in one of the other three words, which yields stronger diffusion per step toward the output than updating six words in turn.
 
-These steps are almost sequential: with bitwise rotation instructions, the kernel including the counter injection consists of 34 instructions, and its critical path spans 31 of them. This is intended, as a sequential dependency mixes the state more thoroughly than independent operations do. Instruction-level parallelism is not essential, since the outputs for multiple counters can be computed in parallel by SIMD lanes or GPU threads. This also suits accelerators whose cores are not superscalar.
+These steps are almost sequential: with bitwise rotation instructions, the kernel including the counter injection consists of 34 instructions, and its critical path spans 30 of them. This is intended, as a sequential dependency mixes the state more thoroughly than independent operations do. Instruction-level parallelism is not essential, since the outputs for multiple counters can be computed in parallel by SIMD lanes or GPU threads. This also suits accelerators whose cores are not superscalar.
 
-The original kernel designed by the author had 22 steps. It was shortened to 20 steps by Claude Opus 5.5 (Anthropic) through a structure search, which minimizes a counter-differential bias metric at reduced depths, under the constraints that every operation affects the output and every key word passes through an addition. The metric compares outputs for counters `c` and `c + 2^j` at each intermediate step; the bias vanishes 4 steps before the output for random keys, while it does 2 to 3 steps before the output for the original 22-step kernel. See [doc/kernel_search.md](doc/kernel_search.md) for the details of the search and the evaluation, and [search/](search/) for its tools.
+The original kernel designed by the author had 22 steps. It was shortened to 20 steps for the development versions, and then to the 19 steps of melty2 0.1, by Claude Opus 5.5 (Anthropic) through structure searches, which minimize a counter-differential bias metric at reduced depths, under the constraints that every operation affects the output and every key word passes through an addition or a subtraction. The metric compares outputs for counters `c` and `c + 2^j` at each intermediate step. For the 19-step kernel, the bias vanishes 3 steps before the output for random keys, interleaved streams and the weak keys of probability about 2^-32, 2 steps before for the weak keys fixing about 48 bits, and 1 step before for those fixing 64 bits; for the original 22-step kernel, it does 2 to 3 steps before the output for random keys. See [doc/kernel_search.md](doc/kernel_search.md) for the details of the search and the evaluation, and [search/](search/) for its tools.
 
 ### Weak keys
 
-When each of a huge number of threads uses its own seed, a key with some structure, such as a zero word, appears with a non-negligible probability. Such keys were first tested by the differential metric on GPU, and then by PractRand on the least significant bits on CPU. After that, heavier tests were performed: PractRand on the full outputs, and a subset of BigCrush.
+When each of a huge number of threads uses its own seed, a key with some structure, such as a zero word, appears with a non-negligible probability. Such keys were first tested at reduced steps by the differential metric and by selected tests of BigCrush on GPU (reimplemented by [testu01_gpu](testu01_gpu)), and then by TestU01 BigCrush and PractRand on CPU (see [Statistical tests](#statistical-tests)).
 
 The weak keys considered are as follows:
 
@@ -343,7 +343,7 @@ The weak keys considered are as follows:
 * equal, negated, MSB-flipped or rotated word pairs,
 * zero half-words in multiple words, low Hamming weight word pairs, and near-equal word pairs.
 
-The most sensitive case is that `v[4]` and `v[5]`, which the counter is not injected to and which are absorbed only by a few steps of the first half, are sparse at the same time. Even then the bias vanishes 3 steps before the output. Relations between words (equal, rotated, negated or near-equal pairs) and sparse `v[0..2]` are as harmless as random keys.
+The most sensitive case is that `v[4]` and `v[5]`, which the counter is not injected to and which are absorbed only once each in the first phase, are sparse at the same time. Even when both are zero (64 bits fixed, of probability 2^-64), the bias vanishes 1 step before the output, and with about 48 bits fixed (e.g. `v[1]` equal to `v[0]` and the upper half of `v[3]` zero) 2 steps before. The weak keys of probability about 2^-32 (a word zero, all-one or of Hamming weight 1, or a pair of words equal, rotated, negated or near-equal) are as harmless as random keys.
 
 ### Statistical tests
 
