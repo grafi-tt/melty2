@@ -1,9 +1,9 @@
 # Kernels of the search
 
-The structures that were the leading candidates at some point of the search of the melty2 kernel ([kernel_search.md](../kernel_search.md)), from the original 22-step kernel to the 19-step kernel of melty2 0.1 (`a7w`). Each `NAME.c` is the C source of the structure as a counter-based generator, `uint32_t melty2_NAME(const uint32_t k[6], uint64_t ctr)`, with the structure in the notation of the search in its comment and every op beside its statement. They are made by [search/gen_c.py](../../search/gen_c.py), e.g.
+The structures that were the leading candidates at some point of the search of the melty2 kernel ([kernel_search.md](../kernel_search.md)), from the original 22-step kernel to the 19-step kernel of melty2 0.1 (`a7w`). Each `NAME.c` is the C source of the structure as a counter-based generator, `uint32_t melty2_NAME(const uint32_t k[6], uint64_t ctr)`, with the structure in the notation of the search in its comment and every op beside its statement. They are made by [search/gen_arx_c.py](../../search/gen_arx_c.py), e.g.
 
 ```sh
-python3 search/gen_c.py a7w "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1" "the kernel of melty2 0.1 ..." > doc/searched_kernels/a7w.c
+python3 search/gen_arx_c.py a7w "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1" "the kernel of melty2 0.1 ..." > doc/searched_kernels/a7w.c
 ```
 
 and they compute the same outputs as `arx::eval` of [search/arx.hpp](../../search/arx.hpp) (checked for 10^6 random keys and counters each), and `a7w` as `melty2_gen` of the library.
