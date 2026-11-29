@@ -199,7 +199,12 @@ auto rng = test_rng(global_seed, "sort/random_ints");
 
 ## Output stability
 
-The outputs for a given seed and counter are a part of the specification. They don't change within a major version, so a result can be reproduced by any build of the same major version on any platform. Any change of the outputs, e.g. by a change of the kernel or the key derivation (including rejecting weak keys in the future), is made only in a new major version. The development versions before 1.0.0 produce different outputs.
+The outputs for a given seed and counter are a part of the specification, and a result can be reproduced by any build of a version with the same outputs on any platform.
+
+* Before 1.0.0, the outputs don't change within a minor version: all of 0.1.x produce the same outputs. A new minor version (0.2.0, ...) may change them, e.g. by a change of the kernel or the key derivation (including rejecting weak keys), and such a change is announced in its release notes.
+* From 1.0.0, the outputs don't change within a major version, and any change of them is made only in a new major version.
+
+The development versions before 0.1.0 produce different outputs.
 
 The following known-answer vectors are for checking other implementations and ports. Seeds are given as the arguments of `melty2_init`, and keys are the six 32bit words `v[0..5]` described in [Algorithm detail](#algorithm-detail).
 
