@@ -1,3 +1,4 @@
 build/
 hwd/hwd.c
 hwd/hwd32
+__pycache__/
