@@ -1,0 +1,31 @@
+Fix the functions of PractRand 0.94 ending without a return (applied by CMakeLists.txt here, patch -p1).
+
+show_checkpoint() of tools/RNG_test.cpp is declared to return a double, but ends without a return: undefined behavior
+in C++. Since GCC 8, the end of such a function is assumed unreachable, and no return is emitted; with -O2, RNG_test
+runs into the code after it and crashes after its first report ("free(): invalid pointer", "double free or
+corruption"), losing the reports not yet written. It returns the largest suspicion of the report now (its callers
+ignore the value). xlcg_factory() of tools/RNG_from_name.h ends without a return for out_bits other than 8, 16 and
+32; it returns NULL, as the other factories do for wrong parameters.
+
+The sources have CRLF line ends, and so do the lines of the diff.
+
+--- a/tools/RNG_test.cpp
++++ b/tools/RNG_test.cpp
+@@ -361,6 +361,7 @@
+ 	std::printf("\n");
+ 	std::fflush(stdout);
+ 	if (end_on_failure && biggest_decimal_suspicion > 8.5) std::exit(0);
++	return biggest_decimal_suspicion;
+ }
+ double interpret_length(const std::string &lengthstr, bool normal_mode) {
+ 	//(0-9)*[.(0-9)*][((K|M|G|T|P)[B])|(s|m|h|d)]
+--- a/tools/RNG_from_name.h
++++ b/tools/RNG_from_name.h
+@@ -307,6 +307,7 @@
+ 				return new PractRand::RNGs::Polymorphic::NotRecommended::xlcg32of64_varqual(total_bits - out_bits);
+ 			else return new PractRand::RNGs::Polymorphic::NotRecommended::xlcg32of128_varqual(total_bits - out_bits);
+ 		}
++		return NULL;
+ 	}
+ 	PractRand::RNGs::vRNG *clcg_factory(std::vector<std::string> &params) {
+ 		if (params.size() != 2) {params.push_back("wrong number of parameters to clcg - should be clcg(out_bits,total_bits)");return NULL;}

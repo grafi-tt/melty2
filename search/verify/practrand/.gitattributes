@@ -1,0 +1,2 @@
+# the patches keep the CRLF line ends of the sources of PractRand
+*.patch -text

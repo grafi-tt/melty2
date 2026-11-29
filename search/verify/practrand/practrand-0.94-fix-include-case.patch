@@ -1,0 +1,35 @@
+Fix the includes of PractRand 0.94 differing from the names of the headers in case (applied by CMakeLists.txt here,
+patch -p1), which only a case-insensitive file system finds.
+
+The sources have CRLF line ends, and so do the lines of the diff.
+
+--- a/src/test_batteries.cpp
++++ b/src/test_batteries.cpp
+@@ -25,8 +25,8 @@
+ #include "PractRand/Tests/CoupGap.h"
+ #include "PractRand/Tests/BRank.h"
+ #include "PractRand/Tests/mod3.h"
+-#include "PractRand/Tests/NearSeq.h"
+-#include "PractRand/Tests/Coup16.h"
++#include "PractRand/Tests/nearseq.h"
++#include "PractRand/Tests/coup16.h"
+ #include "PractRand/Tests/DistFreq4.h"
+ #include "PractRand/Tests/transforms.h"
+ 
+--- a/tools/RNG_test.cpp
++++ b/tools/RNG_test.cpp
+@@ -453,10 +453,10 @@
+ 	return true;
+ }
+ 
+-#include "PractRand/tests/Birthday.h"
+-#include "PractRand/tests/FPMulti.h"
+-#include "PractRand/tests/DistFreq4.h"
+-#include "PractRand/tests/Gap16.h"
++#include "PractRand/Tests/birthday.h"
++#include "PractRand/Tests/FPMulti.h"
++#include "PractRand/Tests/DistFreq4.h"
++#include "PractRand/Tests/Gap16.h"
+ PractRand::Tests::ListOfTests testset_BirthdaySystematic() {
+ 	//return PractRand::Tests::ListOfTests(new PractRand::Tests::FPMulti(3,0));
+ 	//return PractRand::Tests::ListOfTests(new PractRand::Tests::BirthdayAlt(10), new PractRand::Tests::Birthday32());

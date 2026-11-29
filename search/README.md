@@ -10,6 +10,7 @@ The code in this directory is distributed under the [Apache License 2.0](LICENSE
 cmake -B build && cmake --build build   # build/{prof,rank,sa,weakkeys}_cpu, build/check and build/state
 cmake -B build -DMELTY2_SEARCH_GPU=ON     # also build/{prof,rank,sa,weakkeys}_gpu, with the GPU metric (HIP or CUDA)
 cmake -B build -DMELTY2_SEARCH_STEST=ON   # also build/testu01_stest, with the library testu01_gpu
+cmake -B build -DMELTY2_VERIFY_PRACTRAND=ON -DMELTY2_VERIFY_HWD=ON  # also build/RNG_test and build/hwd32 (downloaded)
 ```
 
 Options:
@@ -19,6 +20,8 @@ Options:
 * `MELTY2_SEARCH_STEST` (OFF): `testu01_stest`, with an installed [testu01_gpu](../testu01_gpu) (found by `find_package`, e.g. with `CMAKE_PREFIX_PATH`), or else `../testu01_gpu` built along with its options (`TestU01_ROOT` for the prefix of TestU01, and `TESTU01_GPU_HOST_FLAGS=-march=native` for the SIMD of the host in LinearComp).
 * `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([common/gpu_runtime.hpp](common/gpu_runtime.hpp)), and `../testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
 * `MELTY2_SEARCH_NATIVE` (ON): `-march=native` for the code of the CPU (not the GPU code).
+* `MELTY2_VERIFY_PRACTRAND` (OFF): `RNG_test` of [PractRand](https://pracrand.sourceforge.net/) 0.94 (public domain), for `verify/practrand.sh`. Its source is downloaded from SourceForge at the configuration (checked by its SHA-256), and patched by [verify/practrand/](verify/practrand) (`patch` is required): `show_checkpoint()` of `RNG_test` ends without returning its value, by which current GCC builds an `RNG_test` crashing after its first report, and some includes differ from the headers in case.
+* `MELTY2_VERIFY_HWD` (OFF): `hwd32`, the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) of 32bit words, for `verify/hwd.sh`. Its source `hwd.c` (GPL, so `hwd32` is GPL as well) is downloaded from [vigna/hwd-repr](https://github.com/vigna/hwd-repr) at a fixed commit (checked by its SHA-256), and built with [verify/hwd/prngs_hwd.c](verify/hwd/prngs_hwd.c); the test is the same as that of `hwd.c` at prng.di.unimi.it, which differs in comments and in the allocation of memory.
 * `CMAKE_HIP_ARCHITECTURES` (gfx1030): the GPU architectures of the HIP code.
 * `CMAKE_CUDA_ARCHITECTURES` (native, the GPUs of the build machine): the GPU architectures of the CUDA code.
 
@@ -85,9 +88,17 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
   * `fperm seed swap N r t`: the permutation test of `t`-tuples.
   * `bcsub [--battery=small|crush|big] [--streams=ctr:b:c] seed swap [tests...]`: selected tests of BigCrush, or the whole SmallCrush, Crush or BigCrush with `--battery` (needs TestU01; set `CXXFLAGS` and `LDFLAGS` for its location).
 
-* `hwd/prngs_hwd.c`
+* `verify/practrand.sh structure M seed swap [options...]`
 
-  The input of the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) from stdin. `hwd.c` is distributed under the GPL and isn't included; see the comment in the file.
+  PractRand on the output stream of `gen`: `verify/run.sh gen structure M seed swap | build/RNG_test stdin32 options...`, by default with `-tlmin 512MB -tlmax 64GB -tlfail` (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure). `RNG_TEST` gives another `RNG_test`.
+
+* `verify/hwd.sh structure M seed swap [options...]`
+
+  The Hamming-weight dependency test on the output stream of `gen`: `verify/run.sh gen structure M seed swap | build/hwd32 options...`, by default with `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes). `HWD32` gives another `hwd32`.
+
+* `verify/hwd/prngs_hwd.c`
+
+  The input of `hwd32` from stdin (32bit little-endian words), included by `hwd.c` (see `MELTY2_VERIFY_HWD`).
 
 ## Example
 
