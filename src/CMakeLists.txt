@@ -85,6 +85,7 @@ target_include_directories(melty2 PUBLIC
   $<INSTALL_INTERFACE:include>
 )
 target_compile_features(melty2 PUBLIC c_std_99)
+set_target_properties(melty2 PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION ${PROJECT_VERSION_MAJOR})
 if(CMAKE_C_COMPILER_ID MATCHES "GNU" OR CMAKE_C_COMPILER_ID MATCHES "Clang")
   target_compile_options(melty2 PRIVATE -std=c99 -Wall -Wextra -Wpedantic -Werror)
 endif()
@@ -125,3 +126,8 @@ target_include_directories(melty2_gpu INTERFACE
 install(TARGETS melty2 melty2_gpu EXPORT melty2-config)
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../include/ DESTINATION include)
 install(EXPORT melty2-config DESTINATION lib/cmake/melty2)
+# find_package(melty2 0.1) takes any 0.1.x, whose outputs are the same, and not 0.2 or later
+include(CMakePackageConfigHelpers)
+write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/melty2-config-version.cmake
+                                 COMPATIBILITY SameMinorVersion)
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/melty2-config-version.cmake DESTINATION lib/cmake/melty2)

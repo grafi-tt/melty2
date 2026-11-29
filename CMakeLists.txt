@@ -1,5 +1,5 @@
-cmake_minimum_required(VERSION 3.10)
-project(melty2 LANGUAGES C CXX)
+cmake_minimum_required(VERSION 3.16)
+project(melty2 VERSION 0.1.0 LANGUAGES C CXX)
 
 option(BUILD_SHARED_LIBS "Build library as shared" OFF)
 option(MELTY2_ENABLE_CPU_FEATURES "Enable runtime CPU detection by cpu_features" ON)
