@@ -204,8 +204,11 @@ inline std::string to_string(const Arx &a) {
     return s;
 }
 
-// the kernel of melty2 1.0 (20 steps), and the original 22-step kernel it was derived from
+// the kernel of melty2 0.1 (19 steps, a7w of the search), the 20-step kernel of the development versions before it,
+// and the original 22-step kernel the 20-step one was derived from
 inline constexpr std::string_view kMelty2 =
+    "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1";
+inline constexpr std::string_view kMelty2Dev20 =
     "R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5";
 inline constexpr std::string_view kMelty2Orig22 =
     "R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 0;R2 1 13;A3 2;R0 3 18;A0 2";
