@@ -3,34 +3,34 @@ RNG = RNG_stdin32, seed = unknown
 test set = core, folding = standard (32 bit)
 
 rng=RNG_stdin32, seed=unknown
-length= 512 megabytes (2^29 bytes), time= 2.1 seconds
+length= 512 megabytes (2^29 bytes), time= 2.4 seconds
   no anomalies in 178 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 1 gigabyte (2^30 bytes), time= 4.2 seconds
+length= 1 gigabyte (2^30 bytes), time= 5.0 seconds
   no anomalies in 192 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 2 gigabytes (2^31 bytes), time= 8.4 seconds
+length= 2 gigabytes (2^31 bytes), time= 9.8 seconds
   no anomalies in 204 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 4 gigabytes (2^32 bytes), time= 16.4 seconds
+length= 4 gigabytes (2^32 bytes), time= 19.4 seconds
   no anomalies in 216 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 8 gigabytes (2^33 bytes), time= 32.5 seconds
+length= 8 gigabytes (2^33 bytes), time= 38.4 seconds
   no anomalies in 229 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 16 gigabytes (2^34 bytes), time= 64.4 seconds
+length= 16 gigabytes (2^34 bytes), time= 78.9 seconds
   no anomalies in 240 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 32 gigabytes (2^35 bytes), time= 127 seconds
+length= 32 gigabytes (2^35 bytes), time= 158 seconds
   no anomalies in 251 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 64 gigabytes (2^36 bytes), time= 255 seconds
+length= 64 gigabytes (2^36 bytes), time= 316 seconds
   no anomalies in 263 test result(s)
 
