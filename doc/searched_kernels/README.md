@@ -53,4 +53,4 @@ The margins of the candidates of the last stage by `search/margin.py` (the GPU t
 
 The score is the sum of `log(1 + z)` of the largest z-scores of the GPU tests over the keys (normal keys, weak keys and counter streams), the steps (17 and 18) and the counter orders, at the sample sizes of BigCrush (`testu01_stest --log_sum`): the lower, the better, and a structure scoring 51 (that of `u22a`) or more was rejected without measuring its margins.
 
-The keys in parentheses are those failing (see [search/keymod.hpp](../../search/keymod.hpp): e.g. `5=z` a zero `v[5]`, `1=n2` `v[1] = -v[2]`, `3=r0:1` `v[3]` a rotation of `v[0]`). The margins of `a7w` are the same at the counter offsets 0, 2^40 and 3 × 2^40, and TestU01 BigCrush on the CPU confirms them: see [bigcrush_result](../../bigcrush_result).
+The keys in parentheses are those failing (see [search/keymod.hpp](../../search/keymod.hpp): e.g. `5=z` a zero `v[5]`, `1=n2` `v[1] = -v[2]`, `3=r0:1` `v[3]` a rotation of `v[0]`). The margins of `a7w` are the same at the counter offsets 0, 2^40 and 3 × 2^40, and TestU01 BigCrush on the CPU confirms them: see [bigcrush_result](../../statistical_results/bigcrush_result).

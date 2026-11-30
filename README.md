@@ -347,9 +347,9 @@ The most sensitive case is that `v[4]` and `v[5]`, which the counter is not inje
 
 ### Statistical tests
 
-* PractRand: passed up to 64GB for multiple seeds, both counter orders (lower or upper 32bit of the counter incrementing first) and weak keys ([results](practrand_result)).
-* TestU01 BigCrush: passed for the seeds 0 to 15 with both counter orders ([results](bigcrush_result); `run_bigcrush SEED`, built with `MELTY2_ENABLE_BIGCRUSH`, and `run_bigcrush --swap32-ctr SEED` for the other counter order). 12 of the 5120 p-values are outside [0.001, 0.999], as many as expected by chance, the smallest being 1.3e-5. The first 16 steps also pass with random keys, weak keys of probability about 2^-32 and interleaved streams, and the first 17 or 18 steps with weak keys fixing 48 or 64 bits.
-* [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php): passed up to 10^14 bytes with both counter orders, also with weak keys fixing 32, 48 or 64 bits ([results](hwd_result)). Reduced to 18, 17 or 16 steps, its p-values go below 10^-4 within 10^14 bytes, at about 10^13 bytes for 17 steps (which fail at 5 × 10^13 to 10^14 bytes); 17 and 18 steps are weaker than 16, as their last ops mix less mixed words into the output.
+* PractRand: passed up to 64GB for multiple seeds, both counter orders (lower or upper 32bit of the counter incrementing first) and weak keys ([results](statistical_results/practrand_result)).
+* TestU01 BigCrush: passed for the seeds 0 to 15 with both counter orders ([results](statistical_results/bigcrush_result); `run_bigcrush SEED`, built with `MELTY2_ENABLE_BIGCRUSH`, and `run_bigcrush --swap32-ctr SEED` for the other counter order). 12 of the 5120 p-values are outside [0.001, 0.999], as many as expected by chance, the smallest being 1.3e-5. The first 16 steps also pass with random keys, weak keys of probability about 2^-32 and interleaved streams, and the first 17 or 18 steps with weak keys fixing 48 or 64 bits.
+* [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php): passed up to 10^14 bytes with both counter orders, also with weak keys fixing 32, 48 or 64 bits ([results](statistical_results/hwd_result)). Reduced to 18, 17 or 16 steps, its p-values go below 10^-4 within 10^14 bytes, at about 10^13 bytes for 17 steps (which fail at 5 × 10^13 to 10^14 bytes); 17 and 18 steps are weaker than 16, as their last ops mix less mixed words into the output.
 
 ## License
 
