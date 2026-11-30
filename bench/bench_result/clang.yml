@@ -1,18 +1,18 @@
 Bulk generation into a buffer:
   melty2:
-    ns_per_number: 0.1788
+    ns_per_number: 0.1804
   Philox4x32-10:
-    ns_per_number: 0.1879
+    ns_per_number: 0.1892
   Threefry4x32-20:
-    ns_per_number: 0.2589
+    ns_per_number: 0.2602
   ARS-7 (AES-NI):
-    ns_per_number: 0.1657
+    ns_per_number: 0.1666
 One 32bit number per counter:
   melty2:
-    ns_per_number: 0.1788
+    ns_per_number: 0.1804
   Philox4x32-10:
-    ns_per_number: 0.7517
+    ns_per_number: 0.7566
   Threefry4x32-20:
-    ns_per_number: 1.036
+    ns_per_number: 1.041
   ARS-7 (AES-NI):
-    ns_per_number: 0.6629
+    ns_per_number: 0.6663

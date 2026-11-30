@@ -1,25 +1,25 @@
 Fill device memory:
   melty2:
-    ns_per_number: 0.01591
-  Philox4x32-10:
     ns_per_number: 0.01593
+  Philox4x32-10:
+    ns_per_number: 0.01591
   Threefry4x32-20:
     ns_per_number: 0.01593
 Generate in kernel, using all outputs:
   melty2:
-    ns_per_number: 0.005573
+    ns_per_number: 0.005741
   Philox4x32-10:
-    ns_per_number: 0.002136
+    ns_per_number: 0.002137
   Threefry4x32-20:
-    ns_per_number: 0.005287
+    ns_per_number: 0.005295
 Generate in kernel, one 32bit number per counter:
   melty2:
-    ns_per_number: 0.005573
+    ns_per_number: 0.005741
   Philox4x32-10:
-    ns_per_number: 0.007526
+    ns_per_number: 0.007542
   Threefry4x32-20:
-    ns_per_number: 0.01923
+    ns_per_number: 0.01926
 Memset of device memory (reference):
-  ns_per_number: 0.01592
+  ns_per_number: 0.01594
 Key derivation of melty2 (reference):
-  ns_per_key: 0.05394
+  ns_per_key: 0.05396
