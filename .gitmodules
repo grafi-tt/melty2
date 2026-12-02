@@ -2,3 +2,6 @@
 	path = third_party/cpu_features
 	url = https://github.com/google/cpu_features
 	branch = d3b2440fcfc25fe8e6d0d4a85f06d68e98312f5b
+[submodule "search/third_party/testu01_gpu"]
+	path = search/third_party/testu01_gpu
+	url = https://github.com/grafi-tt/testu01_gpu

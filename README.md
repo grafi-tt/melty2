@@ -335,7 +335,7 @@ The original kernel designed by the author had 22 steps. It was shortened to 20 
 
 ### Weak keys
 
-When each of a huge number of threads uses its own seed, a key with some structure, such as a zero word, appears with a non-negligible probability. Such keys were first tested at reduced steps by the differential metric and by selected tests of BigCrush on GPU (reimplemented by [testu01_gpu](testu01_gpu)), and then by TestU01 BigCrush and PractRand on CPU (see [Statistical tests](#statistical-tests)).
+When each of a huge number of threads uses its own seed, a key with some structure, such as a zero word, appears with a non-negligible probability. Such keys were first tested at reduced steps by the differential metric and by selected tests of BigCrush on GPU (reimplemented by [testu01_gpu](https://github.com/grafi-tt/testu01_gpu)), and then by TestU01 BigCrush and PractRand on CPU (see [Statistical tests](#statistical-tests)).
 
 The weak keys considered are as follows:
 

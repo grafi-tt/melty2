@@ -4,8 +4,8 @@
 #   MELTY2_SEARCH_CPU     build/{prof,rank,sa,weakkeys}_cpu with the CPU metric, build/check and build/state (ON)
 #   MELTY2_SEARCH_GPU     build/{prof,rank,sa,weakkeys}_gpu with the GPU metric (OFF)
 #   MELTY2_SEARCH_STEST   build/testu01_stest by the library testu01_gpu: an installed one (find_package; of the same
-#                         backend), or else ../testu01_gpu built along (with its options: TestU01_ROOT,
-#                         TESTU01_GPU_HOST_FLAGS; its backend is that of the search) (OFF)
+#                         backend), or else the submodule third_party/testu01_gpu built along (with its options:
+#                         TestU01_ROOT, TESTU01_GPU_HOST_FLAGS; its backend is that of the search) (OFF)
 #   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
@@ -139,8 +139,13 @@ if(MELTY2_SEARCH_STEST)
     find_package(testu01_gpu 0.1 CONFIG QUIET)
   endif()
   if(NOT TARGET testu01_gpu::testu01_gpu)
+    set(testu01_gpu_dir ${CMAKE_CURRENT_SOURCE_DIR}/third_party/testu01_gpu)
+    if(NOT EXISTS ${testu01_gpu_dir}/CMakeLists.txt)
+      message(FATAL_ERROR "testu01_gpu is neither installed nor checked out at ${testu01_gpu_dir} "
+        "(git submodule update --init search/third_party/testu01_gpu)")
+    endif()
     set(TESTU01_GPU_EXAMPLES OFF CACHE BOOL "build the example splitmix_bigcrush")
-    add_subdirectory(${root}/testu01_gpu ${CMAKE_BINARY_DIR}/testu01_gpu)
+    add_subdirectory(${testu01_gpu_dir} ${CMAKE_BINARY_DIR}/testu01_gpu)
   endif()
   # (host code calling the library: HIP for hip_runtime.h; with CUDA, C++ with the runtime of CUDA)
   if(gpu_lang STREQUAL "HIP")

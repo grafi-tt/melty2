@@ -53,7 +53,7 @@
 // and counter order, before the line "score ...".
 //
 //
-// The tests are those of the library testu01_gpu (../testu01_gpu, see its README.md), on the outputs of
+// The tests are those of the library testu01_gpu (third_party/testu01_gpu, see its README.md), on the outputs of
 // the first M ops of the structure as a counter-based generator: the position of the sequence is the
 // counter (or that of the interleaved streams, see --streams).
 #include <algorithm>
