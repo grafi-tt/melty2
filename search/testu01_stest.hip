@@ -114,21 +114,22 @@ struct Gen {
     uint32_t k[6];
     int swp;
     int sbits = 0, cbit = -1, kword = -1;
-    // the parameters of the generator source (see generator_source)
-    testu01_gpu::Params params() const {
-        testu01_gpu::Params p{};
-        std::copy(k, k + 6, p.w);
-        p.w[6] = static_cast<uint32_t>(swp);
-        p.w[7] = static_cast<uint32_t>(sbits);
-        p.w[8] = static_cast<uint32_t>(cbit);
-        p.w[9] = static_cast<uint32_t>(kword);
-        return p;
+    // the state of the generator source at the position 0 (see generator_source)
+    testu01_gpu::State state() const {
+        testu01_gpu::State s{};
+        std::copy(k, k + 6, s.w);
+        s.w[6] = static_cast<uint64_t>(swp);
+        s.w[7] = static_cast<uint64_t>(sbits);
+        s.w[8] = static_cast<uint64_t>(cbit);
+        s.w[9] = static_cast<uint64_t>(kword);
+        return s;  // (and the position w[10] = 0)
     }
 };
 
 // The structure as a generator for testu01_gpu: the ops as straight-line code on the words v[w][l] of the
 // lanes l (which is several times faster than interpreting the ops on GPU), the output being the word
-// written by the last op; the counter and the key as in melty2, and the streams of Gen.
+// written by the last op; the counter and the key as in melty2, and the streams of Gen. The state is that of
+// Gen.state() with the position (w[10]), which a jump adds to.
 std::string generator_source(const arx::Arx &a) {
     std::string ops;
     for (const arx::Op &o : a) {
@@ -145,8 +146,12 @@ std::string generator_source(const arx::Arx &a) {
     return R"(
 __device__ inline uint32_t rotl_u(uint32_t x, int r) { return x << r | x >> (32 - r); }
 
-__device__ inline void testu01_gpu_generate(const testu01_gpu::Params &g, uint64_t p0, uint32_t (&out)[testu01_gpu::kLanes]) {
+__device__ inline void testu01_gpu_jump(testu01_gpu::State &g, uint64_t n) { g.w[10] += n; }
+
+__device__ inline void testu01_gpu_next(testu01_gpu::State &g, uint32_t (&out)[testu01_gpu::kLanes]) {
     constexpr int kLanes = testu01_gpu::kLanes;
+    const uint64_t p0 = g.w[10];
+    g.w[10] = p0 + kLanes;
     const int swp = static_cast<int>(g.w[6]), sbits = static_cast<int>(g.w[7]), cbit = static_cast<int>(g.w[8]), kword = static_cast<int>(g.w[9]);
     uint32_t v[6][kLanes];
 #pragma unroll
@@ -156,7 +161,8 @@ __device__ inline void testu01_gpu_generate(const testu01_gpu::Params &g, uint64
         if (cbit >= 0) c += s << cbit;
         if (swp) c = c << 32 | c >> 32;
         const uint32_t lo = static_cast<uint32_t>(c), hi = static_cast<uint32_t>(c >> 32);
-        uint32_t k[6] = {g.w[0], g.w[1], g.w[2], g.w[3], g.w[4], g.w[5]};
+        uint32_t k[6];
+        for (int i = 0; i < 6; ++i) k[i] = static_cast<uint32_t>(g.w[i]);
         if (kword >= 0) k[kword] ^= static_cast<uint32_t>(s);
         v[0][l] = k[0] ^ lo; v[1][l] = k[1] + hi; v[2][l] = k[2] ^ hi; v[3][l] = k[3] + lo;
         v[4][l] = k[4]; v[5][l] = k[5];
@@ -184,7 +190,7 @@ Summary run_tests(const Options &o, testu01_gpu::Battery &battery, const testu01
     testu01_gpu::Options t = o.t;
     if (!o.quiet)
         t.report = [](const testu01_gpu::Result &r) { std::cout << testu01_gpu::format(r) << std::endl; };
-    return battery.run(gen, g.params(), t);
+    return battery.run(gen, g.state(), t);
 }
 
 // the streams of g by the spec "ctr:b:c" or "key:b:w" (see --streams), or a single stream for "-"

@@ -136,7 +136,7 @@ endif()
 
 if(MELTY2_SEARCH_STEST)
   if(NOT TARGET testu01_gpu::testu01_gpu)
-    find_package(testu01_gpu 0.1 CONFIG QUIET)
+    find_package(testu01_gpu 0.2 CONFIG QUIET)
   endif()
   if(NOT TARGET testu01_gpu::testu01_gpu)
     set(testu01_gpu_dir ${CMAKE_CURRENT_SOURCE_DIR}/third_party/testu01_gpu)
