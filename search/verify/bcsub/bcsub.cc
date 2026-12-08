@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // bcsub [flags] structure M seed swap [tests...] : tests of TestU01 for the first M ops of the
-// structure (see gen.cc), by default the selected tests of BigCrush (by the numbers of
+// structure (see ../gen.cc), by default the selected tests of BigCrush (by the numbers of
 // bbattery_RepeatBigCrush), which are a subset that took long for weak structures if no test is given.
 //   --battery B      small, crush or big for the whole SmallCrush, Crush or BigCrush
 //   --streams S      the interleaved outputs of 2^b streams "ctr:b:c" (b <= 12), as testu01_stest --streams:

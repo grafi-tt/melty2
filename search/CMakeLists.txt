@@ -5,12 +5,15 @@
 #   MELTY2_SEARCH_GPU     build/{prof,rank,sa,weakkeys}_gpu with the GPU metric (OFF)
 #   MELTY2_SEARCH_STEST   build/testu01_stest by the library testu01_gpu: an installed one (find_package; of the same
 #                         backend), or else the submodule third_party/testu01_gpu built along (with its options:
-#                         TestU01_ROOT, TESTU01_GPU_HOST_FLAGS; its backend is that of the search) (OFF)
+#                         TESTU01_GPU_HOST_FLAGS, and TestU01 below; its backend is that of the search) (OFF)
 #   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
 #   MELTY2_VERIFY         build/{gen,genlow,genpair} on the output streams of structures given at run time (ON)
-#   MELTY2_VERIFY_BCSUB   build/bcsub, tests of TestU01 on them (an installation of TestU01, under TestU01_ROOT if given) (OFF)
+#   MELTY2_VERIFY_BCSUB   build/bcsub, tests of TestU01 on them (OFF)
+#   TESTU01_GPU_BUILD_TESTU01  build TestU01 from its source, downloaded from GitHub, for bcsub and the submodule
+#                         testu01_gpu (by the modules of the submodule), else an installation of it, under TestU01_ROOT if
+#                         given (ON)
 #   MELTY2_VERIFY_PRACTRAND  build/RNG_test of PractRand 0.94, downloaded from SourceForge (OFF)
 #   MELTY2_VERIFY_HWD     build/hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr) (OFF)
 #   CMAKE_HIP_ARCHITECTURES   (HIP) the GPU architectures of the HIP code (default gfx1030)
@@ -25,6 +28,7 @@ option(MELTY2_SEARCH_STEST "build testu01_stest by the library testu01_gpu" OFF)
 option(MELTY2_SEARCH_NATIVE "-march=native for the code of the CPU" ON)
 option(MELTY2_VERIFY "build gen, genlow and genpair on the output streams of structures" ON)
 option(MELTY2_VERIFY_BCSUB "build bcsub, tests of TestU01 on the output streams of structures" OFF)
+option(TESTU01_GPU_BUILD_TESTU01 "build TestU01 from its source for bcsub and testu01_gpu (else an installation)" ON)
 option(MELTY2_VERIFY_PRACTRAND "build RNG_test of PractRand 0.94, downloaded from SourceForge" OFF)
 option(MELTY2_VERIFY_HWD "build hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr)" OFF)
 
@@ -165,9 +169,12 @@ if(MELTY2_SEARCH_STEST)
 endif()
 
 # The tools on the output streams of structures given at run time (verify/), and the statistical test suites on them
-# (verify/practrand.sh, and hwd32), whose sources are downloaded at the configuration
+# (bcsub with TestU01, verify/practrand.sh, and hwd32), whose sources are downloaded at the configuration
 if(MELTY2_VERIFY OR MELTY2_VERIFY_BCSUB OR MELTY2_VERIFY_HWD)
   add_subdirectory(verify)
+endif()
+if(MELTY2_VERIFY_BCSUB)
+  add_subdirectory(verify/bcsub)
 endif()
 if(MELTY2_VERIFY_PRACTRAND)
   add_subdirectory(verify/practrand)
