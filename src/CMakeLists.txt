@@ -97,9 +97,9 @@ get_target_property(melty2_use_pic_ melty2 POSITION_INDEPENDENT_CODE)
 set_target_properties(${MELTY2_RAWBLKGEN_LIBS} PROPERTIES POSITION_INDEPENDENT_CODE ${melty2_use_pic_})
 
 # The library melty2_bulkgen_swap32ctr is for the bulk generation with the lower and upper 32bit of the counter swapped,
-# built from the same sources with MELTY2_INTERNAL_SWAP32_CTR. It is for the testing, such as the statistical tests of
-# the other counter order (the upper 32bit incrementing first) by bigcrush/; it is not a part of the melty2 API and is
-# not installed. It is built only for the targets linking it.
+# built from the same sources with MELTY2_INTERNAL_SWAP32_CTR. It is for the testing of the other counter order (the
+# upper 32bit incrementing first), by test/; it is not a part of the melty2 API and is not installed. It is built only
+# for the targets linking it.
 foreach(l ${MELTY2_RAWBLKGEN_SWAP32CTR_LIBS})
   list(APPEND MELTY2_RAWBLKGEN_SWAP32CTR_OBJS $<TARGET_OBJECTS:${l}>)
 endforeach()
