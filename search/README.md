@@ -2,7 +2,7 @@
 
 Tools used to design the melty2 kernel: the counter-differential bias metric, the simulated annealing search of ARX structures, the evaluation of structured ("weak") keys, and generators of output streams for statistical test suites. See [doc/kernel_search.md](../doc/kernel_search.md) for the method and the results.
 
-The code in this directory is distributed under the [Apache License 2.0](LICENSE), unlike the rest of melty2 (CC0). `testu01_stest` uses the library [testu01_gpu](https://github.com/grafi-tt/testu01_gpu), which reimplements tests of [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html) after its source code, so it is also subject to the license of TestU01 ([LICENSE.TestU01](LICENSE.TestU01)), which permits only non-commercial use; see [NOTICE](NOTICE).
+The code in this directory is distributed under the [Apache License 2.0](LICENSE), unlike the rest of melty2 (CC0).
 
 ## Build
 

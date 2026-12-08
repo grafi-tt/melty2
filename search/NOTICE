@@ -3,11 +3,23 @@ Copyright (c) 2026 Shunsuke Shimizu
 
 The code in this directory is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-testu01_stest uses the library testu01_gpu (third_party/testu01_gpu), which reimplements the tests of BigCrush of
-TestU01 after the source code of TestU01 1.2.3, and links its probdist and mylib libraries. So the
-program testu01_stest is also subject to the license of TestU01 (see LICENSE.TestU01 and
-third_party/testu01_gpu/NOTICE), which permits use for non-commercial purposes only:
+testu01_stest uses the library testu01_gpu (third_party/testu01_gpu), which reimplements
+the tests of TestU01 suite, whose copyright is as follows.
 
-  TestU01
-  Copyright (c) 2002 Pierre L'Ecuyer, DIRO, Université de Montréal.
-  All rights reserved.
+---
+
+Copyright (c) 2002 Pierre L'Ecuyer and Université de Montréal.
+Web address: http://www.iro.umontreal.ca/~lecuyer/
+All rights reserved.
+
+TestU01 is distributed under the terms of the Apache License Version 2.0.
+See http://www.apache.org/licenses/ (Changed on November 9, 2020)
+This notice superseeds what was written in previous versions and in the files that comprise TestU01.
+
+In scientific publications which used this software, please cite it as:
+P. L'Ecuyer and R. Simard, TestU01: A C Library for Empirical Testing of Random Number Generators, ACM Transactions on Mathematical Software, Vol. 33, 4, article 22, 2007.
+P L’Ecuyer and R Simard, TestU01: A software library in ANSI C for empirical testing of random number generators, User's Guide, DIRO, University of Montreal, 2013, http://simul.iro.umontreal.ca/testu01/
+
+Any changes made to this package must be clearly identified as such. Redistributions of source code must retain this copyright notice and the following disclaimer:
+
+THIS PACKAGE IS PROVIDED "AS IS" AND WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
