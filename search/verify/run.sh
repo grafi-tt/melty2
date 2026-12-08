@@ -1,6 +1,6 @@
 #!/bin/sh
 # SPDX-License-Identifier: Apache-2.0
-# run.sh TOOL "structure" M args... : build TOOL (gen, genlow, genpair, fperm or bcsub) with the first M
+# run.sh TOOL "structure" M args... : build TOOL (gen, genlow, genpair, or bcsub) with the first M
 # ops of the structure compiled in, and run it with the arguments args...
 # Builds are cached in ../build/verify/, and rebuilt when the source of the tool, the headers it uses or
 # mkkern.py or ../arx.py is newer. The tools are C++20 (CXX, CXXFLAGS), as the abseil of their logging and flags (found by pkg-config,

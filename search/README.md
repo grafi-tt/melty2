@@ -94,7 +94,6 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
   * `gen seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand.
   * `genlow [--shift=N] seed swap nbits`: the lower `nbits` bits of the outputs (after `>> shift`), packed.
   * `genpair seed swap mask mode`: two streams of keys sharing the words in `mask`, combined by xor, interleaving or subtraction.
-  * `fperm seed swap N r t`: the permutation test of `t`-tuples.
   * `bcsub [--battery=small|crush|big] [--streams=ctr:b:c] seed swap [tests...]`: selected tests of BigCrush, or the whole SmallCrush, Crush or BigCrush with `--battery` (needs TestU01; set `CXXFLAGS` and `LDFLAGS` for its location).
 
 * `verify/practrand.sh structure M seed swap [options...]`
