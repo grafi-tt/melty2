@@ -20,7 +20,7 @@ std::string structure_text(std::string_view arg);
 // the key, with the halves of c swapped if swp. The ops are written as straight-line C++ code over kLanes counters
 // (which the compiler vectorizes), compiled by the C++ compiler of the build into a shared object, and loaded. The
 // shared objects are cached by the hash of their source and the compiler command, so a structure is compiled once
-// (a second or so). The environment variables MELTY2_VERIFY_CXX, MELTY2_VERIFY_CXXFLAGS and MELTY2_VERIFY_CACHE
+// (in a tenth of a second or so). The environment variables MELTY2_VERIFY_CXX, MELTY2_VERIFY_CXXFLAGS and MELTY2_VERIFY_CACHE
 // replace the compiler, its flags and the directory of the cache (by default those of the build). The outputs are
 // checked against arx::eval when loaded. Throws std::invalid_argument for m out of [1, ops], and std::runtime_error
 // if the compilation or the loading fails.
