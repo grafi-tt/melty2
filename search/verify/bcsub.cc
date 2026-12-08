@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// bcsub [flags] seed swap [tests...] : tests of TestU01 for the compiled-in structure (see
-// run.sh), by default the selected tests of BigCrush (by the numbers of bbattery_RepeatBigCrush),
-// which are a subset that took long for weak structures if no test is given.
+// bcsub [flags] structure M seed swap [tests...] : tests of TestU01 for the first M ops of the
+// structure (see gen.cc), by default the selected tests of BigCrush (by the numbers of
+// bbattery_RepeatBigCrush), which are a subset that took long for weak structures if no test is given.
 //   --battery B      small, crush or big for the whole SmallCrush, Crush or BigCrush
 //   --streams S      the interleaved outputs of 2^b streams "ctr:b:c" (b <= 12), as testu01_stest --streams:
 //                    the output at the position p is that of the stream s = p mod 2^b at its index
 //                    p >> b, of the counter index + (s << c)
 #include <array>
+#include <memory>
 #include <optional>
 #include <stdexcept>
 #include <string>
@@ -23,7 +24,7 @@ extern "C" {
 #include "common/logging.hpp"
 #include "common/number.hpp"
 
-#include "kern.hpp"
+#include "verify/generator.hpp"
 
 ABSL_FLAG(std::string, battery, "", "small, crush or big for the whole SmallCrush, Crush or BigCrush (default: the selected tests)");
 ABSL_FLAG(std::string, streams, "", "the interleaved outputs of 2^b streams \"ctr:b:c\" (b <= 12), as testu01_stest --streams");
@@ -32,8 +33,11 @@ namespace melty2::search {
 
 namespace {
 
+constexpr int kLanes = verify::Generator::kLanes;
+
 // the generator state for next(), which TestU01 calls without arguments
 struct Stream {
+    std::unique_ptr<verify::Generator> gen;
     int swp = 0;
     arx::Key key{};
     int sbits = 0, cbit = 0;          // the streams (see -m); sbits = 0 for a single stream
@@ -46,13 +50,13 @@ struct Stream {
 void refill() {
     auto &st = stream;
     if (st.sbits == 0) {
-        for (size_t i = 0; i < st.buf.size(); i += kLanes, st.ctr += kLanes)
-            block(st.key.data(), st.ctr, st.swp, st.buf.data() + i);
+        st.gen->fill(st.key, st.ctr, st.swp, st.buf.data(), st.buf.size());
+        st.ctr += st.buf.size();
         return;
     }
     const uint64_t ns = uint64_t{1} << st.sbits;
     for (uint64_t s = 0; s < ns; ++s) {
-        block(st.key.data(), st.ctr + (s << st.cbit), st.swp, st.tmp.data());
+        st.gen->fill(st.key, st.ctr + (s << st.cbit), st.swp, st.tmp.data(), kLanes);
         for (int l = 0; l < kLanes; ++l) st.buf[(static_cast<uint64_t>(l) << st.sbits) | s] = st.tmp[l];
     }
     st.ctr += kLanes;
@@ -69,7 +73,7 @@ unsigned int next() {
 constexpr int kDefaultTests[] = {12, 22, 23, 24, 34, 40, 41, 42, 43, 44, 45, 66, 67, 76, 77, 78, 79, 80, 81, 82, 93, 94, 95, 96};
 
 int run(int argc, char **argv) {
-    const std::vector<std::string_view> arg = parse_flags(argc, argv, "bcsub [flags] seed swap [tests...]");
+    const std::vector<std::string_view> arg = parse_flags(argc, argv, "bcsub [flags] structure M seed swap [tests...]");
     const std::string battery = absl::GetFlag(FLAGS_battery), streams = absl::GetFlag(FLAGS_streams);
     if (!streams.empty()) {
         // "ctr:b:c"
@@ -91,20 +95,22 @@ int run(int argc, char **argv) {
         stream.buf.assign(static_cast<size_t>(kLanes) << stream.sbits, 0);
         stream.idx = stream.buf.size();
     }
-    if (arg.size() < 2) usage();
+    if (arg.size() < 4) usage();
     if (!battery.empty() && battery != "small" && battery != "crush" && battery != "big") usage();
-    if (!battery.empty() && arg.size() > 2) {
+    if (!battery.empty() && arg.size() > 4) {
         LOG(ERROR) << "test numbers are only for the selected tests of BigCrush";
         return 1;
     }
     const int narg = static_cast<int>(arg.size());
-    const auto s0 = number::parse<uint32_t>(arg[0]);
-    stream.swp = number::parse<int>(arg[1]);
+    const int m = number::parse<int>(arg[1]);
+    stream.gen = std::make_unique<verify::Generator>(arx::parse(verify::structure_text(arg[0])), m);
+    const auto s0 = number::parse<uint32_t>(arg[2]);
+    stream.swp = number::parse<int>(arg[3]);
     stream.key = keymod::seed_key(s0);
     keymod::from_env(stream.key);
     std::array<int, 200> rep{};
-    if (narg > 2) {
-        for (int i = 2; i < narg; ++i) {
+    if (narg > 4) {
+        for (int i = 4; i < narg; ++i) {
             const int t = number::parse<int>(arg[i]);
             if (t < 1 || t > 106) {
                 LOG(ERROR) << "test numbers must be in [1, 106]";
@@ -115,7 +121,7 @@ int run(int argc, char **argv) {
     } else {
         for (const int t : kDefaultTests) rep[t] = 1;
     }
-    std::string name = "M=" + std::to_string(kKernM) + " seed0=" + std::to_string(s0) + (stream.swp ? " swap32" : "") +
+    std::string name = "M=" + std::to_string(m) + " seed0=" + std::to_string(s0) + (stream.swp ? " swap32" : "") +
                        (stream.sbits ? " streams=ctr:" + std::to_string(stream.sbits) + ":" + std::to_string(stream.cbit) : "");
     unif01_Gen *g = unif01_CreateExternGenBits(name.data(), next);
     if (battery.empty()) bbattery_RepeatBigCrush(g, rep.data());

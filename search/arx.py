@@ -8,13 +8,10 @@ The output of a prefix of m ops is the word written by op m - 1.
 """
 import dataclasses
 import enum
-import os
-import re
 
 MAX_OPS = 48  # arx::kMaxOps
 NUM_WORDS = 6
 MASK32 = 0xffffffff
-HPP = os.path.join(os.path.dirname(os.path.abspath(__file__)), "arx.hpp")
 
 
 class Kind(enum.Enum):
@@ -168,15 +165,6 @@ def parse(text: str) -> Arx:
         a.append(Op(kind, number(f[0], NUM_WORDS - 1), number(f[1], NUM_WORDS - 1),
                     number(f[2], 31) if kind is Kind.Rot else 0))
     return a
-
-
-def named(name: str) -> str:
-    """The text form of the structure arx::NAME of arx.hpp (e.g. kMelty2). Raises KeyError if there is none."""
-    with open(HPP) as f:
-        m = re.search(r"\b" + re.escape(name) + r'\s*=\s*"([^"]*)"', f.read())
-    if not m:
-        raise KeyError(f"no {name} in {HPP}")
-    return m.group(1)
 
 
 def to_string(a: Arx) -> str:

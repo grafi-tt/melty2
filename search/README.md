@@ -22,15 +22,16 @@ Options:
 * `MELTY2_SEARCH_STEST` (OFF): `testu01_stest`, with an installed [testu01_gpu](https://github.com/grafi-tt/testu01_gpu) (found by `find_package`, e.g. with `CMAKE_PREFIX_PATH`), or else the submodule `third_party/testu01_gpu` built along with its options (`TestU01_ROOT` for the prefix of TestU01, and `TESTU01_GPU_HOST_FLAGS=-march=native` for the SIMD of the host in LinearComp).
 * `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([common/gpu_runtime.hpp](common/gpu_runtime.hpp)), and `third_party/testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
 * `MELTY2_SEARCH_NATIVE` (ON): `-march=native` for the code of the CPU (not the GPU code).
+* `MELTY2_VERIFY` (ON): `gen`, `genlow` and `genpair`, on the output streams of structures given at run time (see below).
+* `MELTY2_VERIFY_BCSUB` (OFF): `bcsub`, tests of TestU01 on them, with an installation of [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html) (found by CMake, under `TestU01_ROOT` if given).
 * `MELTY2_VERIFY_PRACTRAND` (OFF): `RNG_test` of [PractRand](https://pracrand.sourceforge.net/) 0.94 (public domain), for `verify/practrand.sh`. Its source is downloaded from SourceForge at the configuration (checked by its SHA-256), and patched by [verify/practrand/](verify/practrand) (`patch` is required): `show_checkpoint()` of `RNG_test` ends without returning its value, by which current GCC builds an `RNG_test` crashing after its first report, and some includes differ from the headers in case.
-* `MELTY2_VERIFY_HWD` (OFF): `hwd32`, the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) of 32bit words, on the output stream of a structure compiled in (see `hwd32` below). Its source `hwd.c` (GPL, so `hwd32` is GPL as well) is downloaded from [vigna/hwd-repr](https://github.com/vigna/hwd-repr) at a fixed commit (checked by its SHA-256), and built with [verify/hwd/prngs_hwd.c](verify/hwd/prngs_hwd.c); the test is the same as that of `hwd.c` at prng.di.unimi.it, which differs in comments and in the allocation of memory.
-* `MELTY2_VERIFY_HWD_STRUCTURE` (`kMelty2`): the structure of `hwd32`, a name `kXxx` of [arx.hpp](arx.hpp) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment; relative to this directory). `verify/mkkern.py` makes its `kern.hpp` at the build, and writes the files it read to a depfile, so that the build remakes `hwd32` when they change without the configuration again.
+* `MELTY2_VERIFY_HWD` (OFF): `hwd32`, the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) of 32bit words, on the output stream of a structure given at run time (see `hwd32` below). Its source `hwd.c` (GPL, so `hwd32` is GPL as well) is downloaded from [vigna/hwd-repr](https://github.com/vigna/hwd-repr) at a fixed commit (checked by its SHA-256), and built with [verify/hwd/prngs_hwd.c](verify/hwd/prngs_hwd.c); the test is the same as that of `hwd.c` at prng.di.unimi.it, which differs in comments and in the allocation of memory.
 * `CMAKE_HIP_ARCHITECTURES` (gfx1030): the GPU architectures of the HIP code.
 * `CMAKE_CUDA_ARCHITECTURES` (native, the GPUs of the build machine): the GPU architectures of the CUDA code.
 
-The tools are written in C++20, and the GPU metric in HIP or CUDA (C++20 as well), as they log by [abseil](https://abseil.io/docs/cpp/guides/logging) (`LOG` and `CHECK` to stderr; the results go to stdout), whose installed package (`find_package(absl)`, e.g. `dev-cpp/abseil-cpp`) is required and is built in C++20 on current systems; `verify/run.sh` finds it by `pkg-config`. `melty2_init.c` of the library is compiled as C, and so is `verify/hwd/prngs_hwd.c`, which is included into `hwd.c`. The GPU metric is about 50 times faster than the single-threaded CPU one (Radeon RX 6800 vs a core of Ryzen 9 9950X). The CPU and GPU tools compute the same statistic, but use different random counters, so they agree only statistically.
+The tools are written in C++20, and the GPU metric in HIP or CUDA (C++20 as well), as they log by [abseil](https://abseil.io/docs/cpp/guides/logging) (`LOG` and `CHECK` to stderr; the results go to stdout), whose installed package (`find_package(absl)`, e.g. `dev-cpp/abseil-cpp`) is required and is built in C++20 on current systems. `melty2_init.c` of the library is compiled as C, and so is `verify/hwd/prngs_hwd.c`, which is included into `hwd.c`. The GPU metric is about 50 times faster than the single-threaded CPU one (Radeon RX 6800 vs a core of Ryzen 9 9950X). The CPU and GPU tools compute the same statistic, but use different random counters, so they agree only statistically.
 
-The tools are checked to build and run only on Ubuntu 26.04, and assume its compilers, CMake and Python (3.14, for the scripts and `verify/mkkern.py` of the build).
+The tools are checked to build and run only on Ubuntu 26.04, and assume its compilers, CMake and Python (3.14, for the scripts). The tools of `verify/` also run the C++ compiler of the build at run time (see below).
 
 ## Structures
 
@@ -87,22 +88,22 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
   The C source of the structure as a counter-based generator, `uint32_t melty2_name(const uint32_t k[6], uint64_t ctr)`, with the structure and the op of every statement in comments; those of the leading candidates of the search are in [../doc/searched_kernels/](../doc/searched_kernels).
 
-* `verify/run.sh TOOL structure M args...`
+* `build/TOOL structure M args...` (`MELTY2_VERIFY`, `MELTY2_VERIFY_BCSUB`)
 
-  Builds `TOOL` with the first `M` ops of the structure compiled in (cached in `build/verify/`, and rebuilt when the source is updated), and runs it with `args...`. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
+  The tools on the output stream of the first `M` ops of the structure: the ops themselves, a name `kXxx` of [arx.hpp](arx.hpp) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment). The structure is compiled at run time by [verify/generator.hpp](verify/generator.hpp): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (gen makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
 
-  * `gen seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand.
-  * `genlow [--shift=N] seed swap nbits`: the lower `nbits` bits of the outputs (after `>> shift`), packed.
-  * `genpair seed swap mask mode`: two streams of keys sharing the words in `mask`, combined by xor, interleaving or subtraction.
-  * `bcsub [--battery=small|crush|big] [--streams=ctr:b:c] seed swap [tests...]`: selected tests of BigCrush, or the whole SmallCrush, Crush or BigCrush with `--battery` (needs TestU01; set `CXXFLAGS` and `LDFLAGS` for its location).
+  * `gen structure M seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand.
+  * `genlow [--shift=N] structure M seed swap nbits`: the lower `nbits` bits of the outputs (after `>> shift`), packed.
+  * `genpair structure M seed swap mask mode`: two streams of keys sharing the words in `mask`, combined by xor, interleaving or subtraction.
+  * `bcsub [--battery=small|crush|big] [--streams=ctr:b:c] structure M seed swap [tests...]`: selected tests of BigCrush, or the whole SmallCrush, Crush or BigCrush with `--battery`.
 
 * `verify/practrand.sh structure M seed swap [options...]`
 
-  PractRand on the output stream of `gen`: `verify/run.sh gen structure M seed swap | build/RNG_test stdin32 options...`, by default with `-tlmin 512MB -tlmax 64GB -tlfail` (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure). `RNG_TEST` gives another `RNG_test`.
+  PractRand on the output stream of `gen`: `build/gen structure M seed swap | build/RNG_test stdin32 options...`, by default with `-tlmin 512MB -tlmax 64GB -tlfail` (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure). `GEN` and `RNG_TEST` give another `gen` and `RNG_test`.
 
-* `[MELTY2_HWD_M=M] [MELTY2_HWD_SEED=seed] [MELTY2_HWD_SWAP=swap] build/hwd32 options...`
+* `[MELTY2_HWD_STRUCTURE=structure] [MELTY2_HWD_M=M] [MELTY2_HWD_SEED=seed] [MELTY2_HWD_SWAP=swap] build/hwd32 options...`
 
-  The Hamming-weight dependency test on the output stream of the first `M` ops of `MELTY2_VERIFY_HWD_STRUCTURE` (by default all of them), the same stream as that of `gen seed swap` (seed and swap 0 by default; `MELTY2_KEYMOD` as well), made in the process by [verify/hwd/hwd_gen.cc](verify/hwd/hwd_gen.cc) (about 3.6 GB/s on a core of Ryzen 9 9950X). The parameters are environment variables, as `hwd.c` takes its own arguments, e.g. `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes, the p-values as they go, stopping below 1e-20).
+  The Hamming-weight dependency test on the output stream of the first `M` ops of the structure (by default `kMelty2`, and all of its ops), the same stream as that of `gen structure M seed swap` (seed and swap 0 by default; `MELTY2_KEYMOD` as well), made in the process by [verify/hwd/hwd_gen.cc](verify/hwd/hwd_gen.cc) (about 3.6 GB/s on a core of Ryzen 9 9950X). The parameters are environment variables, as `hwd.c` takes its own arguments, e.g. `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes, the p-values as they go, stopping below 1e-20).
 
 ## Example
 
@@ -111,5 +112,5 @@ cmake -B build -DMELTY2_SEARCH_GPU=ON && cmake --build build
 build/check
 build/prof_gpu "$(sed -n 's/^gr10_4: //p' candidates.txt)" 10 20 16 4194304
 build/weakkeys_gpu --nbase=8 "$(sed -n 's/^gr10_4: //p' candidates.txt)" 15 20 4194304 weak/weak32.lst
-MELTY2_KEYMOD='4=z,5=z' verify/run.sh gen "$(sed -n 's/^gr10_4: //p' candidates.txt)" 20 1 0 | RNG_test stdin32 -tlmax 64GB
+MELTY2_KEYMOD='4=z,5=z' build/gen "$(sed -n 's/^gr10_4: //p' candidates.txt)" 20 1 0 | RNG_test stdin32 -tlmax 64GB
 ```

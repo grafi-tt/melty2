@@ -9,9 +9,10 @@
 #   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
+#   MELTY2_VERIFY         build/{gen,genlow,genpair} on the output streams of structures given at run time (ON)
+#   MELTY2_VERIFY_BCSUB   build/bcsub, tests of TestU01 on them (an installation of TestU01, under TestU01_ROOT if given) (OFF)
 #   MELTY2_VERIFY_PRACTRAND  build/RNG_test of PractRand 0.94, downloaded from SourceForge (OFF)
 #   MELTY2_VERIFY_HWD     build/hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr) (OFF)
-#   MELTY2_VERIFY_HWD_STRUCTURE  the structure of hwd32: a name of arx.hpp, or @FILE (kMelty2)
 #   CMAKE_HIP_ARCHITECTURES   (HIP) the GPU architectures of the HIP code (default gfx1030)
 #   CMAKE_CUDA_ARCHITECTURES  (CUDA) the GPU architectures of the CUDA code (default native: the GPUs of the build
 #                         machine)
@@ -22,6 +23,8 @@ option(MELTY2_SEARCH_CPU "build the tools with the CPU metric" ON)
 option(MELTY2_SEARCH_GPU "build the tools with the GPU metric" OFF)
 option(MELTY2_SEARCH_STEST "build testu01_stest by the library testu01_gpu" OFF)
 option(MELTY2_SEARCH_NATIVE "-march=native for the code of the CPU" ON)
+option(MELTY2_VERIFY "build gen, genlow and genpair on the output streams of structures" ON)
+option(MELTY2_VERIFY_BCSUB "build bcsub, tests of TestU01 on the output streams of structures" OFF)
 option(MELTY2_VERIFY_PRACTRAND "build RNG_test of PractRand 0.94, downloaded from SourceForge" OFF)
 option(MELTY2_VERIFY_HWD "build hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr)" OFF)
 
@@ -161,8 +164,11 @@ if(MELTY2_SEARCH_STEST)
   endif()
 endif()
 
-# The statistical test suites on the output streams (verify/practrand.sh, and hwd32 with the structure compiled in),
-# their sources downloaded at the configuration
+# The tools on the output streams of structures given at run time (verify/), and the statistical test suites on them
+# (verify/practrand.sh, and hwd32), whose sources are downloaded at the configuration
+if(MELTY2_VERIFY OR MELTY2_VERIFY_BCSUB OR MELTY2_VERIFY_HWD)
+  add_subdirectory(verify)
+endif()
 if(MELTY2_VERIFY_PRACTRAND)
   add_subdirectory(verify/practrand)
 endif()

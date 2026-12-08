@@ -55,7 +55,7 @@ The tools are in [search/](../../search). The outputs were made by
 
 ```sh
 S="R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1"
-MELTY2_KEYMOD=MOD search/verify/run.sh bcsub "$S" M --battery=big [--streams=ctr:b:c] SEED SWAP
+MELTY2_KEYMOD=MOD search/build/bcsub --battery=big [--streams=ctr:b:c] "$S" M SEED SWAP
 ```
 
-with M = 19 (the kernel) or 16 to 18, MOD the key modification (see [search/keymod.hpp](../../search/keymod.hpp); e.g. `3=z`, `3=n0`, `1=e0,3=a0x0000ffff`, `4=z,5=z`), and SWAP = 0 (default counter order) or 1 (halves swapped). For M = 19, the outputs are those of the library: `run_bigcrush SEED` and `run_bigcrush --swap32-ctr SEED` (built with `MELTY2_ENABLE_BIGCRUSH`) test the same sequences. The results of the 20-step kernel of the development versions are in the history of the repository before melty2 0.1.
+(`bcsub` built by `MELTY2_VERIFY_BCSUB`) with M = 19 (the kernel) or 16 to 18, MOD the key modification (see [search/keymod.hpp](../../search/keymod.hpp); e.g. `3=z`, `3=n0`, `1=e0,3=a0x0000ffff`, `4=z,5=z`), and SWAP = 0 (default counter order) or 1 (halves swapped). For M = 19, the outputs are those of the library: `run_bigcrush SEED` and `run_bigcrush --swap32-ctr SEED` (built with `MELTY2_ENABLE_BIGCRUSH`) test the same sequences. The results of the 20-step kernel of the development versions are in the history of the repository before melty2 0.1.

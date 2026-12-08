@@ -214,4 +214,12 @@ inline constexpr std::string_view kMelty2Dev20 =
 inline constexpr std::string_view kMelty2Orig22 =
     "R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 0;R2 1 13;A3 2;R0 3 18;A0 2";
 
+// the structure of a name of the constants above (e.g. "kMelty2"); throws std::invalid_argument for another name
+inline std::string_view named(std::string_view name) {
+    if (name == "kMelty2") return kMelty2;
+    if (name == "kMelty2Dev20") return kMelty2Dev20;
+    if (name == "kMelty2Orig22") return kMelty2Orig22;
+    throw std::invalid_argument(std::format("no structure {} in arx.hpp", name));
+}
+
 }  // namespace melty2::search::arx
