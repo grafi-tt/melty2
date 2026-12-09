@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // practrand [flags] [-- RNG_test options...] : PractRand (RNG_test stdin32) on the output stream of the flags of
-// ../stream.hpp (--structure, --m, --seed, --swap, --pair, --streams), written to the stdin of RNG_test, which is run
+// ../stream.h (--structure, --m, --seed, --swap, --pair, --streams), written to the stdin of RNG_test, which is run
 // by fork and exec. The positional arguments are the options of RNG_test ("--" before them, as they start with "-"), by
 // default "-tlmin 512MB -tlmax 64GB -tlfail" (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure; without
 // -tlmin, RNG_test starts the reports after 1.5 seconds, at a length depending on the speed). The exit status is that
@@ -20,9 +20,9 @@
 #include <string_view>
 #include <vector>
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "verify/stream.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "verify/stream.h"
 
 #ifndef MELTY2_VERIFY_RNG_TEST
 #define MELTY2_VERIFY_RNG_TEST "RNG_test"

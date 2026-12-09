@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// CPU implementation of metric::bias_per_key() in metric.hpp. The statistic is the same as the GPU
+// CPU implementation of metric::bias_per_key() in metric.h. The statistic is the same as the GPU
 // version, though the random counters differ, so the results agree only statistically.
 #include <array>
 #include <cstring>
 
-#include "metric.hpp"
+#include "metric.h"
 
 namespace melty2::search::metric {
 
@@ -50,7 +50,7 @@ void trace(const arx::Arx& a, int mlo, int mhi, const Key& k, const std::array<u
 
 }  // namespace
 
-// See metric.hpp. For every key and delta, n (rounded up to a multiple of kLanes) random base counters
+// See metric.h. For every key and delta, n (rounded up to a multiple of kLanes) random base counters
 // c and c + delta are traced, and the differences of their outputs at every depth are histogrammed
 // (h[depth][addition or xor][window][top 8 bits]). The chi-square statistic of every histogram,
 // normalized as (chi2 - 255) / n, is summed into the bias of the key at the depth.

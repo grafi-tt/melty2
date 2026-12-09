@@ -16,7 +16,7 @@ the later ops are kept); with --sub, a new op type may also be S (a subtraction,
 the first N ops alternate R and A (or S with --sub), from an R: their moves keep their kind. With
 --max-sub K, a candidate has at most K S ops (S is for sparse keys; many make a structure obscure). A candidate
 must be arx::valid, propagate every key word by DEADLINE ops and repeat no op (as sa -R -P -D; checked
-by arx.py, as arx.hpp).
+by arx.py, as arx.h).
 
 The Metropolis test draws the threshold first and passes it to testu01_stest, which stops the tests of a
 candidate once its z-score is above it: so a candidate failing badly costs only its first failing tests. The

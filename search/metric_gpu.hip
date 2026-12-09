@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// GPU implementation (HIP or CUDA, see common/gpu_runtime.hpp) of metric::bias_per_key() in metric.hpp.
+// GPU implementation (HIP or CUDA, see common/gpu_runtime.h) of metric::bias_per_key() in metric.h.
 //
 // The structure is interpreted on the device: ops are packed into constant memory, and each thread
 // traces kPairs counter pairs. Histograms of up to kMaxGroup depths at a time are accumulated in shared memory,
@@ -10,9 +10,9 @@
 #include <algorithm>
 #include <cstring>
 
-#include "common/gpu_runtime.hpp"
-#include "common/logging.hpp"
-#include "metric.hpp"
+#include "common/gpu_runtime.h"
+#include "common/logging.h"
+#include "metric.h"
 
 namespace melty2::search::metric {
 
@@ -241,7 +241,7 @@ struct Device {
 
 static_assert(sizeof(Key) == 6 * sizeof(uint32_t), "the keys are copied as arrays of words");
 
-// See metric.hpp. The ops are packed into constant memory, and kdm is launched for every group of up
+// See metric.h. The ops are packed into constant memory, and kdm is launched for every group of up
 // to kMaxGroup depths. n is rounded up to a multiple of the pairs of a launch.
 std::vector<double> bias_per_key(const arx::Arx& a, int mlo, int mhi, const std::vector<Key>& keys, int n,
                                  uint64_t seed) {

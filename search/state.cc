@@ -39,12 +39,12 @@
 #include <thread>
 #include <vector>
 
-#include "arx.hpp"
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "common/number.hpp"
-#include "common/signal.hpp"
-#include "keymod.hpp"
+#include "arx.h"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "common/number.h"
+#include "common/signal.h"
+#include "keymod.h"
 
 ABSL_FLAG(int, ops, 12, "the number of ops of the head");
 ABSL_FLAG(std::vector<std::string>, words, (std::vector<std::string>{"0", "1", "2", "3"}),

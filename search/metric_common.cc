@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// The parts of metric.hpp shared by the CPU and the GPU metric.
+// The parts of metric.h shared by the CPU and the GPU metric.
 #include <algorithm>
 
-#include "metric.hpp"
+#include "metric.h"
 
 namespace melty2::search::metric {
 

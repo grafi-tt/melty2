@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // The output stream tested by the tools of verify/ (generate, bcsub, practrand and hwd32), given by their common
 // flags:
-//   --structure S  the structure: the ops, a name kXxx of arx.hpp, or @FILE (see structure_text; default kMelty2)
+//   --structure S  the structure: the ops, a name kXxx of arx.h, or @FILE (see structure_text; default kMelty2)
 //   --m M          the first M ops of the structure (default: all of them)
-//   --seed N       the key of melty2_init(N, 0, 0, 0) (default 0), modified by MELTY2_KEYMOD (see keymod.hpp)
+//   --seed N       the key of melty2_init(N, 0, 0, 0) (default 0), modified by MELTY2_KEYMOD (see keymod.h)
 //   --swap         the halves of the counter swapped (the upper 32bit incrementing first)
 //   --pair C:MASK  the outputs of two keys combined by C (xor, interleave or sub; see Combine): the key above, and that
 //                  of the seed N + 0x10000 sharing the words in MASK with it (bit i set: word i is shared)
 //   --streams ctr:b:c  the interleaved outputs of 2^b streams (1 <= b <= 12), as testu01_stest --streams: the output
 //                  at the position p is that of the stream s = p mod 2^b at its index p >> b, the position
 //                  index + (s << c) of the stream above
-// The tools take them by parse_flags of common/flags.hpp, and make the stream by Stream().
+// The tools take them by parse_flags of common/flags.h, and make the stream by Stream().
 #pragma once
 
 #include <cstddef>
@@ -19,8 +19,8 @@
 #include <string>
 #include <vector>
 
-#include "arx.hpp"
-#include "verify/generator.hpp"
+#include "arx.h"
+#include "verify/generator.h"
 
 namespace melty2::search::verify {
 

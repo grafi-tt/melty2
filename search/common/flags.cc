@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// The command lines of the search tools (see common/flags.hpp).
-#include "common/flags.hpp"
+// The command lines of the search tools (see common/flags.h).
+#include "common/flags.h"
 
 #include <cstdlib>
 #include <format>

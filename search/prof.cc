@@ -1,25 +1,25 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // prof [flags] "structure" mlo mhi nkeys n : counter-differential bias profile at the depths mlo..mhi
-// over random keys (see metric.hpp). The margin of a structure is its length minus the last depth whose
+// over random keys (see metric.h). The margin of a structure is its length minus the last depth whose
 // maximum bias is clearly above the noise.
 //   --seed N            seed of the keys and the counters (default 1)
 //   --weak_words N      words given a zero or a rotation relation in the weak keys (default 0, none)
-//   --pidfile F         write the process ID to the file F (see common/pidfile.hpp)
+//   --pidfile F         write the process ID to the file F (see common/pidfile.h)
 #include <format>
 #include <iostream>
 #include <stdexcept>
 #include <string_view>
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "common/number.hpp"
-#include "common/pidfile.hpp"
-#include "metric.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "common/number.h"
+#include "common/pidfile.h"
+#include "metric.h"
 
 ABSL_FLAG(uint64_t, seed, 1, "seed of the keys and the counters");
 ABSL_FLAG(int, weak_words, 0, "words given a zero or a rotation relation in the weak keys (0: none)");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.h)");
 
 namespace melty2::search {
 

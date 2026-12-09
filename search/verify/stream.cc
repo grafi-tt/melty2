@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// See stream.hpp.
-#include "verify/stream.hpp"
+// See stream.h.
+#include "verify/stream.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -9,11 +9,11 @@
 #include <stdexcept>
 #include <string_view>
 
-#include "common/flags.hpp"
-#include "common/number.hpp"
-#include "keymod.hpp"
+#include "common/flags.h"
+#include "common/number.h"
+#include "keymod.h"
 
-ABSL_FLAG(std::string, structure, "kMelty2", "the structure: the ops, a name kXxx of arx.hpp, or @FILE");
+ABSL_FLAG(std::string, structure, "kMelty2", "the structure: the ops, a name kXxx of arx.h, or @FILE");
 ABSL_FLAG(int, m, 0, "the first M ops of the structure (default: all of them)");
 ABSL_FLAG(uint32_t, seed, 0, "the key of melty2_init(seed, 0, 0, 0), modified by MELTY2_KEYMOD");
 ABSL_FLAG(bool, swap, false, "the halves of the counter swapped (the upper 32bit incrementing first)");

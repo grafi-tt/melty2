@@ -17,7 +17,7 @@
 #include <cstdint>
 #include <vector>
 
-#include "arx.hpp"
+#include "arx.h"
 
 namespace melty2::search::metric {
 

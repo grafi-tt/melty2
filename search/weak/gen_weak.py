@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Print a list of key modification specs (see keymod.hpp), one per line.
+"""Print a list of key modification specs (see keymod.h), one per line.
 
 The lists are the input of weakkeys, which compares the bias of the modified keys with that of random
 keys. They are deterministic (seeded), and weak/*.lst in the repository are their outputs.

@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// check : arx::kMelty2 in arx.hpp computes the same outputs as the kernel of the library (melty2_internal_kernel.h)
+// check : arx::kMelty2 in arx.h computes the same outputs as the kernel of the library (melty2_internal_kernel.h)
 #include <format>
 #include <iostream>
 
-#include "arx.hpp"
+#include "arx.h"
 #include "melty2_internal_kernel.h"
 
 int main() {

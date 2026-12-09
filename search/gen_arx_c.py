@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Print the C source of a structure as a counter-based generator.
 
-The function melty2_NAME(k, ctr) injects the counter into the key k[0..5] as arx.hpp (v0 = k0 ^ lo,
+The function melty2_NAME(k, ctr) injects the counter into the key k[0..5] as arx.h (v0 = k0 ^ lo,
 v1 = k1 + hi, v2 = k2 ^ hi, v3 = k3 + lo), applies the ops of the structure, and returns the word written
 by the last op. The comment at the top gives the structure in the notation of the search, and every
 statement the op it comes from. Key words that the structure never reads are left out (e.g. k[5] of a

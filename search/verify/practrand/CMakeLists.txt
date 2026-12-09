@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# build/practrand, PractRand on the output stream of the flags of ../stream.hpp (see practrand.cc), and build/RNG_test
+# build/practrand, PractRand on the output stream of the flags of ../stream.h (see practrand.cc), and build/RNG_test
 # of PractRand 0.94 (public domain), which it runs (MELTY2_VERIFY_PRACTRAND of ../../CMakeLists.txt).
 # The source is downloaded from SourceForge (checked by its SHA-256), patched by the *.patch here (by patch), and
 # built as unix/makefile of its distribution builds it, as it has no CMake build of its own.

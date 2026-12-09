@@ -3,9 +3,9 @@
 // weakkeys [flags] "structure" mlo mhi n list : differential bias of structured keys.
 //   --nbase N        number of base keys (default 2)
 //   --dump FILE      file to write the bias of every key at every depth
-//   --pidfile F      write the process ID to the file F (see common/pidfile.hpp)
+//   --pidfile F      write the process ID to the file F (see common/pidfile.h)
 //
-// Every line of the list file is a key modification spec (see keymod.hpp), applied to the keys of the
+// Every line of the list file is a key modification spec (see keymod.h), applied to the keys of the
 // seeds 1..nbase. 64 keys of the seeds 1000..1063 are the control. For every depth, the control
 // distribution, the number of structured keys above the control maximum, and the worst 8 structured
 // keys are printed. With dump, the bias of every key at every depth is written to the file as
@@ -20,17 +20,17 @@
 #include <string>
 #include <string_view>
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "common/number.hpp"
-#include "common/pidfile.hpp"
-#include "common/signal.hpp"
-#include "keymod.hpp"
-#include "metric.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "common/number.h"
+#include "common/pidfile.h"
+#include "common/signal.h"
+#include "keymod.h"
+#include "metric.h"
 
 ABSL_FLAG(int, nbase, 2, "number of base keys");
 ABSL_FLAG(std::string, dump, "", "file to write the bias of every key at every depth");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.h)");
 
 namespace melty2::search {
 

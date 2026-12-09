@@ -5,7 +5,7 @@
 //   z: k_i = 0          o: k_i = ~0          bN: k_i = 1 << N
 //   eJ: k_i = k_J       nJ: k_i = -k_J       mJ: k_i = k_J ^ 0x80000000     rJ:R: k_i = rotl(k_J, R)
 //   hV: k_i = V         aV: k_i &= V         qV: k_i |= V                   xV: k_i ^= V   (V: 0x... etc., see
-//   common/number.hpp) dJ:C: k_i = k_J + C (C: signed decimal)
+//   common/number.h) dJ:C: k_i = k_J + C (C: signed decimal)
 // e.g. "4=z,5=a0x0000ffff" makes k_4 zero and the upper half of k_5 zero.
 // Programs take the spec from the environment variable MELTY2_KEYMOD by from_env().
 #pragma once
@@ -19,8 +19,8 @@
 #include <string>
 #include <string_view>
 
-#include "arx.hpp"
-#include "common/number.hpp"
+#include "arx.h"
+#include "common/number.h"
 #include "melty2.h"
 
 namespace melty2::search::keymod {

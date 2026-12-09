@@ -20,7 +20,7 @@ Options:
 * `MELTY2_SEARCH_CPU` (ON): the tools with the CPU metric, `check` and `state`.
 * `MELTY2_SEARCH_GPU` (OFF): the tools with the GPU metric.
 * `MELTY2_SEARCH_STEST` (OFF): `testu01_stest`, with an installed [testu01_gpu](https://github.com/grafi-tt/testu01_gpu) (found by `find_package`, e.g. with `CMAKE_PREFIX_PATH`), or else the submodule `third_party/testu01_gpu` built along with its options (`TESTU01_GPU_HOST_FLAGS=-march=native` for the SIMD of the host in LinearComp, and TestU01 as below).
-* `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([common/gpu_runtime.hpp](common/gpu_runtime.hpp)), and `third_party/testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
+* `MELTY2_SEARCH_GPU_BACKEND` (HIP if a HIP compiler is found, else CUDA): the GPU backend of the two above, `HIP` (ROCm) or `CUDA`; the GPU code is written once ([common/gpu_runtime.h](common/gpu_runtime.h)), and `third_party/testu01_gpu` built along takes the same backend (an installed one must be of it). The two give the same results (the metric and the tests compared on a Radeon RX 6800 and a GeForce RTX 4070 Laptop GPU).
 * `MELTY2_SEARCH_NATIVE` (ON): `-march=native` for the code of the CPU (not the GPU code).
 * `MELTY2_VERIFY` (ON): `generate`, the output streams of structures given at run time (see below).
 * `MELTY2_VERIFY_BCSUB` (OFF): `bcsub`, tests of [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html) on them ([verify/bcsub/](verify/bcsub)).
@@ -43,17 +43,17 @@ A structure is written as ops separated by `;`, after the counter injection `v0 
 * `R d s r`: `v[d] = rotl(v[d] ^ v[s], r)`
 * `S d s`: `v[d] -= v[s]` (used by the search only with `sa --subtract`)
 
-The kernel of melty2 0.1 is `arx::kMelty2` in [arx.hpp](arx.hpp), and `build/check` confirms that it computes the same outputs as `include/melty2_internal_kernel.h`. [candidates.txt](candidates.txt) lists the structures compared in the search.
+The kernel of melty2 0.1 is `arx::kMelty2` in [arx.h](arx.h), and `build/check` confirms that it computes the same outputs as `include/melty2_internal_kernel.h`. [candidates.txt](candidates.txt) lists the structures compared in the search.
 
 ## Tools
 
 The tools take the required arguments as positional arguments, and the optional ones as flags: those of C++ by [abseil's flags](https://abseil.io/docs/cpp/guides/flags) (`--name=value` or `--name value`; a boolean flag `--name`, or `--noname`; `--help` lists them; no short forms, and flags and positional arguments in any order, `--` ending the flags); those of Python by `argparse`.
 
-The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or SIGTERM (a structure or key of `rank`, `weakkeys`, `state` and `testu01_stest`, an iteration of `sa`), exiting with the status 3, and a second one quits at once ([common/signal.hpp](common/signal.hpp): a thread waits for the signals, and the tools poll a flag); the results printed so far are kept, a structure of the score modes stopped midway printing no line.
+The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or SIGTERM (a structure or key of `rank`, `weakkeys`, `state` and `testu01_stest`, an iteration of `sa`), exiting with the status 3, and a second one quits at once ([common/signal.h](common/signal.h): a thread waits for the signals, and the tools poll a flag); the results printed so far are kept, a structure of the score modes stopped midway printing no line.
 
 * `prof [--seed=N] [--weak_words=N] [--pidfile=F] structure mlo mhi nkeys n`
 
-  The bias profile at the depths `mlo` to `mhi`, as the mean and the maximum over random keys, with `n` counter pairs per key and delta. The keys are from `seed` (default 1), and with `weak_words` > 0, some of them have a zero word or a rotation relation among the first `weak_words` words (see [metric.hpp](metric.hpp)).
+  The bias profile at the depths `mlo` to `mhi`, as the mean and the maximum over random keys, with `n` counter pairs per key and delta. The keys are from `seed` (default 1), and with `weak_words` > 0, some of them have a zero word or a rotation relation among the first `weak_words` words (see [metric.h](metric.h)).
 
 * `sa [--nkeys=N] [--pairs=N] [--weak_words=N] [--keyset=N] [--objective=N] [--checkpoint=F] [--pidfile=F] [--subtract] [--reject_repeats] [--common_seeds] [--propagate_keys] [--freeze=K] [--key_deadline=K] [--rotations_only] L seed iters init`
 
@@ -65,7 +65,7 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
 * `weakkeys [--nbase=N] [--dump=F] [--pidfile=F] structure mlo mhi n list`
 
-  The bias of structured keys given by a list of key modifications (see [keymod.hpp](keymod.hpp)), applied to `nbase` base keys (default 2), compared with 64 control keys. With `dump`, the bias of every key is written to the file. The lists used are in [weak/](weak/), and `weak/gen_weak.py [--classes] {weak32|weak48|sweep}` generates them.
+  The bias of structured keys given by a list of key modifications (see [keymod.h](keymod.h)), applied to `nbase` base keys (default 2), compared with 64 control keys. With `dump`, the bias of every key is written to the file. The lists used are in [weak/](weak/), and `weak/gen_weak.py [--classes] {weak32|weak48|sweep}` generates them.
 
 * `state [--ops=M] [--words=LIST] [--samples=N] [--threads=T] [--seed=N] [--broken=Z] [--verbose] structure keylist`
 
@@ -91,16 +91,16 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
 * `build/TOOL [flags] [args...]` (`generate`, `bcsub`, `practrand`, `hwd32`; `MELTY2_VERIFY`, `MELTY2_VERIFY_BCSUB`, `MELTY2_VERIFY_PRACTRAND`, `MELTY2_VERIFY_HWD`)
 
-  The tools on the output stream of a structure, given by their common flags ([verify/stream.hpp](verify/stream.hpp)):
+  The tools on the output stream of a structure, given by their common flags ([verify/stream.h](verify/stream.h)):
 
-  * `--structure=S`: the ops themselves, a name `kXxx` of [arx.hpp](arx.hpp) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
+  * `--structure=S`: the ops themselves, a name `kXxx` of [arx.h](arx.h) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
   * `--m=M`: the first `M` ops of the structure (all of them by default).
   * `--seed=N`: the key of `melty2_init(N, 0, 0, 0)` (0 by default), modified by the environment variable `MELTY2_KEYMOD`.
   * `--swap`: the halves of the counter swapped (the upper 32bit incrementing first).
   * `--pair=C:MASK`: the outputs of two keys combined by `C`, `xor`, `interleave` or `sub` (the outputs of the two at the same counter xored, in turn, or subtracted): the key above and that of `N + 0x10000` sharing the words in `MASK` with it (bit i set: word i shared), as related keys arise when seeds share parts.
   * `--streams=ctr:b:c`: the interleaved outputs of 2^b streams (b <= 12) whose counters differ in the bits c and above, as `testu01_stest --streams`.
 
-  The structure is compiled at run time by [verify/generator.hpp](verify/generator.hpp): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (generate makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The tests (all but `generate`) print the stream to stderr first.
+  The structure is compiled at run time by [verify/generator.h](verify/generator.h): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (generate makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The tests (all but `generate`) print the stream to stderr first.
 
   * `generate [flags]`: the output stream to stdout, as 32bit words, e.g. for another test reading them.
   * `bcsub [--battery=small|crush|big] [flags] [tests...]`: selected tests of BigCrush (by the numbers of `bbattery_RepeatBigCrush`, a default subset if none), or the whole SmallCrush, Crush or BigCrush with `--battery`.

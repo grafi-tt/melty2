@@ -8,12 +8,12 @@
 #include <string>
 #include <string_view>
 
-#include "arx.hpp"
+#include "arx.h"
 
 namespace melty2::search::verify {
 
 // The text form of a structure given as an argument: the ops themselves (e.g. "R1 0 5;A2 1;..."), a name kXxx of
-// arx.hpp (e.g. kMelty2), or @FILE, the ops in FILE (separated by ";" or lines, "#" starting a comment).
+// arx.h (e.g. kMelty2), or @FILE, the ops in FILE (separated by ";" or lines, "#" starting a comment).
 std::string structure_text(std::string_view arg);
 
 // The combination of the outputs of two keys a and b at the same counters, as one stream (see Generator::fill_pair):

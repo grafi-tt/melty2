@@ -18,7 +18,7 @@
 #include <string_view>
 #include <vector>
 
-#include "common/number.hpp"
+#include "common/number.h"
 
 namespace melty2::search::arx {
 
@@ -245,7 +245,7 @@ inline std::string_view named(std::string_view name) {
     if (name == "kMelty2") return kMelty2;
     if (name == "kMelty2Dev20") return kMelty2Dev20;
     if (name == "kMelty2Orig22") return kMelty2Orig22;
-    throw std::invalid_argument(std::format("no structure {} in arx.hpp", name));
+    throw std::invalid_argument(std::format("no structure {} in arx.h", name));
 }
 
 }  // namespace melty2::search::arx

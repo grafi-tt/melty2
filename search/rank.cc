@@ -6,7 +6,7 @@
 //   --seed N            seed of the keys and the counters (default 777, not used by sa)
 //   --weak_words N      words given a zero or a rotation relation in the weak keys (default 6)
 //   --keyset N          0: the keys of metric::random_keys; 1: also sparse v[4] and v[5] (default)
-//   --pidfile F         write the process ID to the file F (see common/pidfile.hpp)
+//   --pidfile F         write the process ID to the file F (see common/pidfile.h)
 //
 // This is the second stage of the search: sa generates candidates, whose objective is evaluated at a
 // resolution too low to see small biases near the output, and rank judges them. Every line of the
@@ -27,18 +27,18 @@
 #include <string>
 #include <string_view>
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "common/pidfile.hpp"
-#include "common/signal.hpp"
-#include "metric.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "common/pidfile.h"
+#include "common/signal.h"
+#include "metric.h"
 
 ABSL_FLAG(int, nkeys, 32, "number of keys");
 ABSL_FLAG(int, pairs, 1 << 24, "counter pairs per key and delta");
 ABSL_FLAG(uint64_t, seed, 777, "seed of the keys and the counters (not used by sa)");
 ABSL_FLAG(int, weak_words, 6, "words given a zero or a rotation relation in the weak keys");
 ABSL_FLAG(int, keyset, 1, "0: the keys of metric::random_keys; 1: also sparse v[4] and v[5]");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.h)");
 
 namespace melty2::search {
 

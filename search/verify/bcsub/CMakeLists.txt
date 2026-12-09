@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # build/bcsub, tests of TestU01 on the output stream of a structure (MELTY2_VERIFY_BCSUB of ../../CMakeLists.txt), by
-# the generator of ../generator.hpp. TestU01 (its library testu01 of the batteries, with probdist and mylib) is that of
+# the generator of ../generator.h. TestU01 (its library testu01 of the batteries, with probdist and mylib) is that of
 # the modules of testu01_gpu (the submodule ../../third_party/testu01_gpu): built from its source, downloaded from
 # GitHub, if TESTU01_GPU_BUILD_TESTU01 (shared with testu01_gpu when it is built along), else an installation (under
 # TestU01_ROOT if given).

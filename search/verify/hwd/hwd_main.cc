@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // hwd32 [flags] [-- hwd options...] : the Hamming-weight dependency test (hwd.c; see CMakeLists.txt) on the output
-// stream of the flags of ../stream.hpp (--structure, --m, --seed, --swap, --pair, --streams). The positional
+// stream of the flags of ../stream.h (--structure, --m, --seed, --swap, --pair, --streams). The positional
 // arguments go to the main() of hwd.c (compiled as hwd_main), e.g. "-- 1e14 --progress --low-pv=1e-20" ("--" before
 // its options starting with "-"). The words of the stream are made in the process (prngs_hwd.c calls
 // melty2_hwd_fill).
@@ -14,9 +14,9 @@
 #include <string_view>
 #include <vector>
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "verify/stream.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "verify/stream.h"
 
 extern "C" int hwd_main(int argc, char** argv);
 

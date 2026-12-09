@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// The watcher thread of the signals (see common/signal.hpp).
-#include "common/signal.hpp"
+// The watcher thread of the signals (see common/signal.h).
+#include "common/signal.h"
 
 #include <pthread.h>
 
@@ -15,7 +15,7 @@
 #include <thread>
 #include <utility>
 
-#include "common/logging.hpp"
+#include "common/logging.h"
 
 namespace melty2::search::signals {
 

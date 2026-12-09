@@ -65,7 +65,7 @@ inline constexpr int kGpuStaticSharedBytes = 64 * 1024;
 
 #endif
 
-#include "common/logging.hpp"
+#include "common/logging.h"
 
 #define CHECK_GPU(x)                                                                             \
     do {                                                                                         \

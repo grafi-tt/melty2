@@ -31,7 +31,7 @@
 //                    sum is above it: for comparing structures failing badly
 //   --fast           faster computations whose results may differ from those of TestU01 in rounding (the
 //                    Anderson-Darling statistics of SampleProd and SampleMean summed on GPU)
-//   --pidfile F      write the process ID to the file F (see common/pidfile.hpp)
+//   --pidfile F      write the process ID to the file F (see common/pidfile.h)
 //
 // testu01_stest --score=M[,M...] [--seed --tests --scale --keylist --streams --offset --deadline ...]
 // : the score mode for searches. For every structure of stdin (one per line), the tests
@@ -73,15 +73,16 @@
 #include <string_view>
 #include <vector>
 
-#include "arx.hpp"
-#include "common/flags.hpp"
-#include "common/gpu_runtime.hpp"
-#include "common/logging.hpp"
-#include "common/number.hpp"
-#include "common/pidfile.hpp"
-#include "common/signal.hpp"
-#include "keymod.hpp"
 #include "testu01_gpu.hpp"
+
+#include "arx.h"
+#include "common/flags.h"
+#include "common/gpu_runtime.h"
+#include "common/logging.h"
+#include "common/number.h"
+#include "common/pidfile.h"
+#include "common/signal.h"
+#include "keymod.h"
 
 ABSL_FLAG(uint32_t, seed, 1, "the key is that of melty2_init(N, 0, 0, 0), modified by MELTY2_KEYMOD");
 ABSL_FLAG(bool, swap, false, "swap the halves of the counter (the other counter order)");
@@ -95,7 +96,7 @@ ABSL_FLAG(std::string, streams, "-",
 ABSL_FLAG(uint64_t, memory, 2048, "the device memory of the large tests in MiB");
 ABSL_FLAG(bool, log_sum, false, "(the score modes) the score is the sum of log(1 + z) of the largest z-scores");
 ABSL_FLAG(bool, fast, false, "faster computations whose results may differ from those of TestU01 in rounding");
-ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.hpp)");
+ABSL_FLAG(std::string, pidfile, "", "write the process ID to this file (see common/pidfile.h)");
 ABSL_FLAG(std::string, score, "", "the score mode for the steps M[,M...]");
 ABSL_FLAG(std::string, plan, "", "the score mode of the stages of the file");
 ABSL_FLAG(int, deadline, 12, "(the score modes) the deadline of arx::keys_propagated_by");

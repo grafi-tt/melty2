@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// See generator.hpp.
-#include "verify/generator.hpp"
+// See generator.h.
+#include "verify/generator.h"
 
 #include <dlfcn.h>
 #include <spawn.h>
@@ -18,7 +18,7 @@
 #include <stdexcept>
 #include <vector>
 
-#include "verify/blake3.hpp"
+#include "verify/blake3.h"
 
 extern char** environ;
 

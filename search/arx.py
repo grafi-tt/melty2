@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""ARX structure on the 6x32bit melty2 state, as arx.hpp.
+"""ARX structure on the 6x32bit melty2 state, as arx.h.
 
 The counter (hi, lo) is injected as v0 ^= lo, v1 += hi, v2 ^= hi, v3 += lo, and then the ops run.
 Op kinds: Add: v[d] += v[s];  Xor: v[d] ^= v[s];  Rot: v[d] = rotl(v[d] ^ v[s], r);  Sub: v[d] -= v[s].

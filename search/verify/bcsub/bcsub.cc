@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// bcsub [flags] [tests...] : tests of TestU01 on the output stream of the flags of ../stream.hpp (--structure, --m,
+// bcsub [flags] [tests...] : tests of TestU01 on the output stream of the flags of ../stream.h (--structure, --m,
 // --seed, --swap, --pair, --streams), by default the selected tests of BigCrush (by the numbers of
 // bbattery_RepeatBigCrush), which are a subset that took long for weak structures if no test is given.
 //   --battery B      small, crush or big for the whole SmallCrush, Crush or BigCrush
@@ -16,10 +16,10 @@ extern "C" {
 #include <unif01.h>
 }
 
-#include "common/flags.hpp"
-#include "common/logging.hpp"
-#include "common/number.hpp"
-#include "verify/stream.hpp"
+#include "common/flags.h"
+#include "common/logging.h"
+#include "common/number.h"
+#include "verify/stream.h"
 
 ABSL_FLAG(std::string, battery, "",
           "small, crush or big for the whole SmallCrush, Crush or BigCrush (default: the selected tests)");

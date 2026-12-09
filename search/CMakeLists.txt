@@ -6,7 +6,7 @@
 #   MELTY2_SEARCH_STEST   build/testu01_stest by the library testu01_gpu: an installed one (find_package; of the same
 #                         backend), or else the submodule third_party/testu01_gpu built along (with its options:
 #                         TESTU01_GPU_HOST_FLAGS, and TestU01 below; its backend is that of the search) (OFF)
-#   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
+#   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.h); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
 #   MELTY2_VERIFY         build/generate on the output streams of structures given at run time (ON)
@@ -92,7 +92,7 @@ set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 
 set(root ${CMAKE_CURRENT_SOURCE_DIR}/..)
 find_package(absl REQUIRED)
-# the logging, the flags and the signals of the tools (common/: logging.hpp, flags.hpp, signal.hpp)
+# the logging, the flags and the signals of the tools (common/: logging.h, flags.h, signal.h)
 set(absl_libs absl::log absl::check absl::log_initialize absl::log_globals absl::flags absl::flags_parse
                absl::flags_usage)
 set(cpu_flags $<$<BOOL:${MELTY2_SEARCH_NATIVE}>:-march=native>)
