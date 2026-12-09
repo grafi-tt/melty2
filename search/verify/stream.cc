@@ -82,11 +82,36 @@ Stream::Stream() {
                                sbits_ ? ", streams " + streams : "");
 }
 
+Stream::Combine Stream::parse_combine(std::string_view name) {
+    if (name == "xor") return Combine::kXor;
+    if (name == "interleave") return Combine::kInterleave;
+    if (name == "sub") return Combine::kSub;
+    throw std::invalid_argument(std::format("--pair: the combination {} is not xor, interleave or sub", name));
+}
+
 void Stream::fill_positions(uint64_t p, uint32_t* out, size_t n) const {
-    if (paired_)
-        gen_->fill_pair(key_, key2_, combine_, p, swp_, out, n);
-    else
+    constexpr size_t kLanes = Generator::kLanes;
+    if (!paired_) {
         gen_->fill(key_, p, swp_, out, n);
+        return;
+    }
+    uint32_t oa[kLanes], ob[kLanes];
+    if (combine_ == Combine::kInterleave) {
+        for (size_t i = 0; i < n; i += 2 * kLanes) {
+            gen_->fill(key_, (p + i) / 2, swp_, oa, kLanes);
+            gen_->fill(key2_, (p + i) / 2, swp_, ob, kLanes);
+            for (size_t l = 0; l < kLanes; ++l) {
+                out[i + 2 * l] = oa[l];
+                out[i + 2 * l + 1] = ob[l];
+            }
+        }
+        return;
+    }
+    for (size_t i = 0; i < n; i += kLanes) {
+        gen_->fill(key_, p + i, swp_, oa, kLanes);
+        gen_->fill(key2_, p + i, swp_, ob, kLanes);
+        for (size_t l = 0; l < kLanes; ++l) out[i + l] = combine_ == Combine::kXor ? oa[l] ^ ob[l] : oa[l] - ob[l];
+    }
 }
 
 void Stream::fill(uint32_t* out, size_t n) {

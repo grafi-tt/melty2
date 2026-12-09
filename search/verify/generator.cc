@@ -202,32 +202,4 @@ Generator::~Generator() {
     dlclose(handle_);
 }
 
-Combine parse_combine(std::string_view name) {
-    if (name == "xor") return Combine::kXor;
-    if (name == "interleave") return Combine::kInterleave;
-    if (name == "sub") return Combine::kSub;
-    throw std::invalid_argument(std::format("the combination {} is not xor, interleave or sub", name));
-}
-
-void Generator::fill_pair(const arx::Key& a, const arx::Key& b, Combine c, uint64_t p0, int swp, uint32_t* out,
-                          size_t n) const {
-    uint32_t oa[kLanes], ob[kLanes];
-    if (c == Combine::kInterleave) {
-        for (size_t i = 0; i < n; i += 2 * kLanes) {
-            fill(a, (p0 + i) / 2, swp, oa, kLanes);
-            fill(b, (p0 + i) / 2, swp, ob, kLanes);
-            for (int l = 0; l < kLanes; ++l) {
-                out[i + 2 * l] = oa[l];
-                out[i + 2 * l + 1] = ob[l];
-            }
-        }
-        return;
-    }
-    for (size_t i = 0; i < n; i += kLanes) {
-        fill(a, p0 + i, swp, oa, kLanes);
-        fill(b, p0 + i, swp, ob, kLanes);
-        for (int l = 0; l < kLanes; ++l) out[i + l] = c == Combine::kXor ? oa[l] ^ ob[l] : oa[l] - ob[l];
-    }
-}
-
 }  // namespace melty2::search::verify

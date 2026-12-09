@@ -17,6 +17,7 @@
 #include <cstdint>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <vector>
 
 #include "arx.h"
@@ -38,10 +39,20 @@ public:
     const std::string& description() const { return description_; }
 
 private:
-    // the outputs of the n positions from p of the stream of a single or paired key (n a multiple of kBlock)
+    // The combination of the outputs of the two keys of --pair, a and b, at the same counters, as one stream:
+    //   kXor: a(c) ^ b(c); kInterleave: a(c), b(c) in turn; kSub: a(c) - b(c)
+    // e.g. of keys sharing some words, as related keys arise when seeds share parts.
+    enum class Combine { kXor, kInterleave, kSub };
+    // the combination named xor, interleave or sub; throws std::invalid_argument for another name
+    static Combine parse_combine(std::string_view name);
+
+    // The outputs of the n positions from p of the stream of a single key, or of the paired keys combined by
+    // combine_, to out: the position p is the counter p, except for kInterleave, where it is a(p / 2) if p is even,
+    // else b(p / 2) (n a multiple of kBlock, and p even).
     void fill_positions(uint64_t p, uint32_t* out, size_t n) const;
 
-    static constexpr size_t kBlock = 2 * Generator::kLanes;  // (for Generator::fill_pair)
+    // (a block of the paired keys interleaved is kLanes counters of both)
+    static constexpr size_t kBlock = 2 * Generator::kLanes;
 
     std::unique_ptr<Generator> gen_;
     arx::Key key_{}, key2_{};
