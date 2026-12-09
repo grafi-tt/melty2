@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
-# build/gen on the output streams of structures given at run time (MELTY2_VERIFY of ../CMakeLists.txt), by the
-# generator of generator.hpp (also that of bcsub/ and hwd/), which compiles a structure by the C++ compiler of this
-# build into a shared object (cached in build/verify_cache), with the flags of the CPU code of the search.
-add_library(melty2_verify_generator STATIC generator.cc)
+# build/gen on the output streams of structures given at run time (MELTY2_VERIFY of ../CMakeLists.txt). The library
+# melty2_verify_generator of the tools of verify/ (gen, bcsub/, practrand/ and hwd/): the stream of their common flags
+# (stream.hpp), by the generator of generator.hpp, which compiles a structure by the C++ compiler of this build into a
+# shared object (cached in build/verify_cache), with the flags of the CPU code of the search.
+add_library(melty2_verify_generator STATIC generator.cc stream.cc)
 target_link_libraries(melty2_verify_generator PUBLIC melty2_search_common ${CMAKE_DL_LIBS})
 target_compile_definitions(melty2_verify_generator PRIVATE
   MELTY2_VERIFY_CXX="${CMAKE_CXX_COMPILER}"

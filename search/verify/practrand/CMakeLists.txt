@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
-# build/RNG_test of PractRand 0.94 (public domain), for ../practrand.sh (MELTY2_VERIFY_PRACTRAND of ../../CMakeLists.txt).
+# build/practrand, PractRand on the output stream of the flags of ../stream.hpp (see practrand.cc), and build/RNG_test
+# of PractRand 0.94 (public domain), which it runs (MELTY2_VERIFY_PRACTRAND of ../../CMakeLists.txt).
 # The source is downloaded from SourceForge (checked by its SHA-256), patched by the *.patch here (by patch), and
 # built as unix/makefile of its distribution builds it, as it has no CMake build of its own.
 include(FetchContent)
@@ -20,3 +21,9 @@ target_include_directories(RNG_test PRIVATE ${practrand_SOURCE_DIR}/include ${pr
 set_target_properties(RNG_test PROPERTIES CXX_STANDARD 11 CXX_EXTENSIONS OFF)
 target_compile_options(RNG_test PRIVATE ${cpu_flags} -w)
 target_link_libraries(RNG_test PRIVATE Threads::Threads)
+
+add_executable(practrand practrand.cc)
+target_link_libraries(practrand PRIVATE melty2_verify_generator)
+target_compile_definitions(practrand PRIVATE MELTY2_VERIFY_RNG_TEST="$<TARGET_FILE:RNG_test>")
+target_compile_options(practrand PRIVATE -Wall -Wextra)
+add_dependencies(practrand RNG_test)

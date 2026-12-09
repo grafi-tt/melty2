@@ -47,8 +47,8 @@ public:
     }
 
     // the n outputs from the position p0 of the stream combining the keys a and b by c to out: the position p is the
-    // counter p, except for kInterleave, where it is a(p / 2) if p is even, else b(p / 2) (n and p0 multiples of
-    // 2 kLanes)
+    // counter p, except for kInterleave, where it is a(p / 2) if p is even, else b(p / 2) (n a multiple of 2 kLanes,
+    // and p0 even)
     void fill_pair(const arx::Key& a, const arx::Key& b, Combine c, uint64_t p0, int swp, uint32_t* out,
                    size_t n) const;
 

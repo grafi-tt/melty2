@@ -10,7 +10,7 @@ The code in this directory is distributed under the [Apache License 2.0](LICENSE
 cmake -B build && cmake --build build   # build/{prof,rank,sa,weakkeys}_cpu, build/check and build/state
 cmake -B build -DMELTY2_SEARCH_GPU=ON     # also build/{prof,rank,sa,weakkeys}_gpu, with the GPU metric (HIP or CUDA)
 cmake -B build -DMELTY2_SEARCH_STEST=ON   # also build/testu01_stest, with the library testu01_gpu
-cmake -B build -DMELTY2_VERIFY_PRACTRAND=ON -DMELTY2_VERIFY_HWD=ON  # also build/RNG_test and build/hwd32 (downloaded)
+cmake -B build -DMELTY2_VERIFY_PRACTRAND=ON -DMELTY2_VERIFY_HWD=ON  # also build/practrand and build/hwd32 (downloaded)
 ```
 
 The library testu01_gpu of `testu01_stest` is the submodule `third_party/testu01_gpu` (of [grafi-tt/testu01_gpu](https://github.com/grafi-tt/testu01_gpu)), checked out by `git clone --recursive`, or by `git submodule update --init search/third_party/testu01_gpu` afterwards.
@@ -25,8 +25,8 @@ Options:
 * `MELTY2_VERIFY` (ON): `gen`, the output streams of structures given at run time (see below).
 * `MELTY2_VERIFY_BCSUB` (OFF): `bcsub`, tests of [TestU01](http://simul.iro.umontreal.ca/testu01/tu01.html) on them ([verify/bcsub/](verify/bcsub)).
 * `TESTU01_GPU_BUILD_TESTU01` (ON): TestU01 for `bcsub` and the submodule `third_party/testu01_gpu` built along, by the CMake modules of the submodule (so `bcsub` needs it checked out): built from its source, a fixed commit downloaded from GitHub (see testu01_gpu), once for both; with OFF, an installation of TestU01 (found by CMake, under `TestU01_ROOT` if given).
-* `MELTY2_VERIFY_PRACTRAND` (OFF): `RNG_test` of [PractRand](https://pracrand.sourceforge.net/) 0.94 (public domain), for `verify/practrand.sh`. Its source is downloaded from SourceForge at the configuration (checked by its SHA-256), and patched by [verify/practrand/](verify/practrand) (`patch` is required): `show_checkpoint()` of `RNG_test` ends without returning its value, by which current GCC builds an `RNG_test` crashing after its first report, and some includes differ from the headers in case.
-* `MELTY2_VERIFY_HWD` (OFF): `hwd32`, the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) of 32bit words, on the output stream of a structure given at run time (see `hwd32` below). Its source `hwd.c` (GPL, so `hwd32` is GPL as well) is downloaded from [vigna/hwd-repr](https://github.com/vigna/hwd-repr) at a fixed commit (checked by its SHA-256), and built with [verify/hwd/prngs_hwd.c](verify/hwd/prngs_hwd.c); the test is the same as that of `hwd.c` at prng.di.unimi.it, which differs in comments and in the allocation of memory.
+* `MELTY2_VERIFY_PRACTRAND` (OFF): `practrand`, [PractRand](https://pracrand.sourceforge.net/) on them, with `RNG_test` of PractRand 0.94 (public domain). Its source is downloaded from SourceForge at the configuration (checked by its SHA-256), and patched by [verify/practrand/](verify/practrand) (`patch` is required): `show_checkpoint()` of `RNG_test` ends without returning its value, by which current GCC builds an `RNG_test` crashing after its first report, and some includes differ from the headers in case.
+* `MELTY2_VERIFY_HWD` (OFF): `hwd32`, the [Hamming-weight dependency test](https://prng.di.unimi.it/hwd.php) of 32bit words, on them. Its source `hwd.c` (GPL, so `hwd32` is GPL as well) is downloaded from [vigna/hwd-repr](https://github.com/vigna/hwd-repr) at a fixed commit (checked by its SHA-256), and built with [verify/hwd/](verify/hwd) (its `main` renamed and called by that of `hwd_main.cc`); the test is the same as that of `hwd.c` at prng.di.unimi.it, which differs in comments and in the allocation of memory.
 * `CMAKE_HIP_ARCHITECTURES` (gfx1030): the GPU architectures of the HIP code.
 * `CMAKE_CUDA_ARCHITECTURES` (native, the GPUs of the build machine): the GPU architectures of the CUDA code.
 
@@ -89,27 +89,32 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
   The C source of the structure as a counter-based generator, `uint32_t melty2_name(const uint32_t k[6], uint64_t ctr)`, with the structure and the op of every statement in comments; those of the leading candidates of the search are in [../doc/searched_kernels/](../doc/searched_kernels).
 
-* `build/TOOL structure M args...` (`MELTY2_VERIFY`, `MELTY2_VERIFY_BCSUB`)
+* `build/TOOL [flags] [args...]` (`gen`, `bcsub`, `practrand`, `hwd32`; `MELTY2_VERIFY`, `MELTY2_VERIFY_BCSUB`, `MELTY2_VERIFY_PRACTRAND`, `MELTY2_VERIFY_HWD`)
 
-  The tools on the output stream of the first `M` ops of the structure: the ops themselves, a name `kXxx` of [arx.hpp](arx.hpp) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment). The structure is compiled at run time by [verify/generator.hpp](verify/generator.hpp): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (gen makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The key is that of `melty2_init(seed, 0, 0, 0)`, modified by the environment variable `MELTY2_KEYMOD`, and `swap = 1` swaps the halves of the counter.
+  The tools on the output stream of a structure, given by their common flags ([verify/stream.hpp](verify/stream.hpp)):
 
-  * `gen [--pair=C:MASK] structure M seed swap`: the output stream, e.g. for `| RNG_test stdin32` of PractRand. With `--pair`, the stream of two keys combined by `C`, `xor`, `interleave` or `sub` (the outputs of the two at the same counter xored, in turn, or subtracted): the key above and that of `seed + 0x10000` sharing the words in `MASK` with it (bit i set: word i shared), as related keys arise when seeds share parts.
-  * `bcsub [--battery=small|crush|big] [--streams=ctr:b:c] structure M seed swap [tests...]`: selected tests of BigCrush, or the whole SmallCrush, Crush or BigCrush with `--battery`.
+  * `--structure=S`: the ops themselves, a name `kXxx` of [arx.hpp](arx.hpp) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
+  * `--m=M`: the first `M` ops of the structure (all of them by default).
+  * `--seed=N`: the key of `melty2_init(N, 0, 0, 0)` (0 by default), modified by the environment variable `MELTY2_KEYMOD`.
+  * `--swap`: the halves of the counter swapped (the upper 32bit incrementing first).
+  * `--pair=C:MASK`: the outputs of two keys combined by `C`, `xor`, `interleave` or `sub` (the outputs of the two at the same counter xored, in turn, or subtracted): the key above and that of `N + 0x10000` sharing the words in `MASK` with it (bit i set: word i shared), as related keys arise when seeds share parts.
+  * `--streams=ctr:b:c`: the interleaved outputs of 2^b streams (b <= 12) whose counters differ in the bits c and above, as `testu01_stest --streams`.
 
-* `verify/practrand.sh structure M seed swap [options...]`
+  The structure is compiled at run time by [verify/generator.hpp](verify/generator.hpp): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (gen makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The tests (all but `gen`) print the stream to stderr first.
 
-  PractRand on the output stream of `gen`: `build/gen structure M seed swap | build/RNG_test stdin32 options...`, by default with `-tlmin 512MB -tlmax 64GB -tlfail` (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure). `GEN` and `RNG_TEST` give another `gen` and `RNG_test`.
+  * `gen [flags]`: the output stream to stdout, as 32bit words, e.g. for another test reading them.
+  * `bcsub [--battery=small|crush|big] [flags] [tests...]`: selected tests of BigCrush (by the numbers of `bbattery_RepeatBigCrush`, a default subset if none), or the whole SmallCrush, Crush or BigCrush with `--battery`.
+  * `practrand [flags] [-- RNG_test options...]`: PractRand, `RNG_test stdin32` run by the tool with the stream written to its stdin, by default with `-tlmin 512MB -tlmax 64GB -tlfail` (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure); `--rng_test` gives another `RNG_test`.
+  * `hwd32 [flags] [-- hwd options...]`: the Hamming-weight dependency test, with the stream made in the process (about 3.6 GB/s on a core of Ryzen 9 9950X), and the options of `hwd.c`, e.g. `-- 1e14 --progress --low-pv=1e-20` (up to 10^14 bytes, the p-values as they go, stopping below 1e-20).
 
-* `[MELTY2_HWD_STRUCTURE=structure] [MELTY2_HWD_M=M] [MELTY2_HWD_SEED=seed] [MELTY2_HWD_SWAP=swap] build/hwd32 options...`
-
-  The Hamming-weight dependency test on the output stream of the first `M` ops of the structure (by default `kMelty2`, and all of its ops), the same stream as that of `gen structure M seed swap` (seed and swap 0 by default; `MELTY2_KEYMOD` as well), made in the process by [verify/hwd/hwd_gen.cc](verify/hwd/hwd_gen.cc) (about 3.6 GB/s on a core of Ryzen 9 9950X). The parameters are environment variables, as `hwd.c` takes its own arguments, e.g. `1e14 --progress --low-pv=1e-20` (up to 10^14 bytes, the p-values as they go, stopping below 1e-20).
+  The options of `RNG_test` and `hwd.c` follow `--`, which ends the flags of the tools.
 
 ## Example
 
 ```sh
-cmake -B build -DMELTY2_SEARCH_GPU=ON && cmake --build build
+cmake -B build -DMELTY2_SEARCH_GPU=ON -DMELTY2_VERIFY_PRACTRAND=ON && cmake --build build
 build/check
 build/prof_gpu "$(sed -n 's/^gr10_4: //p' candidates.txt)" 10 20 16 4194304
 build/weakkeys_gpu --nbase=8 "$(sed -n 's/^gr10_4: //p' candidates.txt)" 15 20 4194304 weak/weak32.lst
-MELTY2_KEYMOD='4=z,5=z' build/gen "$(sed -n 's/^gr10_4: //p' candidates.txt)" 20 1 0 | RNG_test stdin32 -tlmax 64GB
+MELTY2_KEYMOD='4=z,5=z' build/practrand --structure="$(sed -n 's/^gr10_4: //p' candidates.txt)" --m=20 --seed=1 -- -tlmax 64GB
 ```

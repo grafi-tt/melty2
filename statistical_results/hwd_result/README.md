@@ -33,7 +33,7 @@ The tools are in [search/](../../search) (`hwd32` by `MELTY2_VERIFY_HWD`). The o
 ```sh
 cmake -S search -B search/build -DMELTY2_VERIFY_HWD=ON
 cmake --build search/build --target hwd32
-MELTY2_KEYMOD=MOD MELTY2_HWD_M=M MELTY2_HWD_SEED=SEED MELTY2_HWD_SWAP=SWAP search/build/hwd32 1e14 --progress --low-pv=1e-20
+MELTY2_KEYMOD=MOD search/build/hwd32 --structure=kMelty2 --m=M --seed=SEED [--swap] -- 1e14 --progress --low-pv=1e-20
 ```
 
-with M = 19, 18, 17 or 16, MOD = `''`, `1=z`, `5=z`, `1=e0,3=a0x0000ffff` or `4=z,5=z` (see [search/keymod.hpp](../../search/keymod.hpp)), and SWAP = 0 (default counter order) or 1 (halves swapped). For the outputs with the 17th op `A0 2`, `hwd32` runs with `MELTY2_HWD_STRUCTURE` set to the structure `R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;A0 2`. The results of the 20-step kernel of the development versions are in the history of the repository before melty2 0.1.
+with M = 19, 18, 17 or 16, MOD = `''`, `1=z`, `5=z`, `1=e0,3=a0x0000ffff` or `4=z,5=z` (see [search/keymod.hpp](../../search/keymod.hpp)), and `--swap` for the halves of the counter swapped. For the outputs with the 17th op `A0 2`, `--structure` is `R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;A0 2`. The results of the 20-step kernel of the development versions are in the history of the repository before melty2 0.1.

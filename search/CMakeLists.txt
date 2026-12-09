@@ -14,7 +14,8 @@
 #   TESTU01_GPU_BUILD_TESTU01  build TestU01 from its source, downloaded from GitHub, for bcsub and the submodule
 #                         testu01_gpu (by the modules of the submodule), else an installation of it, under TestU01_ROOT if
 #                         given (ON)
-#   MELTY2_VERIFY_PRACTRAND  build/RNG_test of PractRand 0.94, downloaded from SourceForge (OFF)
+#   MELTY2_VERIFY_PRACTRAND  build/practrand, PractRand on them, with build/RNG_test of PractRand 0.94, downloaded from
+#                         SourceForge (OFF)
 #   MELTY2_VERIFY_HWD     build/hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr) (OFF)
 #   CMAKE_HIP_ARCHITECTURES   (HIP) the GPU architectures of the HIP code (default gfx1030)
 #   CMAKE_CUDA_ARCHITECTURES  (CUDA) the GPU architectures of the CUDA code (default native: the GPUs of the build
@@ -29,7 +30,7 @@ option(MELTY2_SEARCH_NATIVE "-march=native for the code of the CPU" ON)
 option(MELTY2_VERIFY "build gen on the output streams of structures" ON)
 option(MELTY2_VERIFY_BCSUB "build bcsub, tests of TestU01 on the output streams of structures" OFF)
 option(TESTU01_GPU_BUILD_TESTU01 "build TestU01 from its source for bcsub and testu01_gpu (else an installation)" ON)
-option(MELTY2_VERIFY_PRACTRAND "build RNG_test of PractRand 0.94, downloaded from SourceForge" OFF)
+option(MELTY2_VERIFY_PRACTRAND "build practrand with RNG_test of PractRand 0.94, downloaded from SourceForge" OFF)
 option(MELTY2_VERIFY_HWD "build hwd32 of the Hamming-weight dependency test, downloaded from GitHub (vigna/hwd-repr)" OFF)
 
 set(MELTY2_SEARCH_GPU_BACKEND "" CACHE STRING "the GPU backend: HIP or CUDA (empty: HIP if a HIP compiler is found, else CUDA)")
@@ -169,8 +170,8 @@ if(MELTY2_SEARCH_STEST)
 endif()
 
 # The tools on the output streams of structures given at run time (verify/), and the statistical test suites on them
-# (bcsub with TestU01, verify/practrand.sh, and hwd32), whose sources are downloaded at the configuration
-if(MELTY2_VERIFY OR MELTY2_VERIFY_BCSUB OR MELTY2_VERIFY_HWD)
+# (bcsub with TestU01, practrand with RNG_test, and hwd32), whose sources are downloaded at the configuration
+if(MELTY2_VERIFY OR MELTY2_VERIFY_BCSUB OR MELTY2_VERIFY_PRACTRAND OR MELTY2_VERIFY_HWD)
   add_subdirectory(verify)
 endif()
 if(MELTY2_VERIFY_BCSUB)

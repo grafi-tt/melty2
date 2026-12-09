@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 
 /* The function next() for the Hamming-weight dependency test of Blackman and Vigna: the 32bit words of the stream of
- * hwd_gen.cc, made in this process 1 MiB at a time (the words are made as fast as gen makes them, without passing them
+ * hwd_main.cc, made in this process 1 MiB at a time (the words are made as fast as gen makes them, without passing them
  * from another process).
  *
  * The test program hwd.c itself is distributed under the GPL
@@ -9,7 +9,7 @@
  * isn't included here: cmake -DMELTY2_VERIFY_HWD=ON downloads it and builds build/hwd32 with this file.
  */
 
-/* (hwd_gen.cc) the next n words of the stream into out, n a multiple of 64 */
+/* (hwd_main.cc) the next n words of the stream into out */
 void melty2_hwd_fill(uint32_t* out, size_t n);
 
 #define HWD_BUF_WORDS (1 << 18)
