@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-// See dynrng_stream.h.
 #include "verify/dynrng_stream.h"
 
 #include <algorithm>

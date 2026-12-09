@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: Apache-2.0
 # The kernel search tools (see README.md):
 #   cmake -B build [-DMELTY2_SEARCH_GPU=ON] [-DMELTY2_SEARCH_STEST=ON] && cmake --build build
 #   MELTY2_SEARCH_CPU     build/{prof,rank,sa,weakkeys}_cpu with the CPU metric, build/check and build/state (ON)

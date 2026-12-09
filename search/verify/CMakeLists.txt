@@ -1,4 +1,3 @@
-# SPDX-License-Identifier: Apache-2.0
 # build/generate on the output streams of structures given at run time (MELTY2_VERIFY of ../CMakeLists.txt). The
 # library melty2_verify_dynrng of the tools of verify/ (generate, bcsub/, practrand/ and hwd/): the stream of their
 # common flags (dynrng_stream.h), by the generator of dynrng.h, which compiles a structure by the C++ compiler of this

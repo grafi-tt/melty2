@@ -1,6 +1,4 @@
 // SPDX-License-Identifier: Apache-2.0
-//
-// The watcher thread of the signals (see common/signal.h).
 #include "common/signal.h"
 
 #include <pthread.h>

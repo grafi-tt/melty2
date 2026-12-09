@@ -1,8 +1,6 @@
-# SPDX-License-Identifier: Apache-2.0
-# build/practrand, PractRand on the output stream of the flags of ../dynrng_stream.h (see practrand.cc), and
-# build/RNG_test of PractRand 0.94 (public domain), which it runs (MELTY2_VERIFY_PRACTRAND of ../../CMakeLists.txt).
-# The source is downloaded from SourceForge (checked by its SHA-256), patched by the *.patch here (by patch), and
-# built as unix/makefile of its distribution builds it, as it has no CMake build of its own.
+# PractRand test.
+# Use PractRand 0.94 (pujlic domain), which is downloaded from SourceForge and patched by the *.patch here.
+# It doesn't have CMake support, so RNG_test is manually built here in the manner unix/makefile builds it.
 include(FetchContent)
 find_program(MELTY2_VERIFY_PATCH patch REQUIRED)
 FetchContent_Declare(practrand
@@ -13,6 +11,7 @@ FetchContent_Declare(practrand
         COMMAND ${MELTY2_VERIFY_PATCH} -p1 -i ${CMAKE_CURRENT_SOURCE_DIR}/practrand-0.94-fix-include-case.patch
 )
 FetchContent_MakeAvailable(practrand)
+
 file(GLOB practrand_sources ${practrand_SOURCE_DIR}/src/*.cpp ${practrand_SOURCE_DIR}/src/RNGs/*.cpp
                             ${practrand_SOURCE_DIR}/src/RNGs/other/*.cpp)
 find_package(Threads REQUIRED)
@@ -22,6 +21,7 @@ set_target_properties(RNG_test PROPERTIES CXX_STANDARD 11 CXX_EXTENSIONS OFF)
 target_compile_options(RNG_test PRIVATE ${cpu_flags} -w)
 target_link_libraries(RNG_test PRIVATE Threads::Threads)
 
+# build the runner program which feeds an RNG stream to RNG_test process
 add_executable(practrand practrand.cc)
 target_link_libraries(practrand PRIVATE melty2_verify_dynrng)
 target_compile_definitions(practrand PRIVATE MELTY2_VERIFY_RNG_TEST="$<TARGET_FILE:RNG_test>")
