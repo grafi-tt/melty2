@@ -8,7 +8,6 @@
 #include <string_view>
 
 namespace melty2::search::verify {
-namespace {
 
 /**
  * @brief Simple Blake3 checksum implementation.
@@ -155,7 +154,7 @@ private:
 /**
  * @brief Returns 256 bits blake3 checksum (in hex format) of semicolon-separated strings.
  */
-std::string b3sum256(std::initializer_list<std::string_view> ss) {
+inline std::string b3sum256(std::initializer_list<std::string_view> ss) {
     Blake3 h;
     for (const std::string_view& s : ss) {
         h.update(s);
@@ -178,5 +177,4 @@ std::string b3sum256(std::initializer_list<std::string_view> ss) {
     return std::string{std::string_view{checksum.data(), checksum.size()}};
 }
 
-}  // namespace
 }  // namespace melty2::search::verify
