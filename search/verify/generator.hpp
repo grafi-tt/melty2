@@ -16,6 +16,14 @@ namespace melty2::search::verify {
 // arx.hpp (e.g. kMelty2), or @FILE, the ops in FILE (separated by ";" or lines, "#" starting a comment).
 std::string structure_text(std::string_view arg);
 
+// The combination of the outputs of two keys a and b at the same counters, as one stream (see Generator::fill_pair):
+//   kXor: a(c) ^ b(c); kInterleave: a(c), b(c) in turn; kSub: a(c) - b(c)
+// e.g. of keys sharing some words, as related keys arise when seeds share parts.
+enum class Combine { kXor, kInterleave, kSub };
+
+// the combination named xor, interleave or sub; throws std::invalid_argument for another name
+Combine parse_combine(std::string_view name);
+
 // The first m ops of a structure as a counter-based generator: the output at the counter c is that of arx::eval for
 // the key, with the halves of c swapped if swp. The ops are written as straight-line C++ code over kLanes counters
 // (which the compiler vectorizes), compiled by the C++ compiler of the build into a shared object, and loaded. The
@@ -37,6 +45,12 @@ public:
     void fill(const arx::Key& k, uint64_t c0, int swp, uint32_t* out, size_t n) const {
         fill_(k.data(), c0, swp, out, n);
     }
+
+    // the n outputs from the position p0 of the stream combining the keys a and b by c to out: the position p is the
+    // counter p, except for kInterleave, where it is a(p / 2) if p is even, else b(p / 2) (n and p0 multiples of
+    // 2 kLanes)
+    void fill_pair(const arx::Key& a, const arx::Key& b, Combine c, uint64_t p0, int swp, uint32_t* out,
+                   size_t n) const;
 
 private:
     using Fill = void (*)(const uint32_t*, uint64_t, int, uint32_t*, size_t);

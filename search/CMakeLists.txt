@@ -9,7 +9,7 @@
 #   MELTY2_SEARCH_GPU_BACKEND  HIP (ROCm) or CUDA, for the two above (see common/gpu_runtime.hpp); default: HIP if a HIP
 #                         compiler is found, else CUDA
 #   MELTY2_SEARCH_NATIVE  -march=native for the C and C++ code of the CPU (ON)
-#   MELTY2_VERIFY         build/{gen,genlow,genpair} on the output streams of structures given at run time (ON)
+#   MELTY2_VERIFY         build/gen on the output streams of structures given at run time (ON)
 #   MELTY2_VERIFY_BCSUB   build/bcsub, tests of TestU01 on them (OFF)
 #   TESTU01_GPU_BUILD_TESTU01  build TestU01 from its source, downloaded from GitHub, for bcsub and the submodule
 #                         testu01_gpu (by the modules of the submodule), else an installation of it, under TestU01_ROOT if
@@ -26,7 +26,7 @@ option(MELTY2_SEARCH_CPU "build the tools with the CPU metric" ON)
 option(MELTY2_SEARCH_GPU "build the tools with the GPU metric" OFF)
 option(MELTY2_SEARCH_STEST "build testu01_stest by the library testu01_gpu" OFF)
 option(MELTY2_SEARCH_NATIVE "-march=native for the code of the CPU" ON)
-option(MELTY2_VERIFY "build gen, genlow and genpair on the output streams of structures" ON)
+option(MELTY2_VERIFY "build gen on the output streams of structures" ON)
 option(MELTY2_VERIFY_BCSUB "build bcsub, tests of TestU01 on the output streams of structures" OFF)
 option(TESTU01_GPU_BUILD_TESTU01 "build TestU01 from its source for bcsub and testu01_gpu (else an installation)" ON)
 option(MELTY2_VERIFY_PRACTRAND "build RNG_test of PractRand 0.94, downloaded from SourceForge" OFF)
