@@ -14,10 +14,11 @@
 #include <filesystem>
 #include <format>
 #include <fstream>
-#include <initializer_list>
 #include <sstream>
 #include <stdexcept>
 #include <vector>
+
+#include "verify/blake3.hpp"
 
 extern char **environ;
 
@@ -91,16 +92,6 @@ extern "C" void melty2_verify_fill(const uint32_t *k, uint64_t c0, int swp, uint
                        m, arx::to_string(arx::Arx(a.begin(), a.begin() + m)), Generator::kLanes, ops, a[m - 1].d);
 }
 
-// FNV-1a of the strings (with a separator), as the name of a cached shared object
-uint64_t fnv1a(std::initializer_list<std::string_view> ss) {
-    uint64_t h = 0xcbf29ce484222325;
-    for (const std::string_view s : ss) {
-        for (const char c : s) h = (h ^ static_cast<unsigned char>(c)) * 0x100000001b3;
-        h = (h ^ 0xff) * 0x100000001b3;
-    }
-    return h;
-}
-
 // the words of the flags, split at spaces
 std::vector<std::string> words(const std::string &s) {
     std::vector<std::string> w;
@@ -129,7 +120,7 @@ std::filesystem::path shared_object(const std::string &src) {
     const std::string cxx = env_or("MELTY2_VERIFY_CXX", MELTY2_VERIFY_CXX);
     const std::string flags = env_or("MELTY2_VERIFY_CXXFLAGS", MELTY2_VERIFY_CXXFLAGS);
     const std::filesystem::path dir = env_or("MELTY2_VERIFY_CACHE", MELTY2_VERIFY_CACHE);
-    const std::string name = std::format("{:016x}", fnv1a({cxx, flags, src}));
+    std::string name = b3sum256({cxx, flags, src});
     const std::filesystem::path so = dir / (name + ".so");
     if (std::filesystem::exists(so)) return so;
     std::filesystem::create_directories(dir);
