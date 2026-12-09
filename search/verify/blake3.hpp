@@ -99,7 +99,7 @@ private:
         return m;
     }
 
-    constexpr std::array<uint32_t, 16> compress(uint64_t t, uint32_t b, uint32_t d, std::array<uint32_t, 16> m) {
+    constexpr std::array<uint32_t, 16> compress(uint64_t t, uint32_t b, uint32_t d, std::array<uint32_t, 16>& m) {
         uint32_t t0 = static_cast<uint32_t>(t);
         uint32_t t1 = static_cast<uint32_t>(t >> 32);
         std::array<uint32_t, 16> x = {
