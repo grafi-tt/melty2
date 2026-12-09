@@ -1,8 +1,8 @@
 /* SPDX-License-Identifier: Apache-2.0 */
 
 /* The function next() for the Hamming-weight dependency test of Blackman and Vigna: the 32bit words of the stream of
- * hwd_main.cc, made in this process 1 MiB at a time (the words are made as fast as gen makes them, without passing them
- * from another process).
+ * hwd_main.cc, made in this process 1 MiB at a time (the words are made as fast as generate makes them, without passing
+ * them from another process).
  *
  * The test program hwd.c itself is distributed under the GPL
  * (https://raw.githubusercontent.com/vigna/hwd-repr/c4c188d4efd2aa5c23d53182d5b750b1e8345952/hwd.c) and

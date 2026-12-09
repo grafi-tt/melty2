@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The output stream tested by the tools of verify/ (gen, bcsub, practrand and hwd32), given by their common flags:
+// The output stream tested by the tools of verify/ (generate, bcsub, practrand and hwd32), given by their common
+// flags:
 //   --structure S  the structure: the ops, a name kXxx of arx.hpp, or @FILE (see structure_text; default kMelty2)
 //   --m M          the first M ops of the structure (default: all of them)
 //   --seed N       the key of melty2_init(N, 0, 0, 0) (default 0), modified by MELTY2_KEYMOD (see keymod.hpp)
