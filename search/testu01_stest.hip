@@ -73,7 +73,7 @@
 #include <string_view>
 #include <vector>
 
-#include "testu01_gpu.hpp"
+#include "testu01_gpu.h"
 
 #include "arx.h"
 #include "common/flags.h"
