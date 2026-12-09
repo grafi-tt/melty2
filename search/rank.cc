@@ -29,9 +29,9 @@
 
 #include "common/flags.hpp"
 #include "common/logging.hpp"
-#include "metric.hpp"
 #include "common/pidfile.hpp"
 #include "common/signal.hpp"
+#include "metric.hpp"
 
 ABSL_FLAG(int, nkeys, 32, "number of keys");
 ABSL_FLAG(int, pairs, 1 << 24, "counter pairs per key and delta");
@@ -46,8 +46,9 @@ namespace {
 
 constexpr int kW = 10;
 
-int run(int argc, char **argv) {
-    const std::vector<std::string_view> arg = parse_flags(argc, argv, "rank [flags] list: the margin of every structure of the list");
+int run(int argc, char** argv) {
+    const std::vector<std::string_view> arg =
+        parse_flags(argc, argv, "rank [flags] list: the margin of every structure of the list");
     if (arg.size() != 1) usage();
     const int nk = absl::GetFlag(FLAGS_nkeys), n = absl::GetFlag(FLAGS_pairs), weak = absl::GetFlag(FLAGS_weak_words),
               keyset = absl::GetFlag(FLAGS_keyset);
@@ -89,16 +90,16 @@ int run(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {
         return run(argc, argv);
-    } catch (const signals::Interrupted &) {
+    } catch (const signals::Interrupted&) {
         LOG(WARNING) << "interrupted";
         return signals::kInterrupted;
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

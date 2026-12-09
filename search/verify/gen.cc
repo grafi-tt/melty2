@@ -9,9 +9,9 @@
 #include <vector>
 
 #include "common/flags.hpp"
-#include "keymod.hpp"
 #include "common/logging.hpp"
 #include "common/number.hpp"
+#include "keymod.hpp"
 
 #include "verify/generator.hpp"
 
@@ -19,7 +19,7 @@ namespace melty2::search {
 
 namespace {
 
-int run(int argc, char **argv) {
+int run(int argc, char** argv) {
     const std::vector<std::string_view> arg = parse_flags(argc, argv, "gen structure M seed swap");
     if (arg.size() != 4) usage();
     const verify::Generator gen(arx::parse(verify::structure_text(arg[0])), number::parse<int>(arg[1]));
@@ -40,12 +40,12 @@ int run(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

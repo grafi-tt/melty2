@@ -39,17 +39,15 @@ MELTY2_INTERNAL_FUNC void melty2_internal_chacha_qround(uint32_t s[16], int a, i
 }
 
 /* Store the 192bit key derived from the 128bit seed to v[0..5] */
-MELTY2_INTERNAL_FUNC void melty2_internal_derive_key(uint32_t v[6], uint32_t seed0, uint32_t seed1, uint32_t seed2, uint32_t seed3) {
+MELTY2_INTERNAL_FUNC void melty2_internal_derive_key(uint32_t v[6], uint32_t seed0, uint32_t seed1, uint32_t seed2,
+                                                     uint32_t seed3) {
     /* "expand 32-byte k" as little-endian 32bit integers */
     const uint32_t sigma0 = (uint32_t)'e' | (uint32_t)'x' << 8 | (uint32_t)'p' << 16 | (uint32_t)'a' << 24;
     const uint32_t sigma1 = (uint32_t)'n' | (uint32_t)'d' << 8 | (uint32_t)' ' << 16 | (uint32_t)'3' << 24;
     const uint32_t sigma2 = (uint32_t)'2' | (uint32_t)'-' << 8 | (uint32_t)'b' << 16 | (uint32_t)'y' << 24;
     const uint32_t sigma3 = (uint32_t)'t' | (uint32_t)'e' << 8 | (uint32_t)' ' << 16 | (uint32_t)'k' << 24;
     uint32_t s[16] = {
-        sigma0, sigma1, sigma2, sigma3,
-        0, 0, 0, 0,
-        0, 0, 0, 0,
-        seed0, seed1, seed2, seed3,
+        sigma0, sigma1, sigma2, sigma3, 0, 0, 0, 0, 0, 0, 0, 0, seed0, seed1, seed2, seed3,
     };
 
     /* 8 rounds, as 4 double rounds of column rounds and diagonal rounds */
@@ -69,4 +67,4 @@ MELTY2_INTERNAL_FUNC void melty2_internal_derive_key(uint32_t v[6], uint32_t see
     }
 }
 
-#endif  /* MELTY2_MELTY2_INTERNAL_DERIVE_H_ */
+#endif /* MELTY2_MELTY2_INTERNAL_DERIVE_H_ */

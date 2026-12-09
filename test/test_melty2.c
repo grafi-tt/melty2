@@ -9,24 +9,25 @@
 
 #include "test_melty2_init.h"
 
-int check_number32(char *title, uint32_t result, uint32_t expected) {
+int check_number32(char* title, uint32_t result, uint32_t expected) {
     if (result == expected) {
         return 0;
     } else {
-        fprintf(stderr, "%s -- Result: 0x%08"PRIx32", Expected: 0x%08"PRIx32"\n", title, result, expected);
+        fprintf(stderr, "%s -- Result: 0x%08" PRIx32 ", Expected: 0x%08" PRIx32 "\n", title, result, expected);
         return 1;
     }
 }
 
 int test_init(const TestCase* test_case) {
-    const uint32_t *seed = test_case->seed;
+    const uint32_t* seed = test_case->seed;
     char title[55];
-    sprintf(title, "seed={0x%08"PRIx32",0x%08"PRIx32",0x%08"PRIx32",0x%08"PRIx32"} i=0", seed[0], seed[1], seed[2], seed[3]);
-    const uint32_t *expected = test_case->key;
+    sprintf(title, "seed={0x%08" PRIx32 ",0x%08" PRIx32 ",0x%08" PRIx32 ",0x%08" PRIx32 "} i=0", seed[0], seed[1],
+            seed[2], seed[3]);
+    const uint32_t* expected = test_case->key;
 
     melty2_key key;
     melty2_init(&key, seed[0], seed[1], seed[2], seed[3]);
-    uint32_t *result = key.v_;
+    uint32_t* result = key.v_;
 
     for (int i = 0; i < 6; ++i) {
         if (check_number32(title, result[i], expected[i])) {
@@ -38,9 +39,10 @@ int test_init(const TestCase* test_case) {
 }
 
 int test_init_u64(const TestCase* test_case) {
-    const uint32_t *seed = test_case->seed;
+    const uint32_t* seed = test_case->seed;
     char title[64];
-    sprintf(title, "init_u64 seed={0x%08"PRIx32",0x%08"PRIx32",0x%08"PRIx32",0x%08"PRIx32"}", seed[0], seed[1], seed[2], seed[3]);
+    sprintf(title, "init_u64 seed={0x%08" PRIx32 ",0x%08" PRIx32 ",0x%08" PRIx32 ",0x%08" PRIx32 "}", seed[0], seed[1],
+            seed[2], seed[3]);
 
     melty2_key key;
     melty2_init_u64(&key, (uint64_t)seed[0] | (uint64_t)seed[1] << 32, (uint64_t)seed[2] | (uint64_t)seed[3] << 32);

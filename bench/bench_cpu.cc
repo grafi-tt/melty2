@@ -110,9 +110,9 @@ BENCH_FORCE_INLINE __m128i ars4x32_loop(__m128i v, __m128i k, __m128i weyl) {
 template <int kRounds>
 BENCH_FORCE_INLINE void ars4x32(uint32_t x[4], const uint32_t key[4]) {
     const __m128i weyl = _mm_set_epi64x(0xBB67AE8584CAA73Bull, 0x9E3779B97F4A7C15ull);
-    const __m128i k = _mm_loadu_si128(reinterpret_cast<const __m128i *>(key));
-    const __m128i v = _mm_loadu_si128(reinterpret_cast<const __m128i *>(x));
-    _mm_storeu_si128(reinterpret_cast<__m128i *>(x), ars4x32_loop<kRounds>(_mm_xor_si128(v, k), k, weyl));
+    const __m128i k = _mm_loadu_si128(reinterpret_cast<const __m128i*>(key));
+    const __m128i v = _mm_loadu_si128(reinterpret_cast<const __m128i*>(x));
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(x), ars4x32_loop<kRounds>(_mm_xor_si128(v, k), k, weyl));
 }
 #endif
 
@@ -128,7 +128,7 @@ constexpr int kArsRounds = 7;
 // known-answer tests (vectors of Random123, tests/kat_vectors)
 bool random123_known_answer_test() {
     bool ok = true;
-    auto check = [&](const char *name, const uint32_t *got, const uint32_t *want, int n) {
+    auto check = [&](const char* name, const uint32_t* got, const uint32_t* want, int n) {
         for (int i = 0; i < n; ++i)
             if (got[i] != want[i]) {
                 std::fprintf(stderr, "%s: known-answer test failed\n", name);
@@ -136,7 +136,8 @@ bool random123_known_answer_test() {
                 return;
             }
     };
-    const uint32_t pi[8] = {0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344, 0xa4093822, 0x299f31d0, 0x082efa98, 0xec4e6c89};
+    const uint32_t pi[8] = {0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344,
+                            0xa4093822, 0x299f31d0, 0x082efa98, 0xec4e6c89};
     {
         const uint32_t want[4] = {0xd16cfe09, 0x94fdcceb, 0x5001e420, 0x24126ea1};
         const uint32_t want7[4] = {0x4dfccaba, 0x190a87f0, 0xc47362ba, 0xb6b5242a};
@@ -179,7 +180,7 @@ constexpr uint32_t kChunk = 32;
 // is generated into a local array and then copied to out; if gen writes to out directly, the compiler
 // fails to vectorize the loop.
 template <int BlockSize, typename BlockGen>
-void fill_chunk(uint64_t& ctr, uint32_t *out, BlockGen gen) {
+void fill_chunk(uint64_t& ctr, uint32_t* out, BlockGen gen) {
     for (uint32_t k = 0; k < kChunk; ++k) {
         uint32_t x[BlockSize];
         gen(ctr++, x);
@@ -219,7 +220,7 @@ uint32_t fill_bulk(uint64_t ctr, BufGen buf_gen) {
 // The best time of kRepeat runs of `bulk`. The results of `bulk` are accumulated by xor into checksum,
 // which is printed at the end so that the compiler does not omit the generation.
 template <int BlockSize, typename BufGen>
-std::pair<double, double> bench_generator(uint64_t ctr, BufGen buf_gen, uint32_t &checksum) {
+std::pair<double, double> bench_generator(uint64_t ctr, BufGen buf_gen, uint32_t& checksum) {
     constexpr int kRepeat = 5;
 
     uint64_t best_ns = std::numeric_limits<uint64_t>::max();
@@ -248,7 +249,7 @@ static const uint32_t IV[4] = {0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a};
 
 }  // namespace
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     if (!random123_known_answer_test()) return 1;
 
     uint64_t ctr = 0;
@@ -257,7 +258,7 @@ int main(int argc, char **argv) {
         return 2;
     }
     if (argc == 2) {
-        char *end;
+        char* end;
         ctr = std::strtoull(argv[1], &end, 0);
         if (end == argv[1] || *end != '\0') {
             std::fprintf(stderr, "usage: %s [FIRST_COUNTER]\n", argv[0]);
@@ -315,16 +316,16 @@ int main(int argc, char **argv) {
 #endif
 
     const struct {
-        const char *title;
-        double Lib::*field;
+        const char* title;
+        double Lib::* field;
     } benches[] = {
         {"Bulk generation into a buffer", &Lib::bulk_ns},
         {"One 32bit number per counter", &Lib::one_ns},
     };
-    for (const auto &b : benches) {
+    for (const auto& b : benches) {
         std::printf("%s:\n", b.title);
-        for (const auto &l : libs) std::printf("  %s:\n    ns_per_number: %.4g\n", l.name.c_str(), l.*(b.field));
+        for (const auto& l : libs) std::printf("  %s:\n    ns_per_number: %.4g\n", l.name.c_str(), l.*(b.field));
     }
-    for (const auto &l : libs) std::fprintf(stderr, "checksum of %s: %08x\n", l.name.c_str(), l.checksum);
+    for (const auto& l : libs) std::fprintf(stderr, "checksum of %s: %08x\n", l.name.c_str(), l.checksum);
     return 0;
 }

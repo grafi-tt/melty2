@@ -2,13 +2,13 @@
 
 #include "melty2_internal_kernel.h"
 
-void melty2_gen(const melty2_key *key, uint64_t ctr, size_t len, uint32_t *out) {
+void melty2_gen(const melty2_key* key, uint64_t ctr, size_t len, uint32_t* out) {
 #ifdef _MSC_VER
 #define restrict __restrict
 #pragma warning(disable : 4146)
 #endif
-    const uint32_t * restrict key_v = key->v_;
-    uint32_t * restrict out_p = out;
+    const uint32_t* restrict key_v = key->v_;
+    uint32_t* restrict out_p = out;
 
     size_t peel_len = -ctr % MELTY2_RAWBLKLEN;
     if (len < MELTY2_RAWBLKLEN) {

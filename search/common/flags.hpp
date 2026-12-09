@@ -4,7 +4,8 @@
 // a bool flag also "--name" and "--noname"; --help lists them), and the positional arguments.
 //
 // parse_flags() parses the flags of argv (an unknown or malformed flag is an error: abseil prints it and exits),
-// and returns the positional arguments (views of argv), without the program name; flags and arguments may come in any order, and
+// and returns the positional arguments (views of argv), without the program name; flags and arguments may come in any
+// order, and
 // "--" ends the flags. usage() prints the usage message and exits with 1, for wrong arguments.
 #pragma once
 
@@ -17,7 +18,7 @@
 namespace melty2::search {
 
 // the positional arguments of the command line, after its flags are parsed; usage is "tool [flags] args...: what"
-std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage);
+std::vector<std::string_view> parse_flags(int argc, char** argv, std::string_view usage);
 
 // the usage message to stderr, and exit with 1
 [[noreturn]] void usage();

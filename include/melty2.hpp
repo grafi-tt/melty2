@@ -25,7 +25,8 @@ public:
     /* the 128bit seed is seed0 | seed1 << 64, as melty2_init_u64 */
     static generator from_u64_seeds(uint64_t seed0, uint64_t seed1, uint64_t ctr = 0) noexcept {
         return generator{{static_cast<uint32_t>(seed0), static_cast<uint32_t>(seed0 >> 32),
-                          static_cast<uint32_t>(seed1), static_cast<uint32_t>(seed1 >> 32)}, ctr};
+                          static_cast<uint32_t>(seed1), static_cast<uint32_t>(seed1 >> 32)},
+                         ctr};
     }
 
     uint32_t operator()() noexcept {
@@ -41,9 +42,7 @@ public:
     static constexpr uint32_t min() noexcept { return std::numeric_limits<uint32_t>::min(); }
     static constexpr uint32_t max() noexcept { return std::numeric_limits<uint32_t>::max(); }
 
-    uint64_t ctr() const noexcept {
-        return ctr_ + idx_ - uint32_t{MELTY2_RAWBLKLEN};
-    }
+    uint64_t ctr() const noexcept { return ctr_ + idx_ - uint32_t{MELTY2_RAWBLKLEN}; }
     generator& ctr(uint64_t new_ctr) noexcept {
         ctr_ = new_ctr - new_ctr % MELTY2_RAWBLKLEN;
         idx_ = MELTY2_RAWBLKLEN + new_ctr % MELTY2_RAWBLKLEN;

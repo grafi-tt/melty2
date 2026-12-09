@@ -15,12 +15,12 @@
 
 namespace melty2::search::pidfile {
 
-inline std::string &path_() {
+inline std::string& path_() {
     static std::string path;
     return path;
 }
 
-inline void write(const std::string &path) {
+inline void write(const std::string& path) {
     std::ofstream f(path);
     f << getpid() << '\n';
     f.close();

@@ -11,8 +11,8 @@ std::vector<Key> random_keys(int nk, uint64_t seed, int weak_words) {
     std::vector<Key> keys(nk);
     const auto ww = static_cast<uint64_t>(weak_words);
     for (int key = 0; key < nk; ++key) {
-        Key &k = keys[key];
-        for (uint32_t &w : k) w = static_cast<uint32_t>(next());
+        Key& k = keys[key];
+        for (uint32_t& w : k) w = static_cast<uint32_t>(next());
         if (weak_words && key % 4 == 3) k[next() % ww] = 0;
         if (weak_words && key % 4 == 2) {
             const auto i = next() % ww;
@@ -43,19 +43,31 @@ std::vector<Key> sparse45_keys(int nk, uint64_t seed, int weak_words) {
     std::vector<Key> keys = random_keys(nk, seed, weak_words);
     uint64_t r = seed * UINT64_C(0x9e3779b97f4a7c15) + 777;
     for (int key = 1; key < nk; key += 4) {
-        Key &k = keys[key];
+        Key& k = keys[key];
         r = r * UINT64_C(6364136223846793005) + UINT64_C(1442695040888963407);
         switch (key / 4 % 4) {
-        case 0: k[4] = 0; k[5] = 0; break;
-        case 1: k[4] = UINT32_C(1) << (r >> 32) % 32; k[5] = UINT32_C(1) << (r >> 40) % 32; break;
-        case 2: k[4] = sparse_word(r); k[5] = sparse_word(r >> 23); break;
-        default: k[4] = r >> 63 ? ~UINT32_C(0) : 0; k[5] = sparse_word(r >> 13); break;
+            case 0:
+                k[4] = 0;
+                k[5] = 0;
+                break;
+            case 1:
+                k[4] = UINT32_C(1) << (r >> 32) % 32;
+                k[5] = UINT32_C(1) << (r >> 40) % 32;
+                break;
+            case 2:
+                k[4] = sparse_word(r);
+                k[5] = sparse_word(r >> 23);
+                break;
+            default:
+                k[4] = r >> 63 ? ~UINT32_C(0) : 0;
+                k[5] = sparse_word(r >> 13);
+                break;
         }
     }
     return keys;
 }
 
-Profile profile(const arx::Arx &a, int mlo, int mhi, int nk, int n, uint64_t seed, int weak_words) {
+Profile profile(const arx::Arx& a, int mlo, int mhi, int nk, int n, uint64_t seed, int weak_words) {
     const std::vector<Key> keys = random_keys(nk, seed, weak_words);
     const int nd = mhi - mlo + 1;
     const std::vector<double> pk = bias_per_key(a, mlo, mhi, keys, n, seed);

@@ -4,33 +4,33 @@
 
 #include <cpu_features_macros.h>
 
-void melty2_rawblkgen_generic(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
+void melty2_rawblkgen_generic(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
 
 #ifdef CPU_FEATURES_ARCH_X86_64
 #define MELTY2_RAWBLKGEN_DISPATCH_X86
-void melty2_rawblkgen_avx512(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
-void melty2_rawblkgen_avx2(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
+void melty2_rawblkgen_avx512(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
+void melty2_rawblkgen_avx2(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
 #endif
 
 #ifndef _MSC_VER
 
 #ifdef CPU_FEATURES_ARCH_X86_32
 #define MELTY2_RAWBLKGEN_DISPATCH_X86
-void melty2_rawblkgen_avx2(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
-void melty2_rawblkgen_sse2(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
+void melty2_rawblkgen_avx2(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
+void melty2_rawblkgen_sse2(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
 #endif
 
 #ifdef CPU_FEATURES_ARCH_AARCH64
 #define MELTY2_RAWBLKGEN_DISPATCH_AARCH64
-void melty2_rawblkgen_sve(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
+void melty2_rawblkgen_sve(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
 #endif
 
 #ifdef CPU_FEATURES_ARCH_ARM
 #define MELTY2_RAWBLKGEN_DISPATCH_ARM
-void melty2_rawblkgen_neon(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out);
+void melty2_rawblkgen_neon(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out);
 #endif
 
-#endif  /* _MSC_VER */
+#endif /* _MSC_VER */
 
 #ifdef MELTY2_RAWBLKGEN_DISPATCH_X86
 #include <cpuinfo_x86.h>
@@ -54,17 +54,18 @@ void melty2_rawblkgen_neon(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_
 #define __builtin_expect(c, v) c
 #endif
 
-void melty2_rawblkgen(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t *out) {
+void melty2_rawblkgen(const melty2_key* key, uint32_t ctr_lo, uint32_t ctr_hi, uint32_t* out) {
 #ifdef GetInfo
-    static atomic_int tri_flag = 0;  /* uninitialized: 0, locked: -1, initialized: 1 */
+    static atomic_int tri_flag = 0; /* uninitialized: 0, locked: -1, initialized: 1 */
     static Features features;
 
     int v = atomic_load_explicit(&tri_flag, memory_order_acquire);
     if (__builtin_expect(v <= 0, 0)) {
         int locked = 1;
         if (__builtin_expect(v == 0, 1)) {
-            if (__builtin_expect(atomic_compare_exchange_strong_explicit(
-                    &tri_flag, &v, -1, memory_order_acq_rel, memory_order_acquire), 1)) {
+            if (__builtin_expect(atomic_compare_exchange_strong_explicit(&tri_flag, &v, -1, memory_order_acq_rel,
+                                                                         memory_order_acquire),
+                                 1)) {
                 features = GetInfo().features;
                 atomic_store_explicit(&tri_flag, 1, memory_order_release);
                 locked = 0;
@@ -111,6 +112,6 @@ void melty2_rawblkgen(const melty2_key *key, uint32_t ctr_lo, uint32_t ctr_hi, u
         return;
     }
 #endif
-#endif  /* GetInfo */
+#endif /* GetInfo */
     melty2_rawblkgen_generic(key, ctr_lo, ctr_hi, out);
 }

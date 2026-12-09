@@ -10,7 +10,7 @@
  */
 
 /* (hwd_gen.cc) the next n words of the stream into out, n a multiple of 64 */
-void melty2_hwd_fill(uint32_t *out, size_t n);
+void melty2_hwd_fill(uint32_t* out, size_t n);
 
 #define HWD_BUF_WORDS (1 << 18)
 static uint32_t hwd_buf[HWD_BUF_WORDS];

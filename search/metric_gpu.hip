@@ -41,10 +41,12 @@ __device__ uint64_t smix(uint64_t z) {
     return z ^ (z >> 31);
 }
 // r in [1, 31]
-__device__ uint32_t rotl_u(uint32_t x, int r) { return x << r | x >> (32 - r); }
+__device__ uint32_t rotl_u(uint32_t x, int r) {
+    return x << r | x >> (32 - r);
+}
 
 // histogram the differences of the kPairs pairs of traces o (o[p] and o[kPairs + p]) into H
-__device__ void hist_add(unsigned *H, const uint32_t (&o)[kTraces]) {
+__device__ void hist_add(unsigned* H, const uint32_t (&o)[kTraces]) {
 #pragma unroll
     for (int p = 0; p < kPairs; ++p) {
         const uint32_t ad = o[kPairs + p] - o[p], xd = o[kPairs + p] ^ o[p];
@@ -59,10 +61,22 @@ __device__ void hist_add(unsigned *H, const uint32_t (&o)[kTraces]) {
 
 // The cases of the switch over the packed op codes: every (type, d, s) has its own case, so that the
 // words are indexed by constants and stay in registers.
-#define CASE_A(d, s) case 0 * 36 + d * 6 + s: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] += v[s][l]; break;
-#define CASE_X(d, s) case 1 * 36 + d * 6 + s: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] ^= v[s][l]; break;
-#define CASE_R(d, s) case 2 * 36 + d * 6 + s: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] = rotl_u(v[d][l] ^ v[s][l], r); break;
-#define CASE_S(d, s) case 3 * 36 + d * 6 + s: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] -= v[s][l]; break;
+#define CASE_A(d, s)                                                            \
+    case 0 * 36 + d * 6 + s:                                                    \
+        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] += v[s][l]; \
+        break;
+#define CASE_X(d, s)                                                            \
+    case 1 * 36 + d * 6 + s:                                                    \
+        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] ^= v[s][l]; \
+        break;
+#define CASE_R(d, s)                                                                                \
+    case 2 * 36 + d * 6 + s:                                                                        \
+        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] = rotl_u(v[d][l] ^ v[s][l], r); \
+        break;
+#define CASE_S(d, s)                                                            \
+    case 3 * 36 + d * 6 + s:                                                    \
+        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) v[d][l] -= v[s][l]; \
+        break;
 #define CASES_DS(M, d) M(d, 0) M(d, 1) M(d, 2) M(d, 3) M(d, 4) M(d, 5)
 #define CASES(M) CASES_DS(M, 0) CASES_DS(M, 1) CASES_DS(M, 2) CASES_DS(M, 3) CASES_DS(M, 4) CASES_DS(M, 5)
 
@@ -74,7 +88,8 @@ __device__ void hist_add(unsigned *H, const uint32_t (&o)[kTraces]) {
 // and then added to ghist.
 // grid: x = blocks per (key, delta), y = key * kDeltas + delta
 template <int G>
-__global__ void __launch_bounds__(kThreads) kdm(int nops, int dlo, const uint32_t *keys, uint64_t seed, int iters, unsigned *ghist, int nd, int mlo) {
+__global__ void __launch_bounds__(kThreads)
+    kdm(int nops, int dlo, const uint32_t* keys, uint64_t seed, int iters, unsigned* ghist, int nd, int mlo) {
     __shared__ unsigned hist[G * kBins];
     const int dhi = dlo + G - 1;
     for (int i = threadIdx.x; i < G * kBins; i += kThreads) hist[i] = 0;
@@ -82,7 +97,7 @@ __global__ void __launch_bounds__(kThreads) kdm(int nops, int dlo, const uint32_
     const int kd = blockIdx.y, key = kd / kDeltas, di = kd % kDeltas;
     const int j = di < 8 ? di : 32 + di - 8;
     const uint64_t delta = UINT64_C(1) << j;
-    const uint32_t *k = keys + 6 * key;
+    const uint32_t* k = keys + 6 * key;
     const uint32_t k0 = k[0], k1 = k[1], k2 = k[2], k3 = k[3], k4 = k[4], k5 = k[5];
     const uint64_t tid = static_cast<uint64_t>(blockIdx.x) * kThreads + threadIdx.x;
     uint64_t st = smix(seed ^ smix((static_cast<uint64_t>(kd) << 40) ^ tid));
@@ -94,9 +109,18 @@ __global__ void __launch_bounds__(kThreads) kdm(int nops, int dlo, const uint32_
             const uint64_t c0 = st, c1 = c0 + delta;
             const uint32_t lo0 = static_cast<uint32_t>(c0), hi0 = static_cast<uint32_t>(c0 >> 32);
             const uint32_t lo1 = static_cast<uint32_t>(c1), hi1 = static_cast<uint32_t>(c1 >> 32);
-            v[0][p] = k0 ^ lo0; v[1][p] = k1 + hi0; v[2][p] = k2 ^ hi0; v[3][p] = k3 + lo0; v[4][p] = k4; v[5][p] = k5;
-            v[0][kPairs + p] = k0 ^ lo1; v[1][kPairs + p] = k1 + hi1; v[2][kPairs + p] = k2 ^ hi1; v[3][kPairs + p] = k3 + lo1;
-            v[4][kPairs + p] = k4; v[5][kPairs + p] = k5;
+            v[0][p] = k0 ^ lo0;
+            v[1][p] = k1 + hi0;
+            v[2][p] = k2 ^ hi0;
+            v[3][p] = k3 + lo0;
+            v[4][p] = k4;
+            v[5][p] = k5;
+            v[0][kPairs + p] = k0 ^ lo1;
+            v[1][kPairs + p] = k1 + hi1;
+            v[2][kPairs + p] = k2 ^ hi1;
+            v[3][kPairs + p] = k3 + lo1;
+            v[4][kPairs + p] = k4;
+            v[5][kPairs + p] = k5;
         }
         int cur = c_op[0];
         for (int i = 0; i < nops; ++i) {
@@ -104,16 +128,28 @@ __global__ void __launch_bounds__(kThreads) kdm(int nops, int dlo, const uint32_
             const int code = cur & 255, r = cur >> 8;
             cur = nxt;
             const int depth = i + 1, slot = (depth >= dlo && depth <= dhi) ? depth - dlo : -1;
-            switch (code) { CASES(CASE_A) CASES(CASE_X) CASES(CASE_R) CASES(CASE_S) default: break; }
+            switch (code) { CASES(CASE_A) CASES(CASE_X) CASES(CASE_R) CASES(CASE_S) default : break; }
             if (slot >= 0) {
                 uint32_t o[kTraces];
                 switch ((code % 36) / 6) {
-                case 0: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[0][l]; break;
-                case 1: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[1][l]; break;
-                case 2: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[2][l]; break;
-                case 3: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[3][l]; break;
-                case 4: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[4][l]; break;
-                default: _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[5][l]; break;
+                    case 0:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[0][l];
+                        break;
+                    case 1:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[1][l];
+                        break;
+                    case 2:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[2][l];
+                        break;
+                    case 3:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[3][l];
+                        break;
+                    case 4:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[4][l];
+                        break;
+                    default:
+                        _Pragma("unroll") for (int l = 0; l < kTraces; ++l) o[l] = v[5][l];
+                        break;
                 }
                 hist_add(hist + slot * kBins, o);
             }
@@ -136,7 +172,7 @@ __global__ void __launch_bounds__(kThreads) kdm(int nops, int dlo, const uint32_
 #undef CASES
 
 // one block per histogram: chi[h] = sum_b (c_b - e)^2 / e - 255
-__global__ void kchi(const unsigned *ghist, double e, double *chi) {
+__global__ void kchi(const unsigned* ghist, double e, double* chi) {
     __shared__ double part[256];
     const size_t h = blockIdx.x;
     const double d = ghist[h * 256 + threadIdx.x] - e;
@@ -150,12 +186,21 @@ __global__ void kchi(const unsigned *ghist, double e, double *chi) {
 }
 
 // Launch kdm<g> for g depths from dlo.
-void launch_kdm(int g, dim3 grid, gpuStream_t st, int nops, int dlo, const uint32_t *keys, uint64_t seed, int iters, unsigned *ghist, int nd, int mlo) {
+void launch_kdm(int g, dim3 grid, gpuStream_t st, int nops, int dlo, const uint32_t* keys, uint64_t seed, int iters,
+                unsigned* ghist, int nd, int mlo) {
     switch (g) {
-    case 1: kdm<1><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo); break;
-    case 2: kdm<2><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo); break;
-    case 3: kdm<3><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo); break;
-    default: kdm<kMaxGroup><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo); break;
+        case 1:
+            kdm<1><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo);
+            break;
+        case 2:
+            kdm<2><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo);
+            break;
+        case 3:
+            kdm<3><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo);
+            break;
+        default:
+            kdm<kMaxGroup><<<grid, dim3(kThreads), 0, st>>>(nops, dlo, keys, seed, iters, ghist, nd, mlo);
+            break;
     }
 }
 
@@ -170,8 +215,8 @@ struct Buffer {
         if (dev) CHECK_GPU(gpuFree(dev));
         if (host) CHECK_GPU(gpuHostFree(host));
         dev = host = nullptr;
-        if (with_dev) CHECK_GPU(gpuMalloc(reinterpret_cast<void **>(&dev), n * sizeof(T)));
-        if (with_host) CHECK_GPU(gpuHostMalloc(reinterpret_cast<void **>(&host), n * sizeof(T)));
+        if (with_dev) CHECK_GPU(gpuMalloc(reinterpret_cast<void**>(&dev), n * sizeof(T)));
+        if (with_host) CHECK_GPU(gpuHostMalloc(reinterpret_cast<void**>(&host), n * sizeof(T)));
         cap = n;
     }
 };
@@ -198,14 +243,15 @@ static_assert(sizeof(Key) == 6 * sizeof(uint32_t), "the keys are copied as array
 
 // See metric.hpp. The ops are packed into constant memory, and kdm is launched for every group of up
 // to kMaxGroup depths. n is rounded up to a multiple of the pairs of a launch.
-std::vector<double> bias_per_key(const arx::Arx &a, int mlo, int mhi, const std::vector<Key> &keys, int n, uint64_t seed) {
+std::vector<double> bias_per_key(const arx::Arx& a, int mlo, int mhi, const std::vector<Key>& keys, int n,
+                                 uint64_t seed) {
     static Device dev;
     const gpuStream_t st = dev.stream;
     const int nk = static_cast<int>(keys.size());
-    int *packed = dev.ops.host;
+    int* packed = dev.ops.host;
     std::fill(packed, packed + arx::kMaxOps + 1, 0);
     for (int i = 0; i < mhi; ++i) {
-        const arx::Op &o = a[i];
+        const arx::Op& o = a[i];
         int code = o.t * 36 + o.d * 6 + o.s;
         const int rot = o.t == arx::kRot ? o.r : 0;
         if (o.t == arx::kRot && rot == 0) code = 36 + o.d * 6 + o.s;  // rotation by 0 is an xor

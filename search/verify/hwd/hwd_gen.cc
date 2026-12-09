@@ -16,8 +16,8 @@
 #include <memory>
 #include <string>
 
-#include "keymod.hpp"
 #include "common/number.hpp"
+#include "keymod.hpp"
 #include "verify/generator.hpp"
 
 namespace melty2::search {
@@ -25,8 +25,8 @@ namespace melty2::search {
 namespace {
 
 template <typename T>
-T env_number(const char *name, T def) {
-    const char *const s = std::getenv(name);
+T env_number(const char* name, T def) {
+    const char* const s = std::getenv(name);
     return s && *s ? number::parse<T>(s) : def;
 }
 
@@ -38,7 +38,7 @@ struct Stream {
 };
 
 Stream make_stream() {
-    const char *const st = std::getenv("MELTY2_HWD_STRUCTURE");
+    const char* const st = std::getenv("MELTY2_HWD_STRUCTURE");
     const arx::Arx a = arx::parse(verify::structure_text(st && *st ? st : "kMelty2"));
     const int m = env_number<int>("MELTY2_HWD_M", static_cast<int>(a.size()));
     const uint32_t seed = env_number<uint32_t>("MELTY2_HWD_SEED", 0);
@@ -47,9 +47,9 @@ Stream make_stream() {
     arx::Key key = keymod::seed_key(seed);
     keymod::from_env(key);
     auto gen = std::make_unique<verify::Generator>(a, m);
-    const char *const km = std::getenv("MELTY2_KEYMOD");
-    std::fprintf(stderr, "hwd32: the first %d ops of \"%s\", seed %u%s%s, swap %d\n", m, arx::to_string(a).c_str(), seed,
-                 km && *km ? ", MELTY2_KEYMOD " : "", km && *km ? km : "", swp);
+    const char* const km = std::getenv("MELTY2_KEYMOD");
+    std::fprintf(stderr, "hwd32: the first %d ops of \"%s\", seed %u%s%s, swap %d\n", m, arx::to_string(a).c_str(),
+                 seed, km && *km ? ", MELTY2_KEYMOD " : "", km && *km ? km : "", swp);
     return {std::move(gen), key, swp};
 }
 
@@ -58,12 +58,12 @@ Stream make_stream() {
 }  // namespace melty2::search
 
 // the next n words of the stream into out (n a multiple of 64), for next() of prngs_hwd.c
-extern "C" void melty2_hwd_fill(uint32_t *out, size_t n) {
+extern "C" void melty2_hwd_fill(uint32_t* out, size_t n) {
     using namespace melty2::search;
     static Stream s = [] {
         try {
             return make_stream();
-        } catch (const std::exception &e) {
+        } catch (const std::exception& e) {
             std::fprintf(stderr, "hwd32: %s\n", e.what());
             std::exit(1);
         }

@@ -20,7 +20,7 @@
 
 #include "verify/blake3.hpp"
 
-extern char **environ;
+extern char** environ;
 
 namespace melty2::search::verify {
 
@@ -37,26 +37,33 @@ namespace {
 #define MELTY2_VERIFY_CACHE "verify_cache"
 #endif
 
-std::string env_or(const char *name, const char *def) {
-    const char *const s = std::getenv(name);
+std::string env_or(const char* name, const char* def) {
+    const char* const s = std::getenv(name);
     return s && *s ? s : def;
 }
 
 // The C++ source of the first m ops: melty2_verify_fill(k, c0, swp, out, n), the outputs of the n counters from c0
 // (by blocks of kLanes, each op a statement over the lanes).
-std::string source(const arx::Arx &a, int m) {
+std::string source(const arx::Arx& a, int m) {
     std::string ops;
     for (int i = 0; i < m; ++i) {
-        const arx::Op &o = a[i];
+        const arx::Op& o = a[i];
         const std::string d = std::format("v{}", o.d), s = std::format("v{}", o.s);
         switch (o.t) {
-        case arx::kAdd: ops += std::format("            {} += {};\n", d, s); break;
-        case arx::kXor: ops += std::format("            {} ^= {};\n", d, s); break;
-        case arx::kSub: ops += std::format("            {} -= {};\n", d, s); break;
-        default:
-            ops += o.r ? std::format("            {0} ^= {1}; {0} = ({0} << {2}) | ({0} >> {3});\n", d, s, o.r, 32 - o.r)
-                       : std::format("            {} ^= {};\n", d, s);
-            break;
+            case arx::kAdd:
+                ops += std::format("            {} += {};\n", d, s);
+                break;
+            case arx::kXor:
+                ops += std::format("            {} ^= {};\n", d, s);
+                break;
+            case arx::kSub:
+                ops += std::format("            {} -= {};\n", d, s);
+                break;
+            default:
+                ops += o.r ? std::format("            {0} ^= {1}; {0} = ({0} << {2}) | ({0} >> {3});\n", d, s, o.r,
+                                         32 - o.r)
+                           : std::format("            {} ^= {};\n", d, s);
+                break;
         }
     }
     return std::format(R"(// the first {0} ops of "{1}" (verify/generator.cc)
@@ -93,7 +100,7 @@ extern "C" void melty2_verify_fill(const uint32_t *k, uint64_t c0, int swp, uint
 }
 
 // the words of the flags, split at spaces
-std::vector<std::string> words(const std::string &s) {
+std::vector<std::string> words(const std::string& s) {
     std::vector<std::string> w;
     std::istringstream in(s);
     for (std::string x; in >> x;) w.push_back(x);
@@ -101,9 +108,9 @@ std::vector<std::string> words(const std::string &s) {
 }
 
 // run the command (its output to that of this process), throwing if it fails
-void run(const std::vector<std::string> &cmd) {
-    std::vector<char *> argv;
-    for (const std::string &a : cmd) argv.push_back(const_cast<char *>(a.c_str()));
+void run(const std::vector<std::string>& cmd) {
+    std::vector<char*> argv;
+    for (const std::string& a : cmd) argv.push_back(const_cast<char*>(a.c_str()));
     argv.push_back(nullptr);
     pid_t pid;
     if (const int e = posix_spawnp(&pid, argv[0], nullptr, nullptr, argv.data(), environ))
@@ -116,7 +123,7 @@ void run(const std::vector<std::string> &cmd) {
 
 // The shared object of the source, compiled into the cache unless it is there. Every process writes its own
 // temporary files and renames them, so that concurrent ones never see a partial file.
-std::filesystem::path shared_object(const std::string &src) {
+std::filesystem::path shared_object(const std::string& src) {
     const std::string cxx = env_or("MELTY2_VERIFY_CXX", MELTY2_VERIFY_CXX);
     const std::string flags = env_or("MELTY2_VERIFY_CXXFLAGS", MELTY2_VERIFY_CXXFLAGS);
     const std::filesystem::path dir = env_or("MELTY2_VERIFY_CACHE", MELTY2_VERIFY_CACHE);
@@ -125,7 +132,8 @@ std::filesystem::path shared_object(const std::string &src) {
     if (std::filesystem::exists(so)) return so;
     std::filesystem::create_directories(dir);
     const std::string tmp = std::format(".tmp.{}", getpid());
-    const std::filesystem::path cc = dir / (name + ".cc"), cc_tmp = dir / (name + ".cc" + tmp), so_tmp = dir / (name + ".so" + tmp);
+    const std::filesystem::path cc = dir / (name + ".cc"), cc_tmp = dir / (name + ".cc" + tmp),
+                                so_tmp = dir / (name + ".so" + tmp);
     {
         std::ofstream out(cc_tmp);
         out << src;
@@ -133,8 +141,8 @@ std::filesystem::path shared_object(const std::string &src) {
     }
     std::filesystem::rename(cc_tmp, cc);
     std::vector<std::string> cmd = {cxx};
-    for (std::string &w : words(flags)) cmd.push_back(std::move(w));
-    for (const char *a : {"-std=c++20", "-fPIC", "-shared", "-o"}) cmd.push_back(a);
+    for (std::string& w : words(flags)) cmd.push_back(std::move(w));
+    for (const char* a : {"-std=c++20", "-fPIC", "-shared", "-o"}) cmd.push_back(a);
     cmd.push_back(so_tmp.string());
     cmd.push_back(cc.string());
     try {
@@ -158,11 +166,12 @@ std::string structure_text(std::string_view arg) {
         for (std::string line; std::getline(in, line);) s += line.substr(0, line.find('#')) + ';';
         return s;
     }
-    if (arg.size() > 1 && arg[0] == 'k' && std::isupper(static_cast<unsigned char>(arg[1]))) return std::string(arx::named(arg));
+    if (arg.size() > 1 && arg[0] == 'k' && std::isupper(static_cast<unsigned char>(arg[1])))
+        return std::string(arx::named(arg));
     return std::string(arg);
 }
 
-Generator::Generator(const arx::Arx &a, int m) {
+Generator::Generator(const arx::Arx& a, int m) {
     if (m < 1 || m > static_cast<int>(a.size()))
         throw std::invalid_argument(std::format("M = {} is not in [1, {}] (the ops of the structure)", m, a.size()));
     const std::filesystem::path so = shared_object(source(a, m));
@@ -189,6 +198,8 @@ Generator::Generator(const arx::Arx &a, int m) {
     }
 }
 
-Generator::~Generator() { dlclose(handle_); }
+Generator::~Generator() {
+    dlclose(handle_);
+}
 
 }  // namespace melty2::search::verify

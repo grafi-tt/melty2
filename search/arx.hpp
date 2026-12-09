@@ -33,29 +33,39 @@ enum OpType : int { kAdd = 0, kXor = 1, kRot = 2, kSub = 3 };
 
 struct Op {
     int t = kAdd, d = 0, s = 0, r = 0;
-    bool operator==(const Op &o) const { return t == o.t && d == o.d && s == o.s && r == o.r; }
-    bool operator!=(const Op &o) const { return !(*this == o); }
+    bool operator==(const Op& o) const { return t == o.t && d == o.d && s == o.s && r == o.r; }
+    bool operator!=(const Op& o) const { return !(*this == o); }
     bool additive() const { return t == kAdd || t == kSub; }
 };
 
 using Arx = std::vector<Op>;
 
-constexpr uint32_t rotl(uint32_t x, int r) { return r ? (x << r | x >> (32 - r)) : x; }
+constexpr uint32_t rotl(uint32_t x, int r) {
+    return r ? (x << r | x >> (32 - r)) : x;
+}
 
 // output of the prefix of m ops for the key k and the counter ctr
-inline uint32_t eval(const Arx &a, int m, const Key &k, uint64_t ctr) {
+inline uint32_t eval(const Arx& a, int m, const Key& k, uint64_t ctr) {
     const uint32_t lo = static_cast<uint32_t>(ctr), hi = static_cast<uint32_t>(ctr >> 32);
     uint32_t v[6] = {k[0] ^ lo, k[1] + hi, k[2] ^ hi, k[3] + lo, k[4], k[5]};
     int d = 0;
     for (int i = 0; i < m; ++i) {
-        const Op &o = a[i];
+        const Op& o = a[i];
         d = o.d;
         const uint32_t s = v[o.s];
         switch (o.t) {
-        case kAdd: v[d] += s; break;
-        case kXor: v[d] ^= s; break;
-        case kSub: v[d] -= s; break;
-        default: v[d] = rotl(v[d] ^ s, o.r); break;
+            case kAdd:
+                v[d] += s;
+                break;
+            case kXor:
+                v[d] ^= s;
+                break;
+            case kSub:
+                v[d] -= s;
+                break;
+            default:
+                v[d] = rotl(v[d] ^ s, o.r);
+                break;
         }
     }
     return v[d];
@@ -66,9 +76,9 @@ inline uint32_t eval(const Arx &a, int m, const Key &k, uint64_t ctr) {
 struct Cost {
     int rot1, rot3, nrot;
 };
-inline Cost cost(const Arx &a) {
+inline Cost cost(const Arx& a) {
     int r = 0;
-    for (const Op &o : a) r += o.t == kRot;
+    for (const Op& o : a) r += o.t == kRot;
     const int n = static_cast<int>(a.size());
     return {4 + n + r, 4 + n + 3 * r, r};
 }
@@ -80,9 +90,9 @@ inline Cost cost(const Arx &a) {
 // - xors, e.g. "X3 4;X3 4" does nothing.
 // valid() doesn't reject them, so that the search reproduces the 20-step kernel of the development
 // versions; sa --reject_repeats does.
-inline bool repeated(const Arx &a) {
+inline bool repeated(const Arx& a) {
     for (size_t j = 1; j < a.size(); ++j) {
-        const Op &b = a[j];
+        const Op& b = a[j];
         if (!b.additive() && b.t != kXor) continue;
         for (size_t i = j; i-- > 0;) {
             if (a[i].d == b.d) {
@@ -102,7 +112,7 @@ inline bool repeated(const Arx &a) {
 // "A1 4;A1 3;X0 1" as the last 3 ops and no other use of v[4], the output is v0 ^ (v1 + k4 + v3), and
 // the outputs of two keys differing only in k4 are related simply. The counter-differential metric
 // doesn't see it, as the key is fixed; sa -D k rejects such structures.
-inline bool keys_propagated_by(const Arx &a, int k) {
+inline bool keys_propagated_by(const Arx& a, int k) {
     int dep[6], read = 0;
     for (int j = 0; j < 6; ++j) dep[j] = 1 << j;
     for (int i = 0; i < k && i < static_cast<int>(a.size()); ++i) {
@@ -118,13 +128,15 @@ inline bool keys_propagated_by(const Arx &a, int k) {
 // output, and hardly takes part in the mixing; the outputs of two keys differing only in that word
 // differ by a constant. valid() doesn't reject such structures, as it would change the search
 // reproducing the 20-step kernel of the development versions; sa --propagate_keys does.
-inline bool keys_propagated(const Arx &a) { return keys_propagated_by(a, static_cast<int>(a.size()) - 1); }
+inline bool keys_propagated(const Arx& a) {
+    return keys_propagated_by(a, static_cast<int>(a.size()) - 1);
+}
 
 // Validity used by the search:
 // - every op affects the output, and every one of the six key words reaches the output;
 // - every key word passes through an addition or a subtraction (as either operand) before the output,
 //   so that no word only whitens the output by xor.
-inline bool valid(const Arx &a) {
+inline bool valid(const Arx& a) {
     if (a.empty()) return false;
     bool need[6] = {};
     need[a.back().d] = true;
@@ -141,7 +153,7 @@ inline bool valid(const Arx &a) {
         dep[j] = 1 << j;
         mixed[j] = 0;
     }
-    for (const Op &o : a) {
+    for (const Op& o : a) {
         const int nd = dep[o.d] | dep[o.s];
         int nm = mixed[o.d] | mixed[o.s];
         if (o.additive()) nm |= nd;
@@ -156,7 +168,9 @@ inline bool valid(const Arx &a) {
 inline Arx parse(std::string_view str) {
     Arx a;
     size_t p = 0;
-    const auto bad = [&](std::string_view what) { throw std::invalid_argument(std::format("invalid structure ({}): {}", what, str)); };
+    const auto bad = [&](std::string_view what) {
+        throw std::invalid_argument(std::format("invalid structure ({}): {}", what, str));
+    };
     const auto skip = [&] {
         while (p < str.size() && std::isspace(static_cast<unsigned char>(str[p]))) ++p;
     };
@@ -176,11 +190,20 @@ inline Arx parse(std::string_view str) {
         if (static_cast<int>(a.size()) == kMaxOps) bad("too many ops");
         Op o;
         switch (str[p++]) {
-        case 'A': o.t = kAdd; break;
-        case 'X': o.t = kXor; break;
-        case 'R': o.t = kRot; break;
-        case 'S': o.t = kSub; break;
-        default: bad("an op is A, X, R or S");
+            case 'A':
+                o.t = kAdd;
+                break;
+            case 'X':
+                o.t = kXor;
+                break;
+            case 'R':
+                o.t = kRot;
+                break;
+            case 'S':
+                o.t = kSub;
+                break;
+            default:
+                bad("an op is A, X, R or S");
         }
         o.d = number(0, 5);
         o.s = number(0, 5);
@@ -193,9 +216,9 @@ inline Arx parse(std::string_view str) {
 }
 
 // the text form, the ops separated by ';' (e.g. "R1 0 5;A2 1")
-inline std::string to_string(const Arx &a) {
+inline std::string to_string(const Arx& a) {
     std::string s;
-    for (const Op &o : a) {
+    for (const Op& o : a) {
         static constexpr char kName[] = {'A', 'X', 'R', 'S'};
         if (!s.empty()) s += ';';
         s += kName[o.t];
@@ -208,11 +231,14 @@ inline std::string to_string(const Arx &a) {
 // the kernel of melty2 0.1 (19 steps, a7w of the search), the 20-step kernel of the development versions before it,
 // and the original 22-step kernel the 20-step one was derived from
 inline constexpr std::string_view kMelty2 =
-    "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 24;R0 3 23;A0 1";
+    "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 "
+    "24;R0 3 23;A0 1";
 inline constexpr std::string_view kMelty2Dev20 =
-    "R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 12;X3 0;A3 5";
+    "R1 0 5;A2 1;R3 2 9;A1 3;R5 1 13;A3 5;R2 3 30;A4 2;R1 4 17;A4 1;R3 4 25;A0 3;R1 0 5;R0 1 17;A5 0;R3 5 14;A3 2;R0 3 "
+    "12;X3 0;A3 5";
 inline constexpr std::string_view kMelty2Orig22 =
-    "R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 0;R2 1 13;A3 2;R0 3 18;A0 2";
+    "R1 0 7;A2 1;R3 2 9;A4 3;R5 4 13;A0 5;R2 0 18;A4 2;R1 4 16;A3 1;R3 5 12;A0 3;R1 0 8;A2 1;R3 2 7;A3 4;R0 3 9;A1 "
+    "0;R2 1 13;A3 2;R0 3 18;A0 2";
 
 // the structure of a name of the constants above (e.g. "kMelty2"); throws std::invalid_argument for another name
 inline std::string_view named(std::string_view name) {

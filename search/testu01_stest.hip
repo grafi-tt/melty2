@@ -37,12 +37,12 @@
 // : the score mode for searches. For every structure of stdin (one per line), the tests
 // run quietly for the outputs of its first M ops (or of each M of the list, e.g. 15,16), for every key
 // (as --keylist, or MELTY2_KEYMOD) in both counter orders, and a line "score <TAB> max_z=.. <TAB> min_p=..
-// <TAB> flagged=.. <TAB> valid=.. <TAB> propagated=.. <TAB> repeated=.. <TAB> stopped=.. <TAB> logsum=.. <TAB> structure" gives the largest z-score of the statistics (the excess of a chi-square
-// statistic over its degrees of freedom in standard deviations, or of a number of collisions over its
-// mean; not for ClosePairs), the smallest p-value, the number of flagged ones, and arx::valid,
-// arx::keys_propagated_by(deadline) (default 12) and arx::repeated of the whole structure. A line
-// "structure <TAB> limit" stops the tests at a z-score above the limit (stopped=1; the z-score is then that
-// of the tests so far, for Collision and Birthday that of their replications so far).
+// <TAB> flagged=.. <TAB> valid=.. <TAB> propagated=.. <TAB> repeated=.. <TAB> stopped=.. <TAB> logsum=.. <TAB>
+// structure" gives the largest z-score of the statistics (the excess of a chi-square statistic over its degrees of
+// freedom in standard deviations, or of a number of collisions over its mean; not for ClosePairs), the smallest
+// p-value, the number of flagged ones, and arx::valid, arx::keys_propagated_by(deadline) (default 12) and arx::repeated
+// of the whole structure. A line "structure <TAB> limit" stops the tests at a z-score above the limit (stopped=1; the
+// z-score is then that of the tests so far, for Collision and Birthday that of their replications so far).
 //
 // testu01_stest --plan=plan [--seed --streams --deadline ...] : the score mode of several stages, in one
 // process: every line "M[,M...] tests scale keylist [offset]" of the file plan is a stage (as --score=M --tests=tests
@@ -76,20 +76,22 @@
 #include "arx.hpp"
 #include "common/flags.hpp"
 #include "common/gpu_runtime.hpp"
-#include "keymod.hpp"
 #include "common/logging.hpp"
 #include "common/number.hpp"
 #include "common/pidfile.hpp"
 #include "common/signal.hpp"
+#include "keymod.hpp"
 #include "testu01_gpu.hpp"
 
 ABSL_FLAG(uint32_t, seed, 1, "the key is that of melty2_init(N, 0, 0, 0), modified by MELTY2_KEYMOD");
 ABSL_FLAG(bool, swap, false, "swap the halves of the counter (the other counter order)");
 ABSL_FLAG(std::string, tests, "", "comma-separated tests (default all)");
 ABSL_FLAG(double, scale, 1, "multiply the sample sizes n of BigCrush by X");
-ABSL_FLAG(std::string, keylist, "", "run the tests for every key modification spec of the file (instead of MELTY2_KEYMOD)");
+ABSL_FLAG(std::string, keylist, "",
+          "run the tests for every key modification spec of the file (instead of MELTY2_KEYMOD)");
 ABSL_FLAG(uint64_t, offset, 0, "start the counters of the tests at X instead of 0");
-ABSL_FLAG(std::string, streams, "-", "test the interleaved outputs of 2^b streams: ctr:b:c or key:b:w (default -, a single stream)");
+ABSL_FLAG(std::string, streams, "-",
+          "test the interleaved outputs of 2^b streams: ctr:b:c or key:b:w (default -, a single stream)");
 ABSL_FLAG(uint64_t, memory, 2048, "the device memory of the large tests in MiB");
 ABSL_FLAG(bool, log_sum, false, "(the score modes) the score is the sum of log(1 + z) of the largest z-scores");
 ABSL_FLAG(bool, fast, false, "faster computations whose results may differ from those of TestU01 in rounding");
@@ -130,16 +132,24 @@ struct Gen {
 // lanes l (which is several times faster than interpreting the ops on GPU), the output being the word
 // written by the last op; the counter and the key as in melty2, and the streams of Gen. The state is that of
 // Gen.state() with the position (w[10]), which a jump adds to.
-std::string generator_source(const arx::Arx &a) {
+std::string generator_source(const arx::Arx& a) {
     std::string ops;
-    for (const arx::Op &o : a) {
+    for (const arx::Op& o : a) {
         const std::string d = "v[" + std::to_string(o.d) + "][l]", s = "v[" + std::to_string(o.s) + "][l]";
         std::string e;
         switch (o.t) {
-        case arx::kAdd: e = d + " += " + s + ";"; break;
-        case arx::kXor: e = d + " ^= " + s + ";"; break;
-        case arx::kSub: e = d + " -= " + s + ";"; break;
-        default: e = o.r ? d + " = rotl_u(" + d + " ^ " + s + ", " + std::to_string(o.r) + ");" : d + " ^= " + s + ";"; break;
+            case arx::kAdd:
+                e = d + " += " + s + ";";
+                break;
+            case arx::kXor:
+                e = d + " ^= " + s + ";";
+                break;
+            case arx::kSub:
+                e = d + " -= " + s + ";";
+                break;
+            default:
+                e = o.r ? d + " = rotl_u(" + d + " ^ " + s + ", " + std::to_string(o.r) + ");" : d + " ^= " + s + ";";
+                break;
         }
         ops += "#pragma unroll\n    for (int l = 0; l < kLanes; ++l) " + e + "\n";
     }
@@ -167,11 +177,14 @@ __device__ inline void testu01_gpu_next(testu01_gpu::State &g, uint32_t (&out)[t
         v[0][l] = k[0] ^ lo; v[1][l] = k[1] + hi; v[2][l] = k[2] ^ hi; v[3][l] = k[3] + lo;
         v[4][l] = k[4]; v[5][l] = k[5];
     }
-)" + ops + "#pragma unroll\n    for (int l = 0; l < kLanes; ++l) out[l] = v[" + std::to_string(a.back().d) + "][l];\n}\n";
+)" + ops + "#pragma unroll\n    for (int l = 0; l < kLanes; ++l) out[l] = v[" +
+           std::to_string(a.back().d) + "][l];\n}\n";
 }
 
 // the kernels of the tests for the structure
-std::unique_ptr<testu01_gpu::Generator> compile(const arx::Arx &a) { return std::make_unique<testu01_gpu::Generator>(generator_source(a), "structure"); }
+std::unique_ptr<testu01_gpu::Generator> compile(const arx::Arx& a) {
+    return std::make_unique<testu01_gpu::Generator>(generator_source(a), "structure");
+}
 
 struct Options {
     testu01_gpu::Options t;  // the tests, scale, first counter and limit
@@ -186,15 +199,14 @@ double seconds_since(std::chrono::steady_clock::time_point t0) {
 }
 
 // run the tests of o for the key of g, printing a line per statistic unless quiet
-Summary run_tests(const Options &o, testu01_gpu::Battery &battery, const testu01_gpu::Generator &gen, const Gen &g) {
+Summary run_tests(const Options& o, testu01_gpu::Battery& battery, const testu01_gpu::Generator& gen, const Gen& g) {
     testu01_gpu::Options t = o.t;
-    if (!o.quiet)
-        t.report = [](const testu01_gpu::Result &r) { std::cout << testu01_gpu::format(r) << std::endl; };
+    if (!o.quiet) t.report = [](const testu01_gpu::Result& r) { std::cout << testu01_gpu::format(r) << std::endl; };
     return battery.run(gen, g.state(), t);
 }
 
 // the streams of g by the spec "ctr:b:c" or "key:b:w" (see --streams), or a single stream for "-"
-void set_streams(Gen &g, const std::string &streams) {
+void set_streams(Gen& g, const std::string& streams) {
     g.sbits = 0;
     g.cbit = g.kword = -1;
     if (streams == "-") return;
@@ -208,36 +220,40 @@ void set_streams(Gen &g, const std::string &streams) {
         return number::take<int>(s);
     };
     const std::optional<int> b = field(), x = b ? field() : std::nullopt;
-    if (!x || !s.empty() || *b < 1 || *b > 16 || !((kind == "ctr" && *x >= 0 && *x < 64) || (kind == "key" && *x >= 0 && *x < 6)))
+    if (!x || !s.empty() || *b < 1 || *b > 16 ||
+        !((kind == "ctr" && *x >= 0 && *x < 64) || (kind == "key" && *x >= 0 && *x < 6)))
         throw std::invalid_argument("invalid streams (ctr:b:c or key:b:w): " + streams);
     g.sbits = *b;
-    if (kind == "ctr") g.cbit = *x;
-    else g.kword = *x;
+    if (kind == "ctr")
+        g.cbit = *x;
+    else
+        g.kword = *x;
 }
 
 // a key of the tests: a key spec "keymod[@streams][#seed]" (see --keylist)
 struct KeyRun {
     std::string keymod, streams;
-    Gen g;          // the key and the streams (the counter order is set later)
+    Gen g;  // the key and the streams (the counter order is set later)
     uint32_t seed;
 };
 
 // the key specs of the list (one per line; "-" for none), or without a list that of MELTY2_KEYMOD
-std::vector<std::string> read_specs(const std::string &list) {
+std::vector<std::string> read_specs(const std::string& list) {
     std::vector<std::string> specs;
     if (!list.empty()) {
         std::ifstream f(list);
         if (!f) throw std::runtime_error(list + ": cannot open");
         std::string line;
         while (std::getline(f, line)) {
-            line.erase(std::find_if(line.begin(), line.end(), [](char c) { return c == '\r' || c == '\n'; }), line.end());
+            line.erase(std::find_if(line.begin(), line.end(), [](char c) { return c == '\r' || c == '\n'; }),
+                       line.end());
             if (line.empty() || line[0] == '#') continue;
             if (line.find_first_of(" \t") != std::string::npos)
                 throw std::invalid_argument(list + ": a line holds one key spec, without spaces: " + line);
             specs.push_back(line);
         }
     } else {
-        const char *km = std::getenv("MELTY2_KEYMOD");
+        const char* km = std::getenv("MELTY2_KEYMOD");
         specs.push_back(km && *km ? km : "-");
     }
     return specs;
@@ -245,9 +261,10 @@ std::vector<std::string> read_specs(const std::string &list) {
 
 // the keys of the specs: a spec "keymod@streams" takes its own streams instead of those of --streams, and a
 // spec "...#seed" the key of that seed instead of that of --seed
-std::vector<KeyRun> make_keys(const std::vector<std::string> &specs, uint32_t seed, const std::string &streams, const Gen &g) {
+std::vector<KeyRun> make_keys(const std::vector<std::string>& specs, uint32_t seed, const std::string& streams,
+                              const Gen& g) {
     std::vector<KeyRun> keys;
-    for (const std::string &spec : specs) {
+    for (const std::string& spec : specs) {
         const size_t hash = spec.find('#');
         const std::string ks = spec.substr(0, hash);
         const size_t at = ks.find('@');
@@ -282,7 +299,7 @@ std::vector<int> parse_ms(std::string_view arg) {
     return ms;
 }
 
-int run_main(int argc, char **argv) {
+int run_main(int argc, char** argv) {
     const std::vector<std::string_view> arg = parse_flags(
         argc, argv,
         "testu01_stest [flags] structure M: the tests of BigCrush on GPU for the first M ops of the structure\n"
@@ -301,7 +318,8 @@ int run_main(int argc, char **argv) {
     const std::string streams = absl::GetFlag(FLAGS_streams), score_flag = absl::GetFlag(FLAGS_score);
     const std::vector<int> score_ms = score_flag.empty() ? std::vector<int>{} : parse_ms(score_flag);
     // (empty: none)
-    const std::string pidfile = absl::GetFlag(FLAGS_pidfile), list = absl::GetFlag(FLAGS_keylist), plan = absl::GetFlag(FLAGS_plan);
+    const std::string pidfile = absl::GetFlag(FLAGS_pidfile), list = absl::GetFlag(FLAGS_keylist),
+                      plan = absl::GetFlag(FLAGS_plan);
     const bool score = !score_ms.empty() || !plan.empty();
     if (arg.size() != (score ? 0u : 2u) || (!score_ms.empty() && !plan.empty())) usage();
     if (!pidfile.empty()) pidfile::write(pidfile);
@@ -320,7 +338,8 @@ int run_main(int argc, char **argv) {
             std::istringstream in(line);
             std::string ms, tests, scale, keylist, offset = "0";
             if (!(in >> ms) || ms[0] == '#') continue;
-            if (!(in >> tests >> scale >> keylist)) throw std::invalid_argument(plan + ": M[,M...] tests scale keylist [offset]: " + line);
+            if (!(in >> tests >> scale >> keylist))
+                throw std::invalid_argument(plan + ": M[,M...] tests scale keylist [offset]: " + line);
             in >> offset;
             Stage st{parse_ms(ms), o, make_keys(read_specs(keylist), seed, streams, g)};
             st.o.t.tests = tests;
@@ -339,7 +358,8 @@ int run_main(int argc, char **argv) {
         while (std::getline(std::cin, line)) {
             if (line.empty() || line[0] == '#') continue;
             const size_t tab = line.find('\t');
-            const double limit = tab == std::string::npos ? HUGE_VAL : number::parse<double>(std::string_view(line).substr(tab + 1));
+            const double limit =
+                tab == std::string::npos ? HUGE_VAL : number::parse<double>(std::string_view(line).substr(tab + 1));
             const arx::Arx full = arx::parse(line.substr(0, tab));
             Summary s;
             double lsum = 0;  // the sum of log(1 + z) over the keys, step counts and counter orders
@@ -347,7 +367,7 @@ int run_main(int argc, char **argv) {
             const auto over = [&] { return lm ? lsum > limit : s.max_z > limit; };
             std::map<int, std::unique_ptr<testu01_gpu::Generator>> kns;  // the kernels of each step count
             try {
-                for (Stage &st : stages) {
+                for (Stage& st : stages) {
                     st.o.quiet = true;
                     st.o.t.limit = limit;
                     for (const int m : st.ms) {
@@ -363,30 +383,35 @@ int run_main(int argc, char **argv) {
                                 if (over()) break;
                                 signals::throw_if_stopped();
                                 k.g.swp = w;
-                                // with --log_sum, a key stops once its z-score alone takes the sum over the limit, and a
-                                // test failing completely counts as kFailZ
+                                // with --log_sum, a key stops once its z-score alone takes the sum over the limit, and
+                                // a test failing completely counts as kFailZ
                                 if (lm) st.o.t.limit = std::expm1(std::min(limit - lsum, 700.0));
                                 Summary ks;
                                 try {
                                     ks = run_tests(st.o, battery, *kns[m], k.g);
-                                } catch (const testu01_gpu::TestFailure &) {
+                                } catch (const testu01_gpu::TestFailure&) {
                                     if (!lm) throw;
                                     ks.add(0, kFailZ);
                                 }
                                 s.add(ks);
                                 lsum += std::log1p(std::min(std::max(ks.max_z, 0.0), kFailZ));
                                 if (verbose)
-                                    std::cout << std::format("key\tM={}\tswap={}\tkey={}@{}#{}\ttests={}\tscale={:g}\tmax_z={:.3f}\tmin_p={:.3g}\tflagged={}\n",
-                                                             m, w, k.keymod, k.streams, k.seed, st.o.t.tests, st.o.t.scale, ks.max_z, ks.min_p, ks.flagged);
+                                    std::cout << std::format(
+                                        "key\tM={}\tswap={}\tkey={}@{}#{}\ttests={}\tscale={:g}\tmax_z={:.3f}\tmin_p={:"
+                                        ".3g}\tflagged={}\n",
+                                        m, w, k.keymod, k.streams, k.seed, st.o.t.tests, st.o.t.scale, ks.max_z,
+                                        ks.min_p, ks.flagged);
                             }
                     }
                 }
-            } catch (const testu01_gpu::TestFailure &) {  // a test failing completely, e.g. running out of its counters
+            } catch (const testu01_gpu::TestFailure&) {  // a test failing completely, e.g. running out of its counters
                 s.add(0, HUGE_VAL);
             }
-            std::cout << std::format("score\tmax_z={:.3f}\tmin_p={:.3g}\tflagged={}\tvalid={:d}\tpropagated={:d}\trepeated={:d}\tstopped={:d}\tlogsum={:.4f}\t{}",
-                                     s.max_z, s.min_p, s.flagged, arx::valid(full), arx::keys_propagated_by(full, deadline), arx::repeated(full),
-                                     over(), lsum, arx::to_string(full))
+            std::cout << std::format(
+                             "score\tmax_z={:.3f}\tmin_p={:.3g}\tflagged={}\tvalid={:d}\tpropagated={:d}\trepeated={:d}"
+                             "\tstopped={:d}\tlogsum={:.4f}\t{}",
+                             s.max_z, s.min_p, s.flagged, arx::valid(full), arx::keys_propagated_by(full, deadline),
+                             arx::repeated(full), over(), lsum, arx::to_string(full))
                       << std::endl;
         }
         return 0;
@@ -398,13 +423,16 @@ int run_main(int argc, char **argv) {
     const auto t0 = std::chrono::steady_clock::now();
     const auto kn = compile(a);
     LOG(INFO) << std::format("compiled the kernels in {:.1f}s", seconds_since(t0));
-    for (const KeyRun &k : stages[0].keys) {
+    for (const KeyRun& k : stages[0].keys) {
         signals::throw_if_stopped();
-        std::cout << std::format("# M={} seed={}{} keymod={} scale={:g} streams={}\n", M, k.seed, swp ? " swap" : "", k.keymod, o.t.scale, k.streams);
+        std::cout << std::format("# M={} seed={}{} keymod={} scale={:g} streams={}\n", M, k.seed, swp ? " swap" : "",
+                                 k.keymod, o.t.scale, k.streams);
         const Summary s = run_tests(o, battery, *kn, k.g);
-        std::cout << std::format("summary\tM={}\tseed={}\tswap={}\tkeymod={}\tmin_p={:.3g}\tmax_p={:.6g}\tflagged={}\tstreams={}", M, k.seed, swp,
-                                 k.keymod, s.min_p, s.max_p, s.flagged, k.streams)
-                  << std::endl;
+        std::cout
+            << std::format(
+                   "summary\tM={}\tseed={}\tswap={}\tkeymod={}\tmin_p={:.3g}\tmax_p={:.6g}\tflagged={}\tstreams={}", M,
+                   k.seed, swp, k.keymod, s.min_p, s.max_p, s.flagged, k.streams)
+            << std::endl;
     }
     return 0;
 }
@@ -413,16 +441,16 @@ int run_main(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {
         return run_main(argc, argv);
-    } catch (const signals::Interrupted &) {
+    } catch (const signals::Interrupted&) {
         LOG(WARNING) << "interrupted";
         return signals::kInterrupted;
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

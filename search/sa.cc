@@ -77,10 +77,10 @@
 
 #include "common/flags.hpp"
 #include "common/logging.hpp"
-#include "metric.hpp"
 #include "common/number.hpp"
 #include "common/pidfile.hpp"
 #include "common/signal.hpp"
+#include "metric.hpp"
 
 ABSL_FLAG(int, nkeys, 16, "number of keys");
 ABSL_FLAG(int, pairs, 1 << 20, "counter pairs per key and delta");
@@ -94,7 +94,8 @@ ABSL_FLAG(bool, reject_repeats, false, "reject the structures repeating an addit
 ABSL_FLAG(bool, common_seeds, false, "compare a candidate with the current structure at the same seed");
 ABSL_FLAG(bool, propagate_keys, false, "reject the structures where a key word doesn't propagate into the other words");
 ABSL_FLAG(int, freeze, 0, "keep the first K ops of init, and move only the later ones");
-ABSL_FLAG(int, key_deadline, 0, "reject the structures where a key word doesn't propagate into the other words by the first K ops (0: none)");
+ABSL_FLAG(int, key_deadline, 0,
+          "reject the structures where a key word doesn't propagate into the other words by the first K ops (0: none)");
 ABSL_FLAG(bool, rotations_only, false, "change only the rotation amounts");
 
 namespace melty2::search {
@@ -109,7 +110,7 @@ using Prof = std::array<double, kW + 1>;
 
 // xorshift64: the random moves and acceptance
 class XorShift64 {
-  public:
+public:
     explicit XorShift64(uint64_t state = 1) : state_(state) {}
     uint64_t operator()() {
         state_ ^= state_ << 13;
@@ -119,7 +120,7 @@ class XorShift64 {
     }
     uint64_t state() const { return state_; }
 
-  private:
+private:
     uint64_t state_;
 };
 
@@ -138,21 +139,20 @@ struct State {
     double fc, fb, f0;
 };
 
-
 class Search {
-  public:
-    explicit Search(const Options &o, uint64_t seed) : o_(o), rr_(seed), T_(2 * metric::noise(o.n)) {}
+public:
+    explicit Search(const Options& o, uint64_t seed) : o_(o), rr_(seed), T_(2 * metric::noise(o.n)) {}
 
-    XorShift64 &rng() { return rr_; }
+    XorShift64& rng() { return rr_; }
 
     // bx[m - (L - kW)] = bias_max(m), the maximum bias over the nkeys keys of the seed with npairs
     // counter pairs, for the depths m from mfrom to L of the structure a (L - kW <= mfrom; nothing if
     // mfrom > L)
-    void bias_profile(const arx::Arx &a, int nkeys, int npairs, uint64_t seed, int mfrom, Prof &bx) const {
+    void bias_profile(const arx::Arx& a, int nkeys, int npairs, uint64_t seed, int mfrom, Prof& bx) const {
         const int L = static_cast<int>(a.size()), nd = L - mfrom + 1;
         if (nd <= 0) return;
-        const std::vector<metric::Key> keys = o_.keyset == 0 ? metric::random_keys(nkeys, seed, o_.weak)
-                                                             : metric::sparse45_keys(nkeys, seed, o_.weak);
+        const std::vector<metric::Key> keys =
+            o_.keyset == 0 ? metric::random_keys(nkeys, seed, o_.weak) : metric::sparse45_keys(nkeys, seed, o_.weak);
         const std::vector<double> pk = metric::bias_per_key(a, mfrom, L, keys, npairs, seed);
         for (int m = 0; m < nd; ++m) {
             double v = 0;
@@ -165,7 +165,7 @@ class Search {
     // sum of log10(max(bias_max(m), T)) over the depths m from L - kW to L, and with objective = 1, 100
     // times the number of depths up to the last biased one in addition. Lower is better; pushing the
     // biased depths earlier lowers it more than reducing the bias at the output alone.
-    double score(const Prof &bx, int npairs) const {
+    double score(const Prof& bx, int npairs) const {
         double f = 0;
         int last = -1;  // the last biased depth, relative to L - kW
         for (int i = 0; i <= kW; ++i) {
@@ -177,7 +177,7 @@ class Search {
 
     // The objective of the structure a (see score). If prof is given, bias_max(m) is stored to
     // (*prof)[m - (L - kW)].
-    double objective(const arx::Arx &a, int nkeys, int npairs, uint64_t seed, Prof *prof = nullptr) const {
+    double objective(const arx::Arx& a, int nkeys, int npairs, uint64_t seed, Prof* prof = nullptr) const {
         Prof bx{};
         bias_profile(a, nkeys, npairs, seed, static_cast<int>(a.size()) - kW, bx);
         if (prof) *prof = bx;
@@ -186,7 +186,7 @@ class Search {
 
     // Apply one random move to a (see the top of the file). The result may be invalid; the caller checks
     // it by arx::valid.
-    void mutate(arx::Arx &a) {
+    void mutate(arx::Arx& a) {
         const int freeze = o_.freeze;
         if (o_.rotations_only) {
             // a random rotation after freeze gets a new amount (none if there is no such rotation)
@@ -199,70 +199,71 @@ class Search {
         const auto movable = static_cast<uint64_t>(a.size() - freeze);
         // the ops before freeze are kept
         const int kind = static_cast<int>(rr_() % 5), i = static_cast<int>(freeze + rr_() % movable);
-        arx::Op &x = a[i];
+        arx::Op& x = a[i];
         switch (kind) {
-        case 0:  // change the destination
-            do x.d = static_cast<int>(rr_() % 6);
-            while (x.d == x.s);
-            break;
-        case 1:  // change the source
-            do x.s = static_cast<int>(rr_() % 6);
-            while (x.d == x.s);
-            break;
-        case 2:  // change the rotation amount, or flip add <-> xor (or change into a subtraction)
-            if (x.t == arx::kRot) {
-                x.r = static_cast<int>(1 + rr_() % 31);
-            } else if (!o_.subtract) {
-                x.t ^= 1;
-            } else {
-                // the types other than t
-                static constexpr int kOthers[4][2] = {{arx::kXor, arx::kSub}, {arx::kAdd, arx::kSub}, {arx::kAdd, arx::kXor}, {arx::kAdd, arx::kXor}};
-                x.t = kOthers[x.t][rr_() % 2];
+            case 0:  // change the destination
+                do x.d = static_cast<int>(rr_() % 6);
+                while (x.d == x.s);
+                break;
+            case 1:  // change the source
+                do x.s = static_cast<int>(rr_() % 6);
+                while (x.d == x.s);
+                break;
+            case 2:  // change the rotation amount, or flip add <-> xor (or change into a subtraction)
+                if (x.t == arx::kRot) {
+                    x.r = static_cast<int>(1 + rr_() % 31);
+                } else if (!o_.subtract) {
+                    x.t ^= 1;
+                } else {
+                    // the types other than t
+                    static constexpr int kOthers[4][2] = {
+                        {arx::kXor, arx::kSub}, {arx::kAdd, arx::kSub}, {arx::kAdd, arx::kXor}, {arx::kAdd, arx::kXor}};
+                    x.t = kOthers[x.t][rr_() % 2];
+                }
+                break;
+            case 3: {  // swap two ops
+                const int j = static_cast<int>(freeze + rr_() % movable);
+                std::swap(a[i], a[j]);
+                break;
             }
-            break;
-        case 3: {  // swap two ops
-            const int j = static_cast<int>(freeze + rr_() % movable);
-            std::swap(a[i], a[j]);
-            break;
-        }
-        case 4: {  // move a rotation to a non-rotation op, keeping the number of rotations
-            const int j = static_cast<int>(freeze + rr_() % movable);
-            arx::Op &y = a[j];
-            if (x.t == arx::kRot && y.t != arx::kRot) {
-                y.t = arx::kRot;
-                y.r = x.r;
-                static constexpr int kNonRot[3] = {arx::kAdd, arx::kXor, arx::kSub};
-                x.t = o_.subtract ? kNonRot[rr_() % 3] : static_cast<int>(rr_() % 2);
-                x.r = 0;
+            case 4: {  // move a rotation to a non-rotation op, keeping the number of rotations
+                const int j = static_cast<int>(freeze + rr_() % movable);
+                arx::Op& y = a[j];
+                if (x.t == arx::kRot && y.t != arx::kRot) {
+                    y.t = arx::kRot;
+                    y.r = x.r;
+                    static constexpr int kNonRot[3] = {arx::kAdd, arx::kXor, arx::kSub};
+                    x.t = o_.subtract ? kNonRot[rr_() % 3] : static_cast<int>(rr_() % 2);
+                    x.r = 0;
+                }
+                break;
             }
-            break;
-        }
         }
     }
 
-  private:
-    const Options &o_;
+private:
+    const Options& o_;
     XorShift64 rr_;
     // floor of the bias in the objective: twice the noise level, below which the bias is not resolved
     const double T_;
 };
 
 // the index of the first op where a and b differ, or their length if they are the same
-int first_difference(const arx::Arx &a, const arx::Arx &b) {
+int first_difference(const arx::Arx& a, const arx::Arx& b) {
     const auto p = std::mismatch(a.begin(), a.end(), b.begin(), b.end());
     return static_cast<int>(p.first - a.begin());
 }
 
 // Save the state with the arguments to path, atomically. A failure is reported, and the search goes on.
-void save_checkpoint(const std::string &path, const std::string &args, const State &st) {
+void save_checkpoint(const std::string& path, const std::string& args, const State& st) {
     const std::string tmp = path + ".tmp";
     std::ofstream f(tmp);
     if (!f) {
         PLOG(ERROR) << tmp;
         return;
     }
-    f << std::format("sa-checkpoint 1\n{}\n{} {} {:.17g} {:.17g} {:.17g}\n{}\n{}\n", args, st.it, st.rng, st.fc, st.fb, st.f0,
-                     arx::to_string(st.cur), arx::to_string(st.best));
+    f << std::format("sa-checkpoint 1\n{}\n{} {} {:.17g} {:.17g} {:.17g}\n{}\n{}\n", args, st.it, st.rng, st.fc, st.fb,
+                     st.f0, arx::to_string(st.cur), arx::to_string(st.best));
     f.close();
     if (!f) {
         LOG(ERROR) << tmp << ": cannot write";
@@ -272,7 +273,7 @@ void save_checkpoint(const std::string &path, const std::string &args, const Sta
 }
 
 // Load the state from path if it exists. The arguments must match.
-std::optional<State> load_checkpoint(const std::string &path, const std::string &args) {
+std::optional<State> load_checkpoint(const std::string& path, const std::string& args) {
     std::ifstream f(path);
     if (!f) return std::nullopt;
     std::string magic, saved, nums, cur, best;
@@ -291,7 +292,7 @@ std::optional<State> load_checkpoint(const std::string &path, const std::string 
         st.fc = number::parse<double>(fc);
         st.fb = number::parse<double>(fb);
         st.f0 = number::parse<double>(f0);
-    } catch (const std::invalid_argument &) {
+    } catch (const std::invalid_argument&) {
         throw std::runtime_error(path + ": broken checkpoint");
     }
     if (!std::getline(f, cur) || !std::getline(f, best)) throw std::runtime_error("truncated checkpoint");
@@ -300,10 +301,11 @@ std::optional<State> load_checkpoint(const std::string &path, const std::string 
     return st;
 }
 
-int run(int argc, char **argv) {
-    const std::vector<std::string_view> arg = parse_flags(argc, argv,
-                                                "sa [flags] L seed iters init: simulated annealing of an L-op structure (init may be ORIG22 for the "
-                                                "original 22-step kernel)");
+int run(int argc, char** argv) {
+    const std::vector<std::string_view> arg = parse_flags(
+        argc, argv,
+        "sa [flags] L seed iters init: simulated annealing of an L-op structure (init may be ORIG22 for the "
+        "original 22-step kernel)");
     if (arg.size() != 4) usage();
     Options o;
     o.nk = absl::GetFlag(FLAGS_nkeys);
@@ -337,7 +339,7 @@ int run(int argc, char **argv) {
     }
     cur.resize(L);
     Search search(o, number::parse<uint64_t>(arg[1]) * UINT32_C(2654435761) + 1);
-    XorShift64 &rr = search.rng();
+    XorShift64& rr = search.rng();
     if (!o.pidfile.empty()) pidfile::write(o.pidfile);
 
     // cur: the current structure and its objective fc; best: the best one so far and fb. The
@@ -440,13 +442,13 @@ int run(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM, SIGUSR1});
     try {
         return run(argc, argv);
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

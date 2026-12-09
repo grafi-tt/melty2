@@ -13,9 +13,9 @@
 
 #include "common/flags.hpp"
 #include "common/logging.hpp"
-#include "metric.hpp"
 #include "common/number.hpp"
 #include "common/pidfile.hpp"
+#include "metric.hpp"
 
 ABSL_FLAG(uint64_t, seed, 1, "seed of the keys and the counters");
 ABSL_FLAG(int, weak_words, 0, "words given a zero or a rotation relation in the weak keys (0: none)");
@@ -25,8 +25,9 @@ namespace melty2::search {
 
 namespace {
 
-int run(int argc, char **argv) {
-    const std::vector<std::string_view> arg = parse_flags(argc, argv, "prof [flags] structure mlo mhi nkeys n: the counter-differential bias profile");
+int run(int argc, char** argv) {
+    const std::vector<std::string_view> arg =
+        parse_flags(argc, argv, "prof [flags] structure mlo mhi nkeys n: the counter-differential bias profile");
     if (arg.size() != 5) usage();
     const uint64_t seed = absl::GetFlag(FLAGS_seed);
     const int weak = absl::GetFlag(FLAGS_weak_words);
@@ -41,7 +42,8 @@ int run(int argc, char **argv) {
     }
     const metric::Profile p = metric::profile(a, mlo, mhi, nk, n, seed, weak);
     std::cout << std::format("noise(1 key)={:.2e}\n", metric::noise(n));
-    for (int m = mlo; m <= mhi; ++m) std::cout << std::format("depth {:>2}  mean {:.3e}  max {:.3e}\n", m, p.mean[m - mlo], p.max[m - mlo]);
+    for (int m = mlo; m <= mhi; ++m)
+        std::cout << std::format("depth {:>2}  mean {:.3e}  max {:.3e}\n", m, p.mean[m - mlo], p.max[m - mlo]);
     return 0;
 }
 
@@ -49,12 +51,12 @@ int run(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     try {
         return run(argc, argv);
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

@@ -13,14 +13,15 @@
 
 namespace melty2::search {
 
-std::vector<std::string_view> parse_flags(int argc, char **argv, std::string_view usage) {
+std::vector<std::string_view> parse_flags(int argc, char** argv, std::string_view usage) {
     absl::SetProgramUsageMessage(usage);
     // --help lists the flags of the tools (by default only those of a file named as the program, e.g. sa_cpu.cc),
     // not those of abseil (--helpfull)
     absl::FlagsUsageConfig config;
-    config.contains_help_flags = config.contains_helpshort_flags = [](std::string_view file) { return file.find("absl/") == file.npos; };
+    config.contains_help_flags =
+        config.contains_helpshort_flags = [](std::string_view file) { return file.find("absl/") == file.npos; };
     absl::SetFlagsUsageConfig(config);
-    const std::vector<char *> args = absl::ParseCommandLine(argc, argv);
+    const std::vector<char*> args = absl::ParseCommandLine(argc, argv);
     return {args.begin() + 1, args.end()};
 }
 

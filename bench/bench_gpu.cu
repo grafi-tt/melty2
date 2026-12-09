@@ -70,13 +70,14 @@
 #define BENCH_FORCE_INLINE inline __attribute__((__always_inline__))
 
 // exit on an error of the GPU runtime
-#define CHECK_GPU(expr) do { \
-    const gpuError_t err = (expr); \
-    if (err != gpuSuccess) { \
-        std::fprintf(stderr, "%s:%d %s failed: %s\n", __FILE__, __LINE__, #expr, gpuGetErrorString(err)); \
-        std::exit(1); \
-    } \
-} while (0)
+#define CHECK_GPU(expr)                                                                                       \
+    do {                                                                                                      \
+        const gpuError_t err = (expr);                                                                        \
+        if (err != gpuSuccess) {                                                                              \
+            std::fprintf(stderr, "%s:%d %s failed: %s\n", __FILE__, __LINE__, #expr, gpuGetErrorString(err)); \
+            std::exit(1);                                                                                     \
+        }                                                                                                     \
+    } while (0)
 
 namespace {
 
@@ -187,8 +188,8 @@ struct Threefry4x32 {
 // Compute the known-answer tests into out[4 * i], ..., out[4 * i + 3] for the i-th test, by one thread. The
 // input is given in device memory, and is indexed by the thread ID (0), so that the compiler computes the
 // tests neither at compile time nor by scalar instructions, but by vector instructions as the benchmarks.
-__global__ void known_answer_kernel(const uint32_t *in, uint32_t *out) {
-    const uint32_t *pi = in + threadIdx.x;
+__global__ void known_answer_kernel(const uint32_t* in, uint32_t* out) {
+    const uint32_t* pi = in + threadIdx.x;
     for (int i = 0; i < 4; ++i) {
         for (int w = 0; w < 4; ++w) out[4 * i + w] = pi[w];
     }
@@ -201,7 +202,7 @@ __global__ void known_answer_kernel(const uint32_t *in, uint32_t *out) {
 // known-answer tests on the device (vectors of Random123, tests/kat_vectors)
 bool random123_known_answer_test() {
     struct {
-        const char *name;
+        const char* name;
         uint32_t want[4];
     } const tests[4] = {
         {"Philox4x32-10", {0xd16cfe09, 0x94fdcceb, 0x5001e420, 0x24126ea1}},
@@ -209,7 +210,8 @@ bool random123_known_answer_test() {
         {"Threefry4x32-20", {0x59cd1dbb, 0xb8879579, 0x86b5d00c, 0xac8b6d84}},
         {"Threefry4x32-13", {0x4aa71d8f, 0x734738c2, 0x431fc6a8, 0xae6debf1}},
     };
-    const uint32_t pi[8] = {0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344, 0xa4093822, 0x299f31d0, 0x082efa98, 0xec4e6c89};
+    const uint32_t pi[8] = {0x243f6a88, 0x85a308d3, 0x13198a2e, 0x03707344,
+                            0xa4093822, 0x299f31d0, 0x082efa98, 0xec4e6c89};
     uint32_t *in, *out;
     CHECK_GPU(gpuMalloc(&in, sizeof(pi)));
     CHECK_GPU(gpuMalloc(&out, 16 * sizeof(uint32_t)));
@@ -252,7 +254,7 @@ struct alignas(16) U32x4 {
 
 // Store the blocks for counters ctr, ctr + 1, ..., ctr + n - 1 to out, by 128bit stores.
 template <typename BlockGen>
-__global__ void fill_kernel(BlockGen gen, uint64_t ctr, size_t n, U32x4 *out) {
+__global__ void fill_kernel(BlockGen gen, uint64_t ctr, size_t n, U32x4* out) {
     static_assert(BlockGen::kWords == 4, "a block must be 128bit");
     const size_t stride = static_cast<size_t>(gridDim.x) * blockDim.x;
     for (size_t i = static_cast<size_t>(blockIdx.x) * blockDim.x + threadIdx.x; i < n; i += stride) {
@@ -265,7 +267,7 @@ __global__ void fill_kernel(BlockGen gen, uint64_t ctr, size_t n, U32x4 *out) {
 // Each thread xors kPerThread numbers, using the first kUsedWords words of each block, and stores it to
 // out[thread]. The threads use consecutive ranges of counters from ctr.
 template <int kUsedWords, typename BlockGen>
-__global__ void generate_kernel(BlockGen gen, uint64_t ctr, uint32_t *out) {
+__global__ void generate_kernel(BlockGen gen, uint64_t ctr, uint32_t* out) {
     constexpr uint32_t kBlocksPerThread = kPerThread / kUsedWords;
     const uint32_t t = blockIdx.x * blockDim.x + threadIdx.x;
     uint32_t acc = 0;
@@ -279,12 +281,13 @@ __global__ void generate_kernel(BlockGen gen, uint64_t ctr, uint32_t *out) {
 
 // Each thread xors the words of kPerThread keys of melty2, derived from the seeds (seed0, seed1, i) for
 // 64bit i, and stores it to out[thread]. The threads use consecutive ranges of i from first.
-__global__ void derive_key_kernel(uint32_t seed0, uint32_t seed1, uint64_t first, uint32_t *out) {
+__global__ void derive_key_kernel(uint32_t seed0, uint32_t seed1, uint64_t first, uint32_t* out) {
     const uint32_t t = blockIdx.x * blockDim.x + threadIdx.x;
     uint32_t acc = 0;
     for (uint32_t j = 0; j < kPerThread; ++j) {
         const uint64_t i = first + static_cast<uint64_t>(t) * kPerThread + j;
-        const melty2_key key = melty2::gpu::init(seed0, seed1, static_cast<uint32_t>(i), static_cast<uint32_t>(i >> 32));
+        const melty2_key key =
+            melty2::gpu::init(seed0, seed1, static_cast<uint32_t>(i), static_cast<uint32_t>(i >> 32));
         for (int w = 0; w < 6; ++w) acc ^= key.v_[w];
     }
     out[t] = acc;
@@ -321,7 +324,7 @@ uint64_t best_time_ns(Launch launch) {
 }
 
 // xor of out[0], ..., out[n - 1] in device memory
-uint32_t xor_all(const uint32_t *out, size_t n) {
+uint32_t xor_all(const uint32_t* out, size_t n) {
     std::vector<uint32_t> host(n);
     CHECK_GPU(gpuMemcpy(host.data(), out, n * sizeof(uint32_t), gpuMemcpyDeviceToHost));
     uint32_t x = 0;
@@ -330,7 +333,7 @@ uint32_t xor_all(const uint32_t *out, size_t n) {
 }
 
 // xor of the first and the last elements of buf in device memory, filled with kBulk numbers
-uint32_t xor_front_back(const uint32_t *buf) {
+uint32_t xor_front_back(const uint32_t* buf) {
     uint32_t front, back;
     CHECK_GPU(gpuMemcpy(&front, buf, sizeof(uint32_t), gpuMemcpyDeviceToHost));
     CHECK_GPU(gpuMemcpy(&back, buf + kBulk - 1, sizeof(uint32_t), gpuMemcpyDeviceToHost));
@@ -338,7 +341,7 @@ uint32_t xor_front_back(const uint32_t *buf) {
 }
 
 struct Lib {
-    const char *name;
+    const char* name;
     double fill_ns = 0;
     double all_ns = 0;
     double one_ns = 0;
@@ -349,12 +352,13 @@ struct Lib {
 
 // Measure the generation in kernel for a generator, using all words of each block and the first one.
 template <typename BlockGen>
-void bench_generate(Lib &l, BlockGen gen, uint64_t ctr, uint32_t *out) {
+void bench_generate(Lib& l, BlockGen gen, uint64_t ctr, uint32_t* out) {
     const unsigned grid = kThreads / kBlockDim;
     l.all_ns = static_cast<double>(best_time_ns([&] {
-        generate_kernel<BlockGen::kWords><<<grid, kBlockDim>>>(gen, ctr, out);
-        CHECK_GPU(gpuGetLastError());
-    })) / kBulk;
+                   generate_kernel<BlockGen::kWords><<<grid, kBlockDim>>>(gen, ctr, out);
+                   CHECK_GPU(gpuGetLastError());
+               })) /
+               kBulk;
     l.all_checksum = xor_all(out, kThreads);
     if constexpr (BlockGen::kWords == 1) {
         l.one_ns = l.all_ns;
@@ -362,20 +366,22 @@ void bench_generate(Lib &l, BlockGen gen, uint64_t ctr, uint32_t *out) {
         return;
     }
     l.one_ns = static_cast<double>(best_time_ns([&] {
-        generate_kernel<1><<<grid, kBlockDim>>>(gen, ctr, out);
-        CHECK_GPU(gpuGetLastError());
-    })) / kBulk;
+                   generate_kernel<1><<<grid, kBlockDim>>>(gen, ctr, out);
+                   CHECK_GPU(gpuGetLastError());
+               })) /
+               kBulk;
     l.one_checksum = xor_all(out, kThreads);
 }
 
 // Measure a generator of 128bit blocks.
 template <typename BlockGen>
-Lib bench_block_generator(const char *name, BlockGen gen, uint64_t ctr, uint32_t *buf) {
+Lib bench_block_generator(const char* name, BlockGen gen, uint64_t ctr, uint32_t* buf) {
     Lib l{name};
     l.fill_ns = static_cast<double>(best_time_ns([&] {
-        fill_kernel<<<kFillGridDim, kBlockDim>>>(gen, ctr, kBulk / 4, reinterpret_cast<U32x4 *>(buf));
-        CHECK_GPU(gpuGetLastError());
-    })) / kBulk;
+                    fill_kernel<<<kFillGridDim, kBlockDim>>>(gen, ctr, kBulk / 4, reinterpret_cast<U32x4*>(buf));
+                    CHECK_GPU(gpuGetLastError());
+                })) /
+                kBulk;
     l.fill_checksum = xor_front_back(buf);
     bench_generate(l, gen, ctr, buf);
     return l;
@@ -383,7 +389,7 @@ Lib bench_block_generator(const char *name, BlockGen gen, uint64_t ctr, uint32_t
 
 }  // namespace
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     if (!random123_known_answer_test()) return 1;
 
     uint64_t ctr = 0;
@@ -392,7 +398,7 @@ int main(int argc, char **argv) {
         return 2;
     }
     if (argc == 2) {
-        char *end;
+        char* end;
         ctr = std::strtoull(argv[1], &end, 0);
         if (end == argv[1] || *end != '\0') {
             std::fprintf(stderr, "usage: %s [FIRST_COUNTER]\n", argv[0]);
@@ -404,7 +410,7 @@ int main(int argc, char **argv) {
     CHECK_GPU(gpuGetDeviceProperties(&prop, 0));
     std::fprintf(stderr, "device: %s\n", prop.name);
 
-    uint32_t *buf;
+    uint32_t* buf;
     CHECK_GPU(gpuMalloc(&buf, kBulk * sizeof(uint32_t)));
 
     // keep the GPU busy for a while before the measurements, so that its clock rises
@@ -414,18 +420,16 @@ int main(int argc, char **argv) {
     CHECK_GPU(gpuDeviceSynchronize());
 
     // filling memory by memset, as the reference of the memory bandwidth
-    const double memset_ns = static_cast<double>(best_time_ns([&] {
-        CHECK_GPU(gpuMemset(buf, 0, kBulk * sizeof(uint32_t)));
-    })) / kBulk;
+    const double memset_ns =
+        static_cast<double>(best_time_ns([&] { CHECK_GPU(gpuMemset(buf, 0, kBulk * sizeof(uint32_t))); })) / kBulk;
 
     std::vector<Lib> libs;
 
     {
         Lib l{"melty2"};
         const Melty2 gen{melty2::gpu::init(IV[0], IV[1], IV[2], IV[3])};
-        l.fill_ns = static_cast<double>(best_time_ns([&] {
-            CHECK_GPU(melty2::gpu::fill(gen.key, ctr, kBulk, buf));
-        })) / kBulk;
+        l.fill_ns =
+            static_cast<double>(best_time_ns([&] { CHECK_GPU(melty2::gpu::fill(gen.key, ctr, kBulk, buf)); })) / kBulk;
         l.fill_checksum = xor_front_back(buf);
 
         // the first and the last numbers should be the same as those of the CPU library
@@ -445,31 +449,33 @@ int main(int argc, char **argv) {
 
     // key derivation of melty2, for kBulk keys
     const double derive_ns = static_cast<double>(best_time_ns([&] {
-        derive_key_kernel<<<kThreads / kBlockDim, kBlockDim>>>(IV[0], IV[1], ctr, buf);
-        CHECK_GPU(gpuGetLastError());
-    })) / kBulk;
+                                 derive_key_kernel<<<kThreads / kBlockDim, kBlockDim>>>(IV[0], IV[1], ctr, buf);
+                                 CHECK_GPU(gpuGetLastError());
+                             })) /
+                             kBulk;
     const uint32_t derive_checksum = xor_all(buf, kThreads);
 
     libs.push_back(bench_block_generator("Philox4x32-10", Philox4x32<kPhiloxRounds>{{IV[0], IV[1]}}, ctr, buf));
-    libs.push_back(bench_block_generator("Threefry4x32-20", Threefry4x32<kThreefryRounds>{{IV[0], IV[1], IV[2], IV[3]}}, ctr, buf));
+    libs.push_back(bench_block_generator("Threefry4x32-20", Threefry4x32<kThreefryRounds>{{IV[0], IV[1], IV[2], IV[3]}},
+                                         ctr, buf));
 
     CHECK_GPU(gpuFree(buf));
 
     const struct {
-        const char *title;
-        double Lib::*field;
+        const char* title;
+        double Lib::* field;
     } benches[] = {
         {"Fill device memory", &Lib::fill_ns},
         {"Generate in kernel, using all outputs", &Lib::all_ns},
         {"Generate in kernel, one 32bit number per counter", &Lib::one_ns},
     };
-    for (const auto &b : benches) {
+    for (const auto& b : benches) {
         std::printf("%s:\n", b.title);
-        for (const auto &l : libs) std::printf("  %s:\n    ns_per_number: %.4g\n", l.name, l.*(b.field));
+        for (const auto& l : libs) std::printf("  %s:\n    ns_per_number: %.4g\n", l.name, l.*(b.field));
     }
     std::printf("Memset of device memory (reference):\n  ns_per_number: %.4g\n", memset_ns);
     std::printf("Key derivation of melty2 (reference):\n  ns_per_key: %.4g\n", derive_ns);
-    for (const auto &l : libs) {
+    for (const auto& l : libs) {
         std::fprintf(stderr, "checksums of %s: fill %08x, all outputs %08x, one per counter %08x\n", l.name,
                      l.fill_checksum, l.all_checksum, l.one_checksum);
     }

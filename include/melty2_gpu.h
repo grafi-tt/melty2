@@ -49,14 +49,14 @@ __host__ __device__ inline melty2_key init(uint32_t seed0, uint32_t seed1, uint3
  * @brief Derive a key from a 128bit seed given by 64bit integers. Same as melty2_init_u64.
  */
 __host__ __device__ inline melty2_key init_u64(uint64_t seed0, uint64_t seed1) {
-    return init(static_cast<uint32_t>(seed0), static_cast<uint32_t>(seed0 >> 32),
-                static_cast<uint32_t>(seed1), static_cast<uint32_t>(seed1 >> 32));
+    return init(static_cast<uint32_t>(seed0), static_cast<uint32_t>(seed0 >> 32), static_cast<uint32_t>(seed1),
+                static_cast<uint32_t>(seed1 >> 32));
 }
 
 /**
  * @brief Return the random number for the counter.
  */
-__host__ __device__ inline uint32_t gen(const melty2_key &key, uint64_t ctr) {
+__host__ __device__ inline uint32_t gen(const melty2_key& key, uint64_t ctr) {
     uint32_t v[6] = {key.v_[0], key.v_[1], key.v_[2], key.v_[3], key.v_[4], key.v_[5]};
     return melty2_kernel(v, static_cast<uint32_t>(ctr), static_cast<uint32_t>(ctr >> 32));
 }
@@ -68,7 +68,7 @@ __host__ __device__ inline uint32_t gen(const melty2_key &key, uint64_t ctr) {
 class generator {
 public:
     /* GPU generator accepts explicit melty2_key argument */
-    __host__ __device__ generator(const melty2_key &key, uint64_t ctr = 0) : key_(key), ctr_(ctr) {}
+    __host__ __device__ generator(const melty2_key& key, uint64_t ctr = 0) : key_(key), ctr_(ctr) {}
     /* GPU generator uses 4 uint32_t arguments instead of std::array<uint32_t, 4> */
     __host__ __device__ generator(uint32_t seed0, uint32_t seed1, uint32_t seed2, uint32_t seed3, uint64_t ctr = 0)
         : key_(init(seed0, seed1, seed2, seed3)), ctr_(ctr) {}
@@ -82,8 +82,11 @@ public:
     __host__ __device__ static constexpr uint32_t max() { return UINT32_MAX; }
 
     __host__ __device__ uint64_t ctr() const { return ctr_; }
-    __host__ __device__ generator &ctr(uint64_t new_ctr) { ctr_ = new_ctr; return *this; }
-    __host__ __device__ const melty2_key &key() const { return key_; }
+    __host__ __device__ generator& ctr(uint64_t new_ctr) {
+        ctr_ = new_ctr;
+        return *this;
+    }
+    __host__ __device__ const melty2_key& key() const { return key_; }
 
 private:
     melty2_key key_;
@@ -103,7 +106,7 @@ struct alignas(16) u32x4_ {
  *        (as an inline function; inline is ignored for a __global__ function by nvcc and hipcc).
  */
 template <typename Dummy = void>
-__global__ void fill_kernel(melty2_key key, uint64_t ctr, size_t len, uint32_t *out) {
+__global__ void fill_kernel(melty2_key key, uint64_t ctr, size_t len, uint32_t* out) {
     size_t head = ((16 - reinterpret_cast<uintptr_t>(out) % 16) % 16) / 4;
     if (head > len) {
         head = len;
@@ -119,7 +122,7 @@ __global__ void fill_kernel(melty2_key key, uint64_t ctr, size_t len, uint32_t *
         out[body_end + id] = gen(key, ctr + body_end + id);
     }
 
-    u32x4_ *const out4 = reinterpret_cast<u32x4_ *>(out + head);
+    u32x4_* const out4 = reinterpret_cast<u32x4_*>(out + head);
     const uint64_t ctr4 = ctr + head;
     const size_t stride = static_cast<size_t>(gridDim.x) * blockDim.x;
     for (size_t i = id; i < n4; i += stride) {
@@ -133,7 +136,7 @@ __global__ void fill_kernel(melty2_key key, uint64_t ctr, size_t len, uint32_t *
  * @brief Store the random numbers for counters ctr, ctr + 1, ..., ctr + len - 1 to device memory out.
  * @return The error of the kernel launch. The kernel runs asynchronously on stream.
  */
-inline error_t fill(const melty2_key &key, uint64_t ctr, size_t len, uint32_t *out, stream_t stream = 0) {
+inline error_t fill(const melty2_key& key, uint64_t ctr, size_t len, uint32_t* out, stream_t stream = 0) {
     if (len == 0) {
 #if defined(__HIPCC__)
         return hipSuccess;

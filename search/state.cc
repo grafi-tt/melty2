@@ -27,8 +27,8 @@
 //   --verbose          a line per key and delta
 #include <algorithm>
 #include <array>
-#include <csignal>
 #include <cmath>
+#include <csignal>
 #include <format>
 #include <fstream>
 #include <iostream>
@@ -40,14 +40,15 @@
 #include <vector>
 
 #include "arx.hpp"
-#include "keymod.hpp"
 #include "common/flags.hpp"
 #include "common/logging.hpp"
 #include "common/number.hpp"
 #include "common/signal.hpp"
+#include "keymod.hpp"
 
 ABSL_FLAG(int, ops, 12, "the number of ops of the head");
-ABSL_FLAG(std::vector<std::string>, words, (std::vector<std::string>{"0", "1", "2", "3"}), "the words of the state, comma-separated");
+ABSL_FLAG(std::vector<std::string>, words, (std::vector<std::string>{"0", "1", "2", "3"}),
+          "the words of the state, comma-separated");
 ABSL_FLAG(double, samples, 1 << 20, "the base counters per key (e.g. 1e6)");
 ABSL_FLAG(int, threads, 0, "threads (0: the hardware threads)");
 ABSL_FLAG(uint64_t, seed, 1, "the seed of the counters");
@@ -60,7 +61,7 @@ namespace {
 
 constexpr int kDeltas = 64;
 
-uint64_t splitmix(uint64_t &s) {
+uint64_t splitmix(uint64_t& s) {
     uint64_t z = (s += UINT64_C(0x9e3779b97f4a7c15));
     z = (z ^ (z >> 30)) * UINT64_C(0xbf58476d1ce4e5b9);
     z = (z ^ (z >> 27)) * UINT64_C(0x94d049bb133111eb);
@@ -68,17 +69,30 @@ uint64_t splitmix(uint64_t &s) {
 }
 
 // the words of the state after the first m ops
-void state(const arx::Arx &a, int m, const arx::Key &k, uint64_t ctr, uint32_t (&v)[6]) {
+void state(const arx::Arx& a, int m, const arx::Key& k, uint64_t ctr, uint32_t (&v)[6]) {
     const uint32_t lo = static_cast<uint32_t>(ctr), hi = static_cast<uint32_t>(ctr >> 32);
-    v[0] = k[0] ^ lo; v[1] = k[1] + hi; v[2] = k[2] ^ hi; v[3] = k[3] + lo; v[4] = k[4]; v[5] = k[5];
+    v[0] = k[0] ^ lo;
+    v[1] = k[1] + hi;
+    v[2] = k[2] ^ hi;
+    v[3] = k[3] + lo;
+    v[4] = k[4];
+    v[5] = k[5];
     for (int i = 0; i < m; ++i) {
-        const arx::Op &o = a[i];
+        const arx::Op& o = a[i];
         const uint32_t s = v[o.s];
         switch (o.t) {
-        case arx::kAdd: v[o.d] += s; break;
-        case arx::kXor: v[o.d] ^= s; break;
-        case arx::kSub: v[o.d] -= s; break;
-        default: v[o.d] = arx::rotl(v[o.d] ^ s, o.r); break;
+            case arx::kAdd:
+                v[o.d] += s;
+                break;
+            case arx::kXor:
+                v[o.d] ^= s;
+                break;
+            case arx::kSub:
+                v[o.d] -= s;
+                break;
+            default:
+                v[o.d] = arx::rotl(v[o.d] ^ s, o.r);
+                break;
         }
     }
 }
@@ -91,8 +105,8 @@ struct Counts {
     explicit Counts(int nw_) : nw(nw_), bits(size_t(kDeltas) * 32 * nw_), bytes(size_t(kDeltas) * 2 * 4 * nw_ * 256) {}
 };
 
-void count(const arx::Arx &a, int m, const std::vector<int> &words, const arx::Key &k, uint64_t seed, uint64_t n,
-           Counts &c) {
+void count(const arx::Arx& a, int m, const std::vector<int>& words, const arx::Key& k, uint64_t seed, uint64_t n,
+           Counts& c) {
     const int nw = static_cast<int>(words.size());
     uint32_t v0[6], v1[6];
     for (uint64_t i = 0; i < n; ++i) {
@@ -102,7 +116,7 @@ void count(const arx::Arx &a, int m, const std::vector<int> &words, const arx::K
         state(a, m, k, ctr, v0);
         for (int j = 0; j < kDeltas; ++j) {
             state(a, m, k, ctr + (UINT64_C(1) << j), v1);
-            uint64_t *bits = &c.bits[size_t(j) * 32 * nw];
+            uint64_t* bits = &c.bits[size_t(j) * 32 * nw];
             uint32_t *bx = &c.bytes[size_t(j) * 2 * 4 * nw * 256], *ba = bx + 4 * nw * 256;
             for (int w = 0; w < nw; ++w) {
                 const uint32_t x = v0[words[w]] ^ v1[words[w]], d = v1[words[w]] - v0[words[w]];
@@ -116,16 +130,18 @@ void count(const arx::Arx &a, int m, const std::vector<int> &words, const arx::K
     }
 }
 
-int run(int argc, char **argv) {
-    const std::vector<std::string_view> arg =
-        parse_flags(argc, argv, "state [flags] structure keylist: the counter differentials of the state after the head of a structure");
+int run(int argc, char** argv) {
+    const std::vector<std::string_view> arg = parse_flags(
+        argc, argv,
+        "state [flags] structure keylist: the counter differentials of the state after the head of a structure");
     const int m = absl::GetFlag(FLAGS_ops);
-    const int threads = absl::GetFlag(FLAGS_threads) > 0 ? absl::GetFlag(FLAGS_threads) : static_cast<int>(std::thread::hardware_concurrency());
+    const int threads = absl::GetFlag(FLAGS_threads) > 0 ? absl::GetFlag(FLAGS_threads)
+                                                         : static_cast<int>(std::thread::hardware_concurrency());
     const uint64_t n = static_cast<uint64_t>(absl::GetFlag(FLAGS_samples)), seed = absl::GetFlag(FLAGS_seed);
     const double broken = absl::GetFlag(FLAGS_broken);
     const bool verbose = absl::GetFlag(FLAGS_verbose);
     std::vector<int> words;
-    for (const std::string &w : absl::GetFlag(FLAGS_words)) {
+    for (const std::string& w : absl::GetFlag(FLAGS_words)) {
         std::string_view rest = w;
         const std::optional<int> x = number::take<int>(rest);
         if (!x || !rest.empty()) throw std::runtime_error("invalid word: " + w);
@@ -146,25 +162,27 @@ int run(int argc, char **argv) {
     const int nw = static_cast<int>(words.size());
     double tot_max = 0, tot_log = 0, tot_bdev = 0, tot_ydev = 0;
     int tot_broken = 0, tot_unmixed = 0;
-    for (const std::string &spec : specs) {
+    for (const std::string& spec : specs) {
         const size_t hash = spec.find('#');
         const std::string km = spec.substr(0, hash);
-        const uint32_t kseed = hash == std::string::npos ? 1 : number::parse<uint32_t>(std::string_view(spec).substr(hash + 1));
+        const uint32_t kseed =
+            hash == std::string::npos ? 1 : number::parse<uint32_t>(std::string_view(spec).substr(hash + 1));
         arx::Key k = keymod::seed_key(kseed);
         if (km != "-") keymod::apply(k, km);
         std::vector<Counts> cs(threads, Counts(nw));
         std::vector<std::thread> ts;
         for (int t = 0; t < threads; ++t) {
             const uint64_t nt = n / threads + (uint64_t(t) < n % threads);
-            ts.emplace_back(count, std::cref(a), m, std::cref(words), std::cref(k), seed * 1000003 + t, nt, std::ref(cs[t]));
+            ts.emplace_back(count, std::cref(a), m, std::cref(words), std::cref(k), seed * 1000003 + t, nt,
+                            std::ref(cs[t]));
         }
-        for (auto &t : ts) t.join();
+        for (auto& t : ts) t.join();
         signals::throw_if_stopped();
         for (int t = 1; t < threads; ++t) {
             for (size_t i = 0; i < cs[0].bits.size(); ++i) cs[0].bits[i] += cs[t].bits[i];
             for (size_t i = 0; i < cs[0].bytes.size(); ++i) cs[0].bytes[i] += cs[t].bytes[i];
         }
-        const Counts &c = cs[0];
+        const Counts& c = cs[0];
         // the graded measures (the state of a head is far from random, so the z-scores saturate): per delta, the
         // sum over the bits of the squared bias (2p - 1)^2, the number of bits with |2p - 1| > 0.1 ("unmixed"),
         // and the sum over the byte histograms of the chi-square divergence (chi2 - 255) / n; the noise is
@@ -184,20 +202,23 @@ int run(int argc, char **argv) {
             }
             for (int kind = 0; kind < 2; ++kind)
                 for (int h = 0; h < 4 * nw; ++h) {
-                    const uint32_t *hist = &c.bytes[((size_t(j) * 2 + kind) * 4 * nw + h) * 256];
+                    const uint32_t* hist = &c.bytes[((size_t(j) * 2 + kind) * 4 * nw + h) * 256];
                     double chi2 = 0;
                     const double e = n / 256.0;
                     for (int b = 0; b < 256; ++b) chi2 += (hist[b] - e) * (hist[b] - e) / e;
                     const double z = (chi2 - 255) / std::sqrt(510.0);
                     ydev += (chi2 - 255) / n;
                     if (z > yz && z > bz)
-                        worst = std::string(kind ? "add" : "xor") + " v" + std::to_string(words[h / 4]) + " byte " + std::to_string(h % 4);
+                        worst = std::string(kind ? "add" : "xor") + " v" + std::to_string(words[h / 4]) + " byte " +
+                                std::to_string(h % 4);
                     yz = std::max(yz, z);
                 }
             const double z = std::max(bz, yz);
             if (verbose)
-                std::cout << std::format("delta\tkey={}\tj={}\tbit_z={:.2f}\tbyte_z={:.2f}\tbit_dev={:.4g}\tbyte_dev={:.4g}\tunmixed={}\tworst={}\n",
-                                         spec, j, bz, yz, bdev, ydev, unmixed, worst);
+                std::cout << std::format(
+                    "delta\tkey={}\tj={}\tbit_z={:.2f}\tbyte_z={:.2f}\tbit_dev={:.4g}\tbyte_dev={:.4g}\tunmixed={}"
+                    "\tworst={}\n",
+                    spec, j, bz, yz, bdev, ydev, unmixed, worst);
             if (z > kmax) kmax = z, kworst = j;
             kbroken += z > broken;
             klog += std::log1p(z);
@@ -205,8 +226,10 @@ int run(int argc, char **argv) {
             kydev += ydev;
             kunmixed += unmixed;
         }
-        std::cout << std::format("key\tkey={}\tmax_z={:.2f}\tbroken={}\tlogsum={:.2f}\tworst_j={}\tbit_dev={:.4g}\tbyte_dev={:.4g}\tunmixed={}",
-                                 spec, kmax, kbroken, klog, kworst, kbdev, kydev, kunmixed)
+        std::cout << std::format(
+                         "key\tkey={}\tmax_z={:.2f}\tbroken={}\tlogsum={:.2f}\tworst_j={}\tbit_dev={:.4g}\tbyte_dev={:."
+                         "4g}\tunmixed={}",
+                         spec, kmax, kbroken, klog, kworst, kbdev, kydev, kunmixed)
                   << std::endl;
         tot_bdev += kbdev;
         tot_ydev += kydev;
@@ -215,8 +238,9 @@ int run(int argc, char **argv) {
         tot_broken += kbroken;
         tot_log += klog;
     }
-    std::cout << std::format("total\tkeys={}\tmax_z={:.2f}\tbroken={}\tlogsum={:.2f}\tbit_dev={:.4g}\tbyte_dev={:.4g}\tunmixed={}\n", specs.size(),
-                             tot_max, tot_broken, tot_log, tot_bdev, tot_ydev, tot_unmixed);
+    std::cout << std::format(
+        "total\tkeys={}\tmax_z={:.2f}\tbroken={}\tlogsum={:.2f}\tbit_dev={:.4g}\tbyte_dev={:.4g}\tunmixed={}\n",
+        specs.size(), tot_max, tot_broken, tot_log, tot_bdev, tot_ydev, tot_unmixed);
     return 0;
 }
 
@@ -224,16 +248,16 @@ int run(int argc, char **argv) {
 
 }  // namespace melty2::search
 
-int main(int argc, char **argv) {
+int main(int argc, char** argv) {
     using namespace melty2::search;
     init_logging();
     signals::watch({SIGINT, SIGTERM});
     try {
         return run(argc, argv);
-    } catch (const signals::Interrupted &) {
+    } catch (const signals::Interrupted&) {
         LOG(WARNING) << "interrupted";
         return signals::kInterrupted;
-    } catch (const std::exception &e) {
+    } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;
     }

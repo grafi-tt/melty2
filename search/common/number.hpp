@@ -18,7 +18,7 @@
 namespace melty2::search::number {
 
 template <typename T>
-std::optional<T> take(std::string_view &s, int base = 0) {
+std::optional<T> take(std::string_view& s, int base = 0) {
     std::string_view d = s;
     T v{};
     std::from_chars_result r;
@@ -26,11 +26,24 @@ std::optional<T> take(std::string_view &s, int base = 0) {
         if (base == 0) {
             if (d.size() >= 2 && d[0] == '0') {
                 switch (d[1]) {
-                case 'x': case 'X': base = 16; break;
-                case 'd': case 'D': base = 10; break;
-                case 'o': case 'O': base = 8; break;
-                case 'b': case 'B': base = 2; break;
-                default: break;
+                    case 'x':
+                    case 'X':
+                        base = 16;
+                        break;
+                    case 'd':
+                    case 'D':
+                        base = 10;
+                        break;
+                    case 'o':
+                    case 'O':
+                        base = 8;
+                        break;
+                    case 'b':
+                    case 'B':
+                        base = 2;
+                        break;
+                    default:
+                        break;
                 }
                 if (base) {
                     d.remove_prefix(2);

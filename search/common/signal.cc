@@ -23,16 +23,21 @@ namespace {
 
 constexpr int kMaxSignal = 64;
 
-bool is_stop(int sig) { return sig == SIGINT || sig == SIGTERM; }
+bool is_stop(int sig) {
+    return sig == SIGINT || sig == SIGTERM;
+}
 
 // the flags set by the watcher thread, polled by the tool
 std::atomic<bool> stop{false};
 std::array<std::atomic<bool>, kMaxSignal + 1> taken{};
 
 void default_callback(int sig, int count) {
-    if (!is_stop(sig)) LOG(INFO) << name(sig) << " taken";
-    else if (count == 1) LOG(WARNING) << name(sig) << ": stopping at the next safe point (once more to quit at once)";
-    else LOG(WARNING) << name(sig) << " again: quitting at once";
+    if (!is_stop(sig))
+        LOG(INFO) << name(sig) << " taken";
+    else if (count == 1)
+        LOG(WARNING) << name(sig) << ": stopping at the next safe point (once more to quit at once)";
+    else
+        LOG(WARNING) << name(sig) << " again: quitting at once";
 }
 
 // terminate the process by the default action of the stop signal sig, from the watcher thread (where it is blocked)
@@ -47,15 +52,16 @@ void default_callback(int sig, int count) {
 }
 
 class Watcher {
-  public:
-    Watcher(const sigset_t &set, Callback callback) : set_(set), callback_(std::move(callback)), thread_([this] { loop(); }) {}
+public:
+    Watcher(const sigset_t& set, Callback callback)
+        : set_(set), callback_(std::move(callback)), thread_([this] { loop(); }) {}
     // joined at exit (by the static destruction), before the callback is destroyed
     ~Watcher() {
         quit_ = true;
         thread_.join();
     }
 
-  private:
+private:
     void loop() {
         std::array<int, kMaxSignal + 1> count{};
         while (!quit_) {
@@ -67,8 +73,10 @@ class Watcher {
                 continue;
             }
             const int c = ++count[sig];
-            if (is_stop(sig)) stop = true;
-            else taken[sig] = true;
+            if (is_stop(sig))
+                stop = true;
+            else
+                taken[sig] = true;
             callback_(sig, c);
             if (is_stop(sig) && count[SIGINT] + count[SIGTERM] >= 2) terminate_by(sig);
         }
@@ -86,7 +94,8 @@ void watch(std::initializer_list<int> sigs, Callback callback) {
     static std::atomic<bool> started{false};
     CHECK(!started.exchange(true)) << "signals::watch() is called once per process";
     // the other threads would not block the signals
-    const auto threads = std::distance(std::filesystem::directory_iterator("/proc/self/task"), std::filesystem::directory_iterator());
+    const auto threads =
+        std::distance(std::filesystem::directory_iterator("/proc/self/task"), std::filesystem::directory_iterator());
     CHECK_EQ(threads, 1) << "signals::watch() must be called before any thread is created";
     sigset_t set;
     sigemptyset(&set);
@@ -99,23 +108,34 @@ void watch(std::initializer_list<int> sigs, Callback callback) {
     static Watcher watcher(set, callback ? std::move(callback) : Callback(default_callback));
 }
 
-bool stop_requested() { return stop; }
+bool stop_requested() {
+    return stop;
+}
 
 void throw_if_stopped() {
     if (stop) throw Interrupted{};
 }
 
-bool take(int sig) { return sig > 0 && sig <= kMaxSignal && taken[sig].exchange(false); }
+bool take(int sig) {
+    return sig > 0 && sig <= kMaxSignal && taken[sig].exchange(false);
+}
 
-const char *name(int sig) {
+const char* name(int sig) {
     switch (sig) {
-        case SIGINT: return "SIGINT";
-        case SIGTERM: return "SIGTERM";
-        case SIGHUP: return "SIGHUP";
-        case SIGQUIT: return "SIGQUIT";
-        case SIGUSR1: return "SIGUSR1";
-        case SIGUSR2: return "SIGUSR2";
-        default: return "a signal";
+        case SIGINT:
+            return "SIGINT";
+        case SIGTERM:
+            return "SIGTERM";
+        case SIGHUP:
+            return "SIGHUP";
+        case SIGQUIT:
+            return "SIGQUIT";
+        case SIGUSR1:
+            return "SIGUSR1";
+        case SIGUSR2:
+            return "SIGUSR2";
+        default:
+            return "a signal";
     }
 }
 

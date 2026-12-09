@@ -12,10 +12,10 @@
 //
 // A stop signal (SIGINT, SIGTERM) sets stop_requested(), and the tool stops at its next safe point, exiting with
 // kInterrupted (e.g. by throw_if_stopped(), and main catching Interrupted); a second one terminates the process at
-// once by its default action (for a tool slow to reach a safe point). Another signal sets a flag, which take(sig) reads and clears (e.g. SIGUSR1: save a checkpoint).
-// The callback is called on the watcher thread for every signal taken, with the signal and how many times it has
-// been taken (it must be thread-safe, e.g. LOG); by default it logs that the tool stops or quits. The watcher thread
-// is joined at exit.
+// once by its default action (for a tool slow to reach a safe point). Another signal sets a flag, which take(sig) reads
+// and clears (e.g. SIGUSR1: save a checkpoint). The callback is called on the watcher thread for every signal taken,
+// with the signal and how many times it has been taken (it must be thread-safe, e.g. LOG); by default it logs that the
+// tool stops or quits. The watcher thread is joined at exit.
 #pragma once
 
 #include <functional>
@@ -46,6 +46,6 @@ void throw_if_stopped();
 bool take(int sig);
 
 // the name of the signal, e.g. "SIGINT"
-const char *name(int sig);
+const char* name(int sig);
 
 }  // namespace melty2::search::signals

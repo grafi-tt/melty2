@@ -28,10 +28,13 @@ inline constexpr int kWindows = 8;  // the windows of the top 8 bits of rotl(dif
 
 // The bias of every key at every depth m in [mlo, mhi] (1 <= mlo <= mhi <= a.size()), with n counter
 // pairs per key and delta: result[key * (mhi - mlo + 1) + (m - mlo)].
-std::vector<double> bias_per_key(const arx::Arx &a, int mlo, int mhi, const std::vector<Key> &keys, int n, uint64_t seed);
+std::vector<double> bias_per_key(const arx::Arx& a, int mlo, int mhi, const std::vector<Key>& keys, int n,
+                                 uint64_t seed);
 
 // standard deviation of the bias of one key for an ideal generator
-inline double noise(int n) { return std::sqrt(2.0 * 255 * kDeltas * 2 * kWindows) / n; }
+inline double noise(int n) {
+    return std::sqrt(2.0 * 255 * kDeltas * 2 * kWindows) / n;
+}
 
 // nk random keys from the seed. If weak_words > 0, every 4th key (index 3 mod 4) has a zero word, and
 // every 4th key (index 2 mod 4) has a word equal to a rotation of another word, among the first
@@ -49,11 +52,11 @@ struct Profile {
 };
 
 // the profile over nk random keys (see random_keys)
-Profile profile(const arx::Arx &a, int mlo, int mhi, int nk, int n, uint64_t seed, int weak_words);
+Profile profile(const arx::Arx& a, int mlo, int mhi, int nk, int n, uint64_t seed, int weak_words);
 
 // SplitMix64
 class SplitMix64 {
-  public:
+public:
     explicit SplitMix64(uint64_t state) : state_(state) {}
     uint64_t operator()() {
         uint64_t z = (state_ += UINT64_C(0x9e3779b97f4a7c15));
@@ -62,7 +65,7 @@ class SplitMix64 {
         return z ^ (z >> 31);
     }
 
-  private:
+private:
     uint64_t state_;
 };
 

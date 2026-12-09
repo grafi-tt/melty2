@@ -53,7 +53,8 @@ inline constexpr int kGpuStaticSharedBytes = 48 * 1024;
 #define gpuHostMalloc(p, n) hipHostMalloc(p, n, hipHostMallocDefault)
 #define gpuHostFree hipHostFree
 #define gpuMemcpyAsync hipMemcpyAsync
-#define gpuMemcpyToSymbolAsync(sym, src, n, off, kind, st) hipMemcpyToSymbolAsync(HIP_SYMBOL(sym), src, n, off, kind, st)
+#define gpuMemcpyToSymbolAsync(sym, src, n, off, kind, st) \
+    hipMemcpyToSymbolAsync(HIP_SYMBOL(sym), src, n, off, kind, st)
 #define gpuMemsetAsync hipMemsetAsync
 #define gpuMemcpyHostToDevice hipMemcpyHostToDevice
 #define gpuMemcpyDeviceToHost hipMemcpyDeviceToHost
@@ -66,8 +67,8 @@ inline constexpr int kGpuStaticSharedBytes = 64 * 1024;
 
 #include "common/logging.hpp"
 
-#define CHECK_GPU(x)                                                                                 \
-    do {                                                                                             \
-        const gpuError_t check_gpu_e = (x);                                                          \
-        CHECK(check_gpu_e == gpuSuccess) << "GPU " << gpuGetErrorString(check_gpu_e) << ": " #x;     \
+#define CHECK_GPU(x)                                                                             \
+    do {                                                                                         \
+        const gpuError_t check_gpu_e = (x);                                                      \
+        CHECK(check_gpu_e == gpuSuccess) << "GPU " << gpuGetErrorString(check_gpu_e) << ": " #x; \
     } while (0)
