@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // The output stream of a structure for the tools of verify/: the first M ops of the structure, given at run time,
-// compiled by the C++ compiler into a shared object and loaded (see Generator).
+// compiled by the C++ compiler into a shared object and loaded (see DynRng).
 #pragma once
 
 #include <cstddef>
@@ -24,14 +24,14 @@ std::string structure_text(std::string_view arg);
 // MELTY2_VERIFY_CACHE replace the compiler, its flags and the directory of the cache (by default those of the build).
 // The outputs are checked against arx::eval when loaded. Throws std::invalid_argument for m out of [1, ops], and
 // std::runtime_error if the compilation or the loading fails.
-class Generator {
+class DynRng {
 public:
     static constexpr int kLanes = 64;
 
-    Generator(const arx::Arx& a, int m);
-    ~Generator();
-    Generator(const Generator&) = delete;
-    Generator& operator=(const Generator&) = delete;
+    DynRng(const arx::Arx& a, int m);
+    ~DynRng();
+    DynRng(const DynRng&) = delete;
+    DynRng& operator=(const DynRng&) = delete;
 
     // the outputs of the n counters from c0 to out (n a multiple of kLanes)
     void fill(const arx::Key& k, uint64_t c0, int swp, uint32_t* out, size_t n) const {

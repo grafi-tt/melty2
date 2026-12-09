@@ -10,7 +10,7 @@
 //   --streams ctr:b:c  the interleaved outputs of 2^b streams (1 <= b <= 12), as testu01_stest --streams: the output
 //                  at the position p is that of the stream s = p mod 2^b at its index p >> b, the position
 //                  index + (s << c) of the stream above
-// The tools take them by parse_flags of common/flags.h, and make the stream by Stream().
+// The tools take them by parse_flags of common/flags.h, and make the stream by DynRngStream().
 #pragma once
 
 #include <cstddef>
@@ -21,14 +21,14 @@
 #include <vector>
 
 #include "arx.h"
-#include "verify/generator.h"
+#include "verify/dynrng.h"
 
 namespace melty2::search::verify {
 
-class Stream {
+class DynRngStream {
 public:
-    // the stream of the flags, compiling the structure (see Generator); throws std::invalid_argument for invalid flags
-    Stream();
+    // the stream of the flags, compiling the structure (see DynRng); throws std::invalid_argument for invalid flags
+    DynRngStream();
 
     // the next n words of the stream to out
     void fill(uint32_t* out, size_t n);
@@ -52,9 +52,9 @@ private:
     void fill_positions(uint64_t p, uint32_t* out, size_t n) const;
 
     // (a block of the paired keys interleaved is kLanes counters of both)
-    static constexpr size_t kBlock = 2 * Generator::kLanes;
+    static constexpr size_t kBlock = 2 * DynRng::kLanes;
 
-    std::unique_ptr<Generator> gen_;
+    std::unique_ptr<DynRng> gen_;
     arx::Key key_{}, key2_{};
     bool paired_ = false;
     Combine combine_{};

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // hwd32 [flags] [-- hwd options...] : the Hamming-weight dependency test (hwd.c; see CMakeLists.txt) on the output
-// stream of the flags of ../stream.h (--structure, --m, --seed, --swap, --pair, --streams). The positional
+// stream of the flags of ../dynrng_stream.h (--structure, --m, --seed, --swap, --pair, --streams). The positional
 // arguments go to the main() of hwd.c (compiled as hwd_main), e.g. "-- 1e14 --progress --low-pv=1e-20" ("--" before
 // its options starting with "-"). The words of the stream are made in the process (prngs_hwd.c calls
 // melty2_hwd_fill).
@@ -16,13 +16,13 @@
 
 #include "common/flags.h"
 #include "common/logging.h"
-#include "verify/stream.h"
+#include "verify/dynrng_stream.h"
 
 extern "C" int hwd_main(int argc, char** argv);
 
 namespace {
 
-std::unique_ptr<melty2::search::verify::Stream> stream;
+std::unique_ptr<melty2::search::verify::DynRngStream> stream;
 
 }  // namespace
 
@@ -38,7 +38,7 @@ int main(int argc, char** argv) {
     try {
         for (const std::string_view a : parse_flags(argc, argv, "hwd32 [flags] [-- hwd options...]: the test of hwd.c"))
             args.emplace_back(a);
-        stream = std::make_unique<verify::Stream>();
+        stream = std::make_unique<verify::DynRngStream>();
     } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
         return 1;

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// bcsub [flags] [tests...] : tests of TestU01 on the output stream of the flags of ../stream.h (--structure, --m,
-// --seed, --swap, --pair, --streams), by default the selected tests of BigCrush (by the numbers of
+// bcsub [flags] [tests...] : tests of TestU01 on the output stream of the flags of ../dynrng_stream.h (--structure,
+// --m, --seed, --swap, --pair, --streams), by default the selected tests of BigCrush (by the numbers of
 // bbattery_RepeatBigCrush), which are a subset that took long for weak structures if no test is given.
 //   --battery B      small, crush or big for the whole SmallCrush, Crush or BigCrush
 #include <array>
@@ -19,7 +19,7 @@ extern "C" {
 #include "common/flags.h"
 #include "common/logging.h"
 #include "common/number.h"
-#include "verify/stream.h"
+#include "verify/dynrng_stream.h"
 
 ABSL_FLAG(std::string, battery, "",
           "small, crush or big for the whole SmallCrush, Crush or BigCrush (default: the selected tests)");
@@ -29,7 +29,7 @@ namespace melty2::search {
 namespace {
 
 // the stream for next(), which TestU01 calls without arguments
-std::unique_ptr<verify::Stream> stream;
+std::unique_ptr<verify::DynRngStream> stream;
 std::array<uint32_t, 1024> buf;
 size_t buf_at = buf.size();
 
@@ -64,7 +64,7 @@ int run(int argc, char** argv) {
     }
     if (arg.empty())
         for (const int t : kDefaultTests) rep[t] = 1;
-    stream = std::make_unique<verify::Stream>();
+    stream = std::make_unique<verify::DynRngStream>();
     std::fprintf(stderr, "bcsub: %s\n", stream->description().c_str());
     std::string name = stream->name();
     unif01_Gen* g = unif01_CreateExternGenBits(name.data(), next);

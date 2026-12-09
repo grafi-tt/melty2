@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// See stream.h.
-#include "verify/stream.h"
+// See dynrng_stream.h.
+#include "verify/dynrng_stream.h"
 
 #include <algorithm>
 #include <cstdlib>
@@ -24,7 +24,7 @@ ABSL_FLAG(std::string, streams, "", "the interleaved outputs of 2^b streams \"ct
 
 namespace melty2::search::verify {
 
-Stream::Stream() {
+DynRngStream::DynRngStream() {
     const arx::Arx a = arx::parse(structure_text(absl::GetFlag(FLAGS_structure)));
     const int m = absl::GetFlag(FLAGS_m) ? absl::GetFlag(FLAGS_m) : static_cast<int>(a.size());
     const uint32_t seed = absl::GetFlag(FLAGS_seed);
@@ -71,7 +71,7 @@ Stream::Stream() {
     buf_.resize(kBlock << sbits_);
     buf_at_ = buf_.size();
 
-    gen_ = std::make_unique<Generator>(a, m);
+    gen_ = std::make_unique<DynRng>(a, m);
 
     name_ = std::format("M={} seed0={}{}{}{}", m, seed, swp_ ? " swap32" : "",
                         sbits_ ? std::format(" streams=ctr:{}:{}", sbits_, cbit_) : "", paired_ ? " pair=" + pair : "");
@@ -82,15 +82,15 @@ Stream::Stream() {
                                sbits_ ? ", streams " + streams : "");
 }
 
-Stream::Combine Stream::parse_combine(std::string_view name) {
+DynRngStream::Combine DynRngStream::parse_combine(std::string_view name) {
     if (name == "xor") return Combine::kXor;
     if (name == "interleave") return Combine::kInterleave;
     if (name == "sub") return Combine::kSub;
     throw std::invalid_argument(std::format("--pair: the combination {} is not xor, interleave or sub", name));
 }
 
-void Stream::fill_positions(uint64_t p, uint32_t* out, size_t n) const {
-    constexpr size_t kLanes = Generator::kLanes;
+void DynRngStream::fill_positions(uint64_t p, uint32_t* out, size_t n) const {
+    constexpr size_t kLanes = DynRng::kLanes;
     if (!paired_) {
         gen_->fill(key_, p, swp_, out, n);
         return;
@@ -114,7 +114,7 @@ void Stream::fill_positions(uint64_t p, uint32_t* out, size_t n) const {
     }
 }
 
-void Stream::fill(uint32_t* out, size_t n) {
+void DynRngStream::fill(uint32_t* out, size_t n) {
     while (n > 0) {
         if (buf_at_ == buf_.size()) {
             // a block of every stream, directly to out if it takes whole blocks of a single stream

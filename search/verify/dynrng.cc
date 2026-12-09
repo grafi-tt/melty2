@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// See generator.h.
-#include "verify/generator.h"
+// See dynrng.h.
+#include "verify/dynrng.h"
 
 #include <dlfcn.h>
 #include <spawn.h>
@@ -66,7 +66,7 @@ std::string source(const arx::Arx& a, int m) {
                 break;
         }
     }
-    return std::format(R"(// the first {0} ops of "{1}" (verify/generator.cc)
+    return std::format(R"(// the first {0} ops of "{1}" (verify/dynrng.cc)
 #include <cstddef>
 #include <cstdint>
 
@@ -96,7 +96,7 @@ extern "C" void melty2_verify_fill(const uint32_t *k, uint64_t c0, int swp, uint
         for (size_t i = 0; i < n; i += kLanes) block<false>(k, c0 + i, out + i);
 }}
 )",
-                       m, arx::to_string(arx::Arx(a.begin(), a.begin() + m)), Generator::kLanes, ops, a[m - 1].d);
+                       m, arx::to_string(arx::Arx(a.begin(), a.begin() + m)), DynRng::kLanes, ops, a[m - 1].d);
 }
 
 // the words of the flags, split at spaces
@@ -171,7 +171,7 @@ std::string structure_text(std::string_view arg) {
     return std::string(arg);
 }
 
-Generator::Generator(const arx::Arx& a, int m) {
+DynRng::DynRng(const arx::Arx& a, int m) {
     if (m < 1 || m > static_cast<int>(a.size()))
         throw std::invalid_argument(std::format("M = {} is not in [1, {}] (the ops of the structure)", m, a.size()));
     const std::filesystem::path so = shared_object(source(a, m));
@@ -198,7 +198,7 @@ Generator::Generator(const arx::Arx& a, int m) {
     }
 }
 
-Generator::~Generator() {
+DynRng::~DynRng() {
     dlclose(handle_);
 }
 

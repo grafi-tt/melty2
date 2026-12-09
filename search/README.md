@@ -91,7 +91,7 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
 * `build/TOOL [flags] [args...]` (`generate`, `bcsub`, `practrand`, `hwd32`; `MELTY2_VERIFY`, `MELTY2_VERIFY_BCSUB`, `MELTY2_VERIFY_PRACTRAND`, `MELTY2_VERIFY_HWD`)
 
-  The tools on the output stream of a structure, given by their common flags ([verify/stream.h](verify/stream.h)):
+  The tools on the output stream of a structure, given by their common flags ([verify/dynrng_stream.h](verify/dynrng_stream.h)):
 
   * `--structure=S`: the ops themselves, a name `kXxx` of [arx.h](arx.h) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
   * `--m=M`: the first `M` ops of the structure (all of them by default).
@@ -100,7 +100,7 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
   * `--pair=C:MASK`: the outputs of two keys combined by `C`, `xor`, `interleave` or `sub` (the outputs of the two at the same counter xored, in turn, or subtracted): the key above and that of `N + 0x10000` sharing the words in `MASK` with it (bit i set: word i shared), as related keys arise when seeds share parts.
   * `--streams=ctr:b:c`: the interleaved outputs of 2^b streams (b <= 12) whose counters differ in the bits c and above, as `testu01_stest --streams`.
 
-  The structure is compiled at run time by [verify/generator.h](verify/generator.h): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (generate makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The tests (all but `generate`) print the stream to stderr first.
+  The structure is compiled at run time by [verify/dynrng.h](verify/dynrng.h): its ops as straight-line C++ code over 64 counters, which the compiler vectorizes, compiled by the C++ compiler of the build (with `-O3 -march=native` by `MELTY2_SEARCH_NATIVE`) into a shared object and loaded, as fast as code compiled in (generate makes about 5 GB/s on a core of Ryzen 9 9950X). The shared objects are cached in `build/verify_cache/` by the hash of their source and the compiler, so a structure is compiled once (in a fraction of a second); the environment variables `MELTY2_VERIFY_CXX`, `MELTY2_VERIFY_CXXFLAGS` and `MELTY2_VERIFY_CACHE` replace the compiler, its flags and the cache. The outputs are checked against `arx::eval` when loaded. The tests (all but `generate`) print the stream to stderr first.
 
   * `generate [flags]`: the output stream to stdout, as 32bit words, e.g. for another test reading them.
   * `bcsub [--battery=small|crush|big] [flags] [tests...]`: selected tests of BigCrush (by the numbers of `bbattery_RepeatBigCrush`, a default subset if none), or the whole SmallCrush, Crush or BigCrush with `--battery`.

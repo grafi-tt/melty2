@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // practrand [flags] [-- RNG_test options...] : PractRand (RNG_test stdin32) on the output stream of the flags of
-// ../stream.h (--structure, --m, --seed, --swap, --pair, --streams), written to the stdin of RNG_test, which is run
-// by fork and exec. The positional arguments are the options of RNG_test ("--" before them, as they start with "-"), by
-// default "-tlmin 512MB -tlmax 64GB -tlfail" (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure; without
-// -tlmin, RNG_test starts the reports after 1.5 seconds, at a length depending on the speed). The exit status is that
-// of RNG_test.
+// ../dynrng_stream.h (--structure, --m, --seed, --swap, --pair, --streams), written to the stdin of RNG_test, which is
+// run by fork and exec. The positional arguments are the options of RNG_test ("--" before them, as they start with
+// "-"), by default "-tlmin 512MB -tlmax 64GB -tlfail" (the reports at 512MB, 1GB, ..., 64GB, stopping at a failure;
+// without -tlmin, RNG_test starts the reports after 1.5 seconds, at a length depending on the speed). The exit status
+// is that of RNG_test.
 //   --rng_test PATH  RNG_test (default: that of this build, MELTY2_VERIFY_PRACTRAND)
 #include <sys/wait.h>
 #include <unistd.h>
@@ -22,7 +22,7 @@
 
 #include "common/flags.h"
 #include "common/logging.h"
-#include "verify/stream.h"
+#include "verify/dynrng_stream.h"
 
 #ifndef MELTY2_VERIFY_RNG_TEST
 #define MELTY2_VERIFY_RNG_TEST "RNG_test"
@@ -58,7 +58,7 @@ int run(int argc, char** argv) {
     else
         cmd.insert(cmd.end(), arg.begin(), arg.end());
     // (the structure is compiled before RNG_test starts, so that an error of it comes first)
-    verify::Stream stream;
+    verify::DynRngStream stream;
     std::fprintf(stderr, "practrand: %s\n", stream.description().c_str());
     std::vector<char*> cargv;
     for (std::string& a : cmd) cargv.push_back(a.data());

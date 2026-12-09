@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # build/hwd32, the Hamming-weight dependency test of 32bit words (MELTY2_VERIFY_HWD of ../../CMakeLists.txt), on the
-# output stream of the flags of ../stream.h made in the process (see hwd_main.cc): hwd.c of Blackman and Vigna (GPL;
-# hwd32 is GPL as well), downloaded from the repository github.com/vigna/hwd-repr at a fixed commit (checked by its
-# SHA-256), with prngs_hwd.c and hwd_main.cc here. The test is the same as that of https://prng.di.unimi.it/hwd.c
+# output stream of the flags of ../dynrng_stream.h made in the process (see hwd_main.cc): hwd.c of Blackman and Vigna
+# (GPL; hwd32 is GPL as well), downloaded from the repository github.com/vigna/hwd-repr at a fixed commit (checked by
+# its SHA-256), with prngs_hwd.c and hwd_main.cc here. The test is the same as that of https://prng.di.unimi.it/hwd.c
 # (which differs in comments and in the allocation of the memory, with no version).
 include(FetchContent)
 FetchContent_Declare(hwd
@@ -18,4 +18,4 @@ target_compile_definitions(hwd32 PRIVATE HWD_BITS=32)
 set_source_files_properties(${hwd_SOURCE_DIR}/hwd.c PROPERTIES COMPILE_DEFINITIONS main=hwd_main)
 set_target_properties(hwd32 PROPERTIES C_STANDARD 11 C_EXTENSIONS ON)
 target_compile_options(hwd32 PRIVATE ${cpu_flags})
-target_link_libraries(hwd32 PRIVATE melty2_verify_generator m)
+target_link_libraries(hwd32 PRIVATE melty2_verify_dynrng m)
