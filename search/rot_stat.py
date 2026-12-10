@@ -172,10 +172,8 @@ def subs(a, score: Scorer, st: Arx):
     for c, v in variants:
         if arx.to_string(v) in done:
             show(done[arx.to_string(v)], c, v)
-    for i in range(0, len(todo), 16):  # in batches, so that the log grows
-        batch = todo[i:i + 16]
-        for (c, v), z in zip(batch, score("score", [v for _, v in batch], a.limit)):
-            show(z, c, v)
+    for c, v in todo:  # one by one, so that every variant is shown as soon as it is scored
+        show(score("score", [v], a.limit)[0], c, v)
 
 
 def main():
