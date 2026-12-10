@@ -29,7 +29,8 @@ gives the plan score of the start, if known.
 subs scores the variants of the structure with 1 to MAX (default 3) of its additions turned into subtractions (with
 --toggle, of its additions and subtractions turned into the other), stopped at --limit, and prints a line
 "SCORE<TAB>ops<TAB>structure" per variant (ops: the numbers of the ops turned, from 1; "-" for the structure itself,
-scored first). A variant already scored completely in LOG is not scored again, so a subs stopped midway resumes.
+scored first). Only the ops within the largest step count of the plan are turned, as the others are not tested. A
+variant already scored completely in LOG is not scored again, so a subs stopped midway resumes.
 
 Every scored structure is logged to LOG ("plan<TAB>score<TAB>min_p<TAB>flagged<TAB>stopped<TAB>rotations<TAB>structure",
 the plan being "screen" or "score"); the progress is printed to stdout, and the result as "end SCORE<TAB>structure".
@@ -152,9 +153,15 @@ def descent(a, score: Scorer, cur: Arx):
     print(f"end {best:.3f}\t{arx.to_string(cur)}", flush=True)
 
 
-def subs(a, score: Scorer, st: Arx):
+def plan_steps(path: str) -> int:
+    """the largest step count of the plan (the first field of a stage: M[,M...])"""
+    return max(int(m) for line in open(path) if line.strip() and not line.lstrip().startswith("#")
+               for m in line.split()[0].split(","))
+
+
+def subs(a, score: Scorer, st: Arx, steps: int):
     flip = {Kind.Add: Kind.Sub, Kind.Sub: Kind.Add}
-    ops = [i for i, o in enumerate(st) if o.kind is Kind.Add or (a.toggle and o.kind is Kind.Sub)]
+    ops = [i for i, o in enumerate(st[:steps]) if o.kind is Kind.Add or (a.toggle and o.kind is Kind.Sub)]
     sets = [()] + [c for k in range(1, a.max + 1) for c in itertools.combinations(ops, k)]
     done = {}  # the structures scored completely in the log
     if os.path.exists(a.log):
@@ -230,7 +237,7 @@ def main():
             elif a.cmd == "descent":
                 descent(a, score, structs[0])
             else:
-                subs(a, score, structs[0])
+                subs(a, score, structs[0], plan_steps(plans["score"]))
     finally:
         if a.pidfile and os.path.exists(a.pidfile):
             os.remove(a.pidfile)
