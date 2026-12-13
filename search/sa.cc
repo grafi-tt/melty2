@@ -22,6 +22,8 @@
 //                       arx::keys_propagated_by in arx.h); 1 <= K < L (default none)
 //   --rotations_only      change only the rotation amounts, keeping the ops otherwise, e.g. to tune a
 //                       structure designed by hand
+//   --chain             the structures are chained (see chain.h): init must be, the moves keep the kinds of the
+//                       ops (see chain::mutate), and the candidates not chained are rejected
 //
 // The first L ops of init are the initial structure, and the number of rotations is kept. A move
 // changes the destination or the source of an op, the rotation amount (or add <-> xor), swaps two
@@ -75,6 +77,7 @@
 #include <string>
 #include <string_view>
 
+#include "chain.h"
 #include "common/flags.h"
 #include "common/logging.h"
 #include "common/number.h"
@@ -97,6 +100,7 @@ ABSL_FLAG(int, freeze, 0, "keep the first K ops of init, and move only the later
 ABSL_FLAG(int, key_deadline, 0,
           "reject the structures where a key word doesn't propagate into the other words by the first K ops (0: none)");
 ABSL_FLAG(bool, rotations_only, false, "change only the rotation amounts");
+ABSL_FLAG(bool, chain, false, "the structures are chained (see chain.h)");
 
 namespace melty2::search {
 
@@ -127,7 +131,8 @@ private:
 // options (see the top of the file)
 struct Options {
     int nk = 16, n = 1 << 20, weak = 6, keyset = 0, objmode = 0, freeze = 0, deadline = 0;
-    bool subtract = false, reject_repeats = false, common = false, propagate = false, rotations_only = false;
+    bool subtract = false, reject_repeats = false, common = false, propagate = false, rotations_only = false,
+         chain = false;
     std::string ckpt, pidfile;  // (empty: none)
 };
 
@@ -188,6 +193,10 @@ public:
     // it by arx::valid.
     void mutate(arx::Arx& a) {
         const int freeze = o_.freeze;
+        if (o_.chain) {
+            chain::mutate(a, freeze, static_cast<int>(a.size()), rr_, o_.subtract);
+            return;
+        }
         if (o_.rotations_only) {
             // a random rotation after freeze gets a new amount (none if there is no such rotation)
             std::vector<int> rots;
@@ -322,6 +331,7 @@ int run(int argc, char** argv) {
     o.freeze = absl::GetFlag(FLAGS_freeze);
     o.deadline = absl::GetFlag(FLAGS_key_deadline);
     o.rotations_only = absl::GetFlag(FLAGS_rotations_only);
+    o.chain = absl::GetFlag(FLAGS_chain);
     const int L = number::parse<int>(arg[0]);
     const int iters = number::parse<int>(arg[2]);
     arx::Arx cur = arx::parse(arg[3] == "ORIG22" ? arx::kMelty2Orig22 : arg[3]);
@@ -338,6 +348,10 @@ int run(int argc, char** argv) {
         return 1;
     }
     cur.resize(L);
+    if (o.chain && !chain::chained(cur)) {
+        LOG(ERROR) << "init is not chained (see chain.py check)";
+        return 1;
+    }
     Search search(o, number::parse<uint64_t>(arg[1]) * UINT32_C(2654435761) + 1);
     XorShift64& rr = search.rng();
     if (!o.pidfile.empty()) pidfile::write(o.pidfile);
@@ -357,6 +371,7 @@ int run(int argc, char** argv) {
     if (o.freeze) args += " F=" + std::to_string(o.freeze);
     if (o.deadline) args += " D=" + std::to_string(o.deadline);
     if (o.rotations_only) args += " T=1";
+    if (o.chain) args += " H=1";
     double fc, fb, f0;
     arx::Arx best;
     int it0 = 0;
@@ -381,8 +396,8 @@ int run(int argc, char** argv) {
         arx::Arx cand = cur;
         const int nm = static_cast<int>(1 + rr() % 2);
         for (int q = 0; q < nm; ++q) search.mutate(cand);
-        const bool ok = arx::valid(cand) && !(o.reject_repeats && arx::repeated(cand)) &&
-                        !(o.propagate && !arx::keys_propagated(cand)) &&
+        const bool ok = arx::valid(cand) && !(o.chain && !chain::chained(cand)) &&
+                        !(o.reject_repeats && arx::repeated(cand)) && !(o.propagate && !arx::keys_propagated(cand)) &&
                         !(o.deadline && !arx::keys_propagated_by(cand, o.deadline));
         if (ok) {
             const int si = it % 4;

@@ -24,6 +24,11 @@ candidate once its z-score is above it: so a candidate failing badly costs only 
 verification stops likewise once the candidate is worse than the best by VERIFY. With --verify-margin D, only a
 candidate better than the best by more than D by PLAN is verified: when PLAN is a noisy screen (e.g. smaller samples),
 the near neighbours of the best pass it by chance, and each would cost a verification.
+
+With --resample N, the samples of PLAN move to fresh counters every N iterations: the offset of every stage plus
+e * 2^44 for the e-th set (from 1, so apart from the counters of VERIFY and of margin.py, which start below 2^44), the
+current and the best structures scored again on them. A long walk on fixed samples fits them, finding structures
+better by PLAN only (when PLAN is a screen of small samples); on a set of samples for N iterations only, it can't.
 Order the stages (and the keys of their lists) to fail early: the cheap and discriminating ones first.
 
 With --log-sum, the objective is instead the sum of log(1 + z) over the keys, step counts and counter orders of the
@@ -40,12 +45,16 @@ import dataclasses
 import math
 import os
 import random
+import shutil
 import subprocess
 import sys
+import tempfile
 
 import arx
 import chain
 from arx import Arx, Kind
+
+RESAMPLE_STRIDE = 1 << 44  # the counters between the sets of samples of --resample
 
 DEFAULT_STEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "testu01_stest")
 
@@ -112,6 +121,8 @@ def main():
                     help="verify only a candidate whose z-score is below Z (far failing ones need no verification)")
     ap.add_argument("--verify-margin", type=float, default=0, metavar="D",
                     help="verify only a candidate better than the best by more than D by PLAN (see above)")
+    ap.add_argument("--resample", type=int, default=0, metavar="N",
+                    help="move the samples of PLAN to fresh counters every N iterations (see above)")
     ap.add_argument("--log", dest="logz", action="store_true", help="anneal log(1 + z) instead of z (for structures failing grossly,\n"
                     "whose z-scores span orders of magnitude; the temperatures are then in that unit)")
     ap.add_argument("--log-sum", dest="logsum", action="store_true",
@@ -142,7 +153,22 @@ def main():
         return subprocess.Popen([a.stest, f"--plan={plan}", f"--deadline={a.deadline}"] + (["--log_sum"] if a.logsum else []),
                                 stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
 
-    procs = {"plan": scorer(a.plan)}
+    tmp = tempfile.mkdtemp(prefix="sa_stat_")
+
+    def plan_at(e):
+        # PLAN with the counters of its stages moved by e * RESAMPLE_STRIDE (e = 0: PLAN itself)
+        if e == 0:
+            return a.plan
+        path = os.path.join(tmp, f"plan_{e}")
+        with open(a.plan) as f, open(path, "w") as g:
+            for line in f:
+                w = line.split()
+                if w and not w[0].startswith("#"):
+                    line = " ".join(w[:4] + [str((int(w[4]) if len(w) > 4 else 0) + e * RESAMPLE_STRIDE)]) + "\n"
+                g.write(line)
+        return path
+
+    procs = {"plan": scorer(plan_at(1 if a.resample else 0))}
     if a.verify:
         procs["verify"] = scorer(a.verify)
     log = open(a.log, "a")
@@ -187,6 +213,16 @@ def main():
         print(f"start {tag(bz, bv)}", flush=True)
         for it in range(a.iters):
             temp = a.t0 * (a.t1 / a.t0) ** (it / max(1, a.iters - 1))
+            if a.resample and it and it % a.resample == 0:
+                e = 1 + it // a.resample
+                procs["plan"].stdin.close()
+                procs["plan"].wait()
+                procs["plan"] = scorer(plan_at(e))
+                for k in [k for k in cache if k[0] == "plan"]:
+                    del cache[k]
+                print(f"resample\t{e}", file=log, flush=True)
+                cz, bz = score("plan", cur, math.inf), score("plan", best, math.inf)
+                print(f"it {it} resample {e}: cur {cz:.2f} best {tag(bz, bv)}", flush=True)
             cand = None
             while cand is None:
                 if a.chain:
@@ -217,6 +253,7 @@ def main():
         for p in procs.values():
             p.stdin.close()
             p.wait()
+        shutil.rmtree(tmp, ignore_errors=True)
         if a.pidfile:
             os.remove(a.pidfile)
 
