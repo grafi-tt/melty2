@@ -6,8 +6,7 @@
 //      j) or j <- k (a fold of k into j), and it is a fold if and only if it is the last op using k (k appears in no
 //      later op); and the source of the first op is used again.
 // So the folds retire the words one by one into the output word, the last op being one of them.
-#ifndef MELTY2_SEARCH_CHAIN_H_
-#define MELTY2_SEARCH_CHAIN_H_
+#pragma once
 
 #include <array>
 #include <cstdint>
@@ -117,4 +116,3 @@ bool mutate(arx::Arx& a, int lo, int hi, Rng& rng, bool sub) {
 
 }  // namespace melty2::search::chain
 
-#endif  // MELTY2_SEARCH_CHAIN_H_
