@@ -16,11 +16,14 @@ the later ops are kept); with --sub, a new op type may also be S (a subtraction,
 the first N ops alternate R and A (or S with --sub), from an R: their moves keep their kind. With
 --max-sub K, a candidate has at most K S ops (S is for sparse keys; many make a structure obscure). A candidate
 must be arx::valid, propagate every key word by DEADLINE ops and repeat no op (as sa -R -P -D; checked
-by arx.py, as arx.h).
+by arx.py, as arx.h). With --chain, the structure and the candidates are chained (chain.py: R and A or S alternate,
+and every op continues the previous one by a link or a fold), and the moves are those of chain.py.
 
 The Metropolis test draws the threshold first and passes it to testu01_stest, which stops the tests of a
 candidate once its z-score is above it: so a candidate failing badly costs only its first failing tests. The
-verification stops likewise once the candidate is worse than the best by VERIFY.
+verification stops likewise once the candidate is worse than the best by VERIFY. With --verify-margin D, only a
+candidate better than the best by more than D by PLAN is verified: when PLAN is a noisy screen (e.g. smaller samples),
+the near neighbours of the best pass it by chance, and each would cost a verification.
 Order the stages (and the keys of their lists) to fail early: the cheap and discriminating ones first.
 
 With --log-sum, the objective is instead the sum of log(1 + z) over the keys, step counts and counter orders of the
@@ -41,6 +44,7 @@ import subprocess
 import sys
 
 import arx
+import chain
 from arx import Arx, Kind
 
 DEFAULT_STEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "testu01_stest")
@@ -101,10 +105,13 @@ def main():
     ap.add_argument("--sub", action="store_true", help="allow S (subtraction) ops in the moves")
     ap.add_argument("--max-sub", type=int, metavar="K", help="at most K S ops in a candidate (see above)")
     ap.add_argument("--alt", type=int, default=0, metavar="N", help="the first N ops alternate R and A/S (see above)")
+    ap.add_argument("--chain", action="store_true", help="the structures are chained, the moves those of chain.py")
     ap.add_argument("--deadline", type=int, default=12)
     ap.add_argument("--verify", help="the plan scored for a candidate better than the best by PLAN (see above)")
     ap.add_argument("--verify-below", type=float, default=math.inf, metavar="Z",
                     help="verify only a candidate whose z-score is below Z (far failing ones need no verification)")
+    ap.add_argument("--verify-margin", type=float, default=0, metavar="D",
+                    help="verify only a candidate better than the best by more than D by PLAN (see above)")
     ap.add_argument("--log", dest="logz", action="store_true", help="anneal log(1 + z) instead of z (for structures failing grossly,\n"
                     "whose z-scores span orders of magnitude; the temperatures are then in that unit)")
     ap.add_argument("--log-sum", dest="logsum", action="store_true",
@@ -122,6 +129,8 @@ def main():
     cur = arx.parse(a.structure)
     if not alternates(cur, a.alt):
         ap.error(f"the first {a.alt} ops of the structure do not alternate R and A/S")
+    if a.chain and (v := chain.violation(cur)):
+        ap.error(f"the structure is not chained: {v}")
     nsub = lambda ops: sum(o.kind is Kind.Sub for o in ops)
     if a.max_sub is not None and nsub(cur) > a.max_sub:
         ap.error(f"the structure has more than {a.max_sub} S ops")
@@ -180,7 +189,12 @@ def main():
             temp = a.t0 * (a.t1 / a.t0) ** (it / max(1, a.iters - 1))
             cand = None
             while cand is None:
-                c = mutate(cur, a.freeze, m0, rnd, kinds, a.alt)
+                if a.chain:
+                    c = chain.mutate(cur, a.freeze, m0, rnd, a.sub)
+                    if c and not chain.chained(c):
+                        c = None
+                else:
+                    c = mutate(cur, a.freeze, m0, rnd, kinds, a.alt)
                 if c and arx.valid(c) and arx.keys_propagated_by(c, a.deadline) and not arx.repeated(c) and \
                         alternates(c, a.alt) and (a.max_sub is None or nsub(c) <= a.max_sub):
                     cand = c
@@ -192,7 +206,8 @@ def main():
                     if not a.verify:
                         best, bz = cand, z
                         print(f"it {it} best {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
-                    elif zlim(z) < a.verify_below and (v := verified(cand, bv)) < bv:
+                    elif zlim(z) < a.verify_below and z < bz - a.verify_margin and \
+                            (v := verified(cand, bv)) < bv:
                         best, bz, bv = cand, z, v
                         print(f"it {it} best {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
             if it % 100 == 0:
