@@ -17,7 +17,8 @@
 //
 //   margin <TAB> last biased depth <TAB> name <TAB> structure <TAB> the maximum biases
 //
-// where the margin is L minus the last biased depth (L - 10 if none is biased, i.e. at least 10).
+// where the margin is L minus the last biased depth (L - 10 if none is biased, i.e. at least 10). With the list
+// "-", the structures are read from stdin, each answered as it comes (for a search filtering its candidates).
 #include <algorithm>
 #include <csignal>
 #include <format>
@@ -48,20 +49,25 @@ constexpr int kW = 10;
 
 int run(int argc, char** argv) {
     const std::vector<std::string_view> arg =
-        parse_flags(argc, argv, "rank [flags] list: the margin of every structure of the list");
+        parse_flags(argc, argv, "rank [flags] list: the margin of every structure of the list (- for stdin)");
     if (arg.size() != 1) usage();
     const int nk = absl::GetFlag(FLAGS_nkeys), n = absl::GetFlag(FLAGS_pairs), weak = absl::GetFlag(FLAGS_weak_words),
               keyset = absl::GetFlag(FLAGS_keyset);
     const uint64_t seed = absl::GetFlag(FLAGS_seed);
     if (const std::string pf = absl::GetFlag(FLAGS_pidfile); !pf.empty()) pidfile::write(pf);
     const std::string list(arg[0]);
-    std::ifstream f(list);
-    if (!f) throw std::runtime_error(list + ": cannot open");
+    std::ifstream file;
+    if (list != "-") {
+        file.open(list);
+        if (!file) throw std::runtime_error(list + ": cannot open");
+    }
+    std::istream& f = list == "-" ? std::cin : file;
 
     const std::vector<metric::Key> keys =
         keyset == 1 ? metric::sparse45_keys(nk, seed, weak) : metric::random_keys(nk, seed, weak);
     const double threshold = 5 * metric::noise(n);
-    std::cout << std::format("# keys={} pairs={} seed={} keyset={} threshold={:.2e}\n", nk, n, seed, keyset, threshold);
+    std::cout << std::format("# keys={} pairs={} seed={} keyset={} threshold={:.2e}", nk, n, seed, keyset, threshold)
+              << std::endl;
 
     std::string line;
     while (std::getline(f, line)) {

@@ -36,6 +36,11 @@ stages (testu01_stest --log_sum), a test failing completely (e.g. running out of
 for structures failing completely somewhere, whose largest z-score is infinite (and so ranks nothing); the
 temperatures and the limits are then in that unit, and the stopping of the tests at the threshold is kept.
 
+With --gate M, a candidate is first judged by the differential metric (rank, reading the candidates from stdin: the
+largest bias over 32 keys at 2^24 counter pairs, at the last 11 depths), and rejected without the tests unless its
+margin (the length minus the last biased depth) is at least M: the metric is a necessary condition, cheap (a few
+seconds), and the tests choose among the structures passing it. The structure must pass it too.
+
 Every scored structure is logged to LOG ("plan<TAB>z<TAB>stopped<TAB>structure", "verify<TAB>..."); the progress
 and the best structures are printed to stdout ("it N best Z<TAB>structure", "end Z<TAB>structure"; Z is the
 objective by VERIFY with --verify, followed by "(plan Z')").
@@ -57,6 +62,7 @@ from arx import Arx, Kind
 RESAMPLE_STRIDE = 1 << 44  # the counters between the sets of samples of --resample
 
 DEFAULT_STEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "testu01_stest")
+DEFAULT_RANK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "build", "rank_gpu")
 
 
 def alternates(a: Arx, n: int) -> bool:
@@ -127,7 +133,10 @@ def main():
                     "whose z-scores span orders of magnitude; the temperatures are then in that unit)")
     ap.add_argument("--log-sum", dest="logsum", action="store_true",
                     help="anneal the sum of log(1 + z) of testu01_stest --log_sum instead of the largest z (see above)")
+    ap.add_argument("--gate", type=int, metavar="M",
+                    help="reject the candidates whose margin by rank is below M (see above)")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
+    ap.add_argument("--rank", default=DEFAULT_RANK, help="rank of --gate (default build/rank_gpu)")
     ap.add_argument("--pidfile", help="write the process ID to this file (removed at the end)")
     ap.add_argument("structure", help="the initial structure")
     ap.add_argument("plan", help="the stages of the objective (see above)")
@@ -171,6 +180,11 @@ def main():
     procs = {"plan": scorer(plan_at(1 if a.resample else 0))}
     if a.verify:
         procs["verify"] = scorer(a.verify)
+    if a.gate is not None:
+        procs["gate"] = subprocess.Popen([a.rank, "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                         stderr=subprocess.DEVNULL, text=True, bufsize=1)
+        if not procs["gate"].stdout.readline().startswith("#"):
+            ap.error("rank did not start")
     log = open(a.log, "a")
     cache = {}  # (plan, structure) -> (z, stopped): a stopped z (or logsum, with --log-sum) is only a lower bound
 
@@ -188,6 +202,24 @@ def main():
             cache[kind, st] = z, stopped
             print(f"{kind}\t{z:.3f}\t{int(stopped)}\t{st}", file=log, flush=True)
         return z
+
+    margins = {}
+
+    def gated(ops):
+        # whether the margin of the structure by rank is at least GATE
+        if a.gate is None:
+            return True
+        st = arx.to_string(ops)
+        if st not in margins:
+            p = procs["gate"]
+            p.stdin.write(st + "\n")
+            p.stdin.flush()
+            line = p.stdout.readline()
+            if not line:
+                raise RuntimeError("the gate exited")
+            margins[st] = int(line.split("\t")[0])
+            print(f"gate\t{margins[st]}\t{st}", file=log, flush=True)
+        return margins[st] >= a.gate
 
     # the objective is z, log(1 + z) with --log, or the logsum with --log-sum; testu01_stest takes its limits in z
     obj = (lambda z: math.log1p(z)) if a.logz else (lambda z: z)
@@ -207,6 +239,8 @@ def main():
     # the kinds of the moves, in the order of arx.Kind (A, X, R, S), which rnd.choice takes
     kinds = [k for k in Kind if a.sub or k is not Kind.Sub]
     try:
+        if not gated(cur):
+            raise SystemExit(f"the structure fails the gate (margin {margins[arx.to_string(cur)]})")
         cz = score("plan", cur, math.inf)  # cz, bz: the objectives of the current and the best structures by PLAN
         bv = verified(cur, math.inf) if a.verify else None  # the best's by VERIFY
         best, bz = cur, cz
@@ -235,7 +269,7 @@ def main():
                         alternates(c, a.alt) and (a.max_sub is None or nsub(c) <= a.max_sub):
                     cand = c
             limit = cz - temp * math.log(1 - rnd.random())  # accepted if z <= limit (Metropolis, by PLAN)
-            z = score("plan", cand, limit)
+            z = score("plan", cand, limit) if gated(cand) else math.inf
             if z <= limit:
                 cur, cz = cand, z
                 if z < bz:
