@@ -34,6 +34,11 @@ variant already scored completely in LOG is not scored again, so a subs stopped 
 
 Every scored structure is logged to LOG ("plan<TAB>score<TAB>min_p<TAB>flagged<TAB>stopped<TAB>rotations<TAB>structure",
 the plan being "screen" or "score"); the progress is printed to stdout, and the result as "end SCORE<TAB>structure".
+With --resume, the scores in LOG (of an interrupted run with the same arguments and plans) are taken again instead of
+running the tests: score, random, descent and subs, whose choices follow the scores, replay to where the run stopped,
+and go on from there (a batch interrupted midway is scored again). On SIGTERM or SIGINT, the scorer is killed and the
+exit status is 3.
+
 A testu01_stest process scores a batch of structures; one stuck (e.g. in a wait of HIP) is killed after TIMEOUT
 seconds per structure and run again, and a batch failing is scored again one by one (a structure failing alone
 scores 1e9).
@@ -43,6 +48,7 @@ import dataclasses
 import itertools
 import os
 import random
+import signal
 import subprocess
 import sys
 import tempfile
@@ -86,11 +92,31 @@ def with_rotations(a: Arx, rots: list[int]) -> Arx:
 
 
 class Scorer:
-    def __init__(self, stest: str, plans: dict[str, str], log: str, timeout: float):
+    def __init__(self, stest: str, plans: dict[str, str], log: str, timeout: float, resume: bool = False):
         self.stest, self.plans, self.log, self.timeout = stest, plans, log, timeout
+        self.logged = {}  # (plan, structure) -> (score, stopped) of the log, with resume
+        if resume and os.path.exists(log):
+            with open(log) as f:
+                for line in f:
+                    w = line.rstrip("\n").split("\t")
+                    if len(w) == 7 and w[2] != "failed":
+                        self.logged[w[0], w[6]] = float(w[1]), w[4] == "1"
+            print(f"resume: {len(self.logged)} scores in the log", file=sys.stderr, flush=True)
+            with open(log, "rb+") as f:
+                if f.seek(0, os.SEEK_END) and (f.seek(-1, os.SEEK_END), f.read(1))[1] != b"\n":
+                    f.write(b"\n")  # the end of a line cut by the interruption
 
     def __call__(self, kind: str, cands: list[Arx], limit: float = float("inf")) -> list[float]:
         """the scores of the structures by the plan kind ("screen" or "score"), those above limit stopped there"""
+        known = {}  # index -> the score in the log: complete, or stopped above limit
+        for i, c in enumerate(cands):
+            z, stopped = self.logged.get((kind, arx.to_string(c)), (None, False))
+            if z is not None and (not stopped or z > limit):
+                known[i] = z
+        if known:
+            todo = [c for i, c in enumerate(cands) if i not in known]
+            rest = iter(self(kind, todo, limit) if todo else [])
+            return [known[i] if i in known else next(rest) for i in range(len(cands))]
         lim = "1e300" if limit == float("inf") else f"{limit}"
         inp = "".join(f"{arx.to_string(c)}\t{lim}\n" for c in cands)
         cmd = [self.stest, "--log_sum", f"--plan={self.plans[kind]}"]
@@ -183,7 +209,12 @@ def subs(a, score: Scorer, st: Arx, steps: int):
         show(score("score", [v], a.limit)[0], c, v)
 
 
+def interrupted(*_):
+    raise KeyboardInterrupt
+
+
 def main():
+    signal.signal(signal.SIGTERM, interrupted)  # as SIGINT: subprocess.run kills the scorer
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--plan", help="the plan of the score (default: see above)")
     ap.add_argument("--screen", help="the plan of the screen of descent (default: see above)")
@@ -202,6 +233,7 @@ def main():
     ap.add_argument("--toggle", action="store_true", help="subs: the S ops too (turned into A)")
     ap.add_argument("--timeout", type=float, default=600, help="the seconds per structure before a scorer is run again")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
+    ap.add_argument("--resume", action="store_true", help="take the scores of LOG again (see above)")
     ap.add_argument("--pidfile", help="write the process ID to this file (removed at the end)")
     ap.add_argument("cmd", choices=["score", "random", "descent", "subs"])
     ap.add_argument("args", nargs="+", help="score: STRUCTURE...; random: N STRUCTURE; descent, subs: STRUCTURE")
@@ -223,7 +255,7 @@ def main():
                      "screen": a.screen or default_plan(n_ops, 1 / 16, tmp)}
             if not a.plan and any(len(s) != n_ops for s in structs):
                 ap.error("the default plan takes structures of one length")
-            score = Scorer(a.stest, plans, a.log, a.timeout)
+            score = Scorer(a.stest, plans, a.log, a.timeout, a.resume)
             if a.cmd == "score":
                 for s in structs:
                     print(f"{score('score', [s])[0]:.3f}\t{arx.to_string(s)}", flush=True)
@@ -238,6 +270,9 @@ def main():
                 descent(a, score, structs[0])
             else:
                 subs(a, score, structs[0], plan_steps(plans["score"]))
+    except KeyboardInterrupt:
+        print("interrupted (go on with --resume)", file=sys.stderr, flush=True)
+        return 3
     finally:
         if a.pidfile and os.path.exists(a.pidfile):
             os.remove(a.pidfile)

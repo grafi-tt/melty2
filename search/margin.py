@@ -18,10 +18,16 @@ exact margin (or "> DOWN").
 The tests at every M are the stages of a testu01_stest --plan: TESTS at the scale SCALE, and LONG_TESTS
 (Permutation and Run, whose biases depend on the counter range) at LONG_SCALE (4 reproduces BigCrush). The groups
 are those of --groups (a file of lines "name target spec spec ...") or the defaults below.
+
+With --log FILE, the results of every step count are appended to FILE (a JSON line each, with the structure, the groups
+and the tests), and those already there are taken again instead of running the tests: a run interrupted (by SIGTERM or
+SIGINT, which kill the tests: exit status 3) goes on from its last finished step count when run again.
 """
 import argparse
 import collections
+import json
 import os
+import signal
 import subprocess
 import sys
 import tempfile
@@ -59,8 +65,12 @@ def norm(spec, seed=1):
     return km, streams or "-", int(sd) if sd else seed
 
 
-def run_step(a, st, m, groups, tmp):
-    """the results of the keys of the groups at m steps: {(group, spec, swap): (min_p, flagged)}"""
+def run_step(a, st, m, groups, tmp, logged):
+    """the results of the keys of the groups at m steps: {(spec, swap): (min_p, flagged)}, spec as norm()"""
+    what = json.dumps({"structure": st, "m": m, "groups": [[n, sp] for n, _, sp in groups], "tests": a.tests,
+                       "scale": a.scale, "long_tests": a.long_tests, "long_scale": a.long_scale, "offset": a.offset})
+    if what in logged:
+        return {((k, s, int(sd)), sw): (p, fl) for k, s, sd, sw, p, fl in logged[what]}
     lines = []
     for name, _, specs in groups:
         keys = os.path.join(tmp, f"{name}.lst")
@@ -85,7 +95,14 @@ def run_step(a, st, m, groups, tmp):
         k = (norm(f["key"]), int(f["swap"]))
         p, fl = res.get(k, (1.0, 0))
         res[k] = (min(p, float(f["min_p"])), fl + int(f["flagged"]))
+    if a.log:
+        with open(a.log, "a") as f:
+            print(json.dumps({"what": what, "res": [[*k, sw, p, fl] for (k, sw), (p, fl) in res.items()]}), file=f)
     return res
+
+
+def interrupted(*_):
+    raise KeyboardInterrupt
 
 
 def main():
@@ -101,8 +118,22 @@ def main():
     ap.add_argument("--long-scale", type=float, default=4, help="the scale of LONG_TESTS (0: none)")
     ap.add_argument("--offset", default="0", help="the first counter of the tests (testu01_stest --offset)")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
+    ap.add_argument("--log", help="the results of the step counts, for an interrupted run (see above)")
     ap.add_argument("structure")
     a = ap.parse_args()
+    signal.signal(signal.SIGTERM, interrupted)  # as SIGINT: subprocess.run kills the tests
+    logged = {}
+    if a.log and os.path.exists(a.log):
+        with open(a.log) as f:
+            for line in f:
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:
+                    continue  # a line cut by the interruption
+                logged[r["what"]] = r["res"]
+        with open(a.log, "rb+") as f:
+            if f.seek(0, os.SEEK_END) and (f.seek(-1, os.SEEK_END), f.read(1))[1] != b"\n":
+                f.write(b"\n")
     try:
         ops = arx.parse(a.structure)
     except ValueError as e:
@@ -127,7 +158,12 @@ def main():
             gs = [g for g in gs if g[0] in pending]
             if not gs or m < 1:
                 continue
-            res = run_step(a, st, m, gs, tmp)
+            try:
+                res = run_step(a, st, m, gs, tmp, logged)
+            except KeyboardInterrupt:
+                print(f"interrupted at M={m}" + (" (go on with the same --log)" if a.log else ""), file=sys.stderr,
+                      flush=True)
+                return 3
             for name, target, specs in gs:
                 keys = {norm(x) for x in specs}
                 mine = [(p, fl, f"{k[0]}@{k[1]}#{k[2]}", sw) for (k, sw), (p, fl) in res.items() if k in keys]

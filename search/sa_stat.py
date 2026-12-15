@@ -41,6 +41,10 @@ largest bias over 32 keys at 2^24 counter pairs, at the last 11 depths), and rej
 margin (the length minus the last biased depth) is at least M: the metric is a necessary condition, cheap (a few
 seconds), and the tests choose among the structures passing it. The structure must pass it too.
 
+With --resume, the scores of LOG (of an interrupted run with the same arguments) are taken again instead of running
+the tests: the walk, whose randomness comes from --seed, replays to where the run stopped (in a few seconds), and goes
+on from there. (A score near a Metropolis limit may differ by the rounding of the log, the walk then going another way.)
+
 Every scored structure is logged to LOG ("plan<TAB>z<TAB>stopped<TAB>structure", "verify<TAB>..."); the progress
 and the best structures are printed to stdout ("it N best Z<TAB>structure", "end Z<TAB>structure"; Z is the
 objective by VERIFY with --verify, followed by "(plan Z')").
@@ -51,6 +55,7 @@ import math
 import os
 import random
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -109,7 +114,16 @@ def plan_ms(plan):
     return ms
 
 
+class Interrupted(Exception):
+    pass
+
+
+def interrupted(*_):
+    raise Interrupted
+
+
 def main():
+    signal.signal(signal.SIGTERM, interrupted)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--iters", type=int, default=1500)
@@ -137,6 +151,8 @@ def main():
                     help="reject the candidates whose margin by rank is below M (see above)")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
     ap.add_argument("--rank", default=DEFAULT_RANK, help="rank of --gate (default build/rank_gpu)")
+    ap.add_argument("--resume", action="store_true",
+                    help="replay the scores of LOG, for an interrupted run (see above)")
     ap.add_argument("--pidfile", help="write the process ID to this file (removed at the end)")
     ap.add_argument("structure", help="the initial structure")
     ap.add_argument("plan", help="the stages of the objective (see above)")
@@ -185,11 +201,29 @@ def main():
                                          stderr=subprocess.DEVNULL, text=True, bufsize=1)
         if not procs["gate"].stdout.readline().startswith("#"):
             ap.error("rank did not start")
+    # the scores of LOG for --resume: (epoch of the samples of PLAN, plan, structure) -> (z, stopped), and the margins
+    logged, margins = {}, {}
+    if a.resume and os.path.exists(a.log):
+        e = 1 if a.resample else 0
+        for line in open(a.log):
+            w = line.rstrip("\n").split("\t")
+            if w[0] == "resample":
+                e = int(w[1])
+            elif w[0] == "gate" and len(w) == 3:
+                margins[w[2]] = int(w[1])
+            elif w[0] in ("plan", "verify") and len(w) == 4:
+                logged[e if w[0] == "plan" else 0, w[0], w[3]] = float(w[1]), w[2] == "1"
+        print(f"resume: {len(logged)} scores and {len(margins)} margins in the log", file=sys.stderr, flush=True)
     log = open(a.log, "a")
+    if log.tell() and open(a.log, "rb").read()[-1:] != b"\n":
+        print(file=log)  # the end of a line cut by the interruption
     cache = {}  # (plan, structure) -> (z, stopped): a stopped z (or logsum, with --log-sum) is only a lower bound
+    epoch = [1 if a.resample else 0]  # the samples of PLAN
 
     def run(kind, st, limit):
         z, stopped = cache.get((kind, st), (None, True))
+        if z is None and (k := (epoch[0] if kind == "plan" else 0, kind, st)) in logged:
+            z, stopped = cache[kind, st] = logged[k]
         if z is None or (stopped and z <= limit):
             p = procs[kind]
             p.stdin.write(f"{st}\t{limit}\n")
@@ -202,8 +236,6 @@ def main():
             cache[kind, st] = z, stopped
             print(f"{kind}\t{z:.3f}\t{int(stopped)}\t{st}", file=log, flush=True)
         return z
-
-    margins = {}
 
     def gated(ops):
         # whether the margin of the structure by rank is at least GATE
@@ -248,7 +280,7 @@ def main():
         for it in range(a.iters):
             temp = a.t0 * (a.t1 / a.t0) ** (it / max(1, a.iters - 1))
             if a.resample and it and it % a.resample == 0:
-                e = 1 + it // a.resample
+                e = epoch[0] = 1 + it // a.resample
                 procs["plan"].stdin.close()
                 procs["plan"].wait()
                 procs["plan"] = scorer(plan_at(e))
@@ -283,9 +315,17 @@ def main():
             if it % 100 == 0:
                 print(f"it {it} T={temp:.2f} cur {cz:.2f} best {tag(bz, bv)}", flush=True)
         print(f"end {tag(bz, bv)}\t{arx.to_string(best)}", flush=True)
+    except (KeyboardInterrupt, Interrupted):
+        print("interrupted (go on with --resume)", file=sys.stderr, flush=True)
+        for p in procs.values():
+            p.terminate()  # testu01_stest and rank stop at their next safe point
+        return 3
     finally:
         for p in procs.values():
-            p.stdin.close()
+            try:
+                p.stdin.close()
+            except BrokenPipeError:
+                pass
             p.wait()
         shutil.rmtree(tmp, ignore_errors=True)
         if a.pidfile:
