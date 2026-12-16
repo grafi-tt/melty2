@@ -39,7 +39,8 @@ temperatures and the limits are then in that unit, and the stopping of the tests
 With --gate M, a candidate is first judged by the differential metric (rank, reading the candidates from stdin: the
 largest bias over 32 keys at 2^24 counter pairs, at the last 11 depths), and rejected without the tests unless its
 margin (the length minus the last biased depth) is at least M: the metric is a necessary condition, cheap (a few
-seconds), and the tests choose among the structures passing it. The structure must pass it too.
+seconds), and the tests choose among the structures passing it. The structure must pass it too. A rank taking more than
+GATE_TIMEOUT seconds for a structure (stuck) is killed and run again.
 
 With --resume, the scores of LOG (of an interrupted run with the same arguments) are taken again instead of running
 the tests: the walk, whose randomness comes from --seed, replays to where the run stopped (in a few seconds), and goes
@@ -54,6 +55,7 @@ import dataclasses
 import math
 import os
 import random
+import select
 import shutil
 import signal
 import subprocess
@@ -150,6 +152,8 @@ def main():
     ap.add_argument("--gate", type=int, metavar="M",
                     help="reject the candidates whose margin by rank is below M (see above)")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
+    ap.add_argument("--gate-timeout", type=float, default=300,
+                    help="the seconds of rank per structure before it is killed and run again")
     ap.add_argument("--rank", default=DEFAULT_RANK, help="rank of --gate (default build/rank_gpu)")
     ap.add_argument("--resume", action="store_true",
                     help="replay the scores of LOG, for an interrupted run (see above)")
@@ -196,11 +200,16 @@ def main():
     procs = {"plan": scorer(plan_at(1 if a.resample else 0))}
     if a.verify:
         procs["verify"] = scorer(a.verify)
+
+    def start_rank():
+        p = subprocess.Popen([a.rank, "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                             text=True, bufsize=1)
+        if not p.stdout.readline().startswith("#"):
+            raise RuntimeError("rank did not start")
+        return p
+
     if a.gate is not None:
-        procs["gate"] = subprocess.Popen([a.rank, "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                         stderr=subprocess.DEVNULL, text=True, bufsize=1)
-        if not procs["gate"].stdout.readline().startswith("#"):
-            ap.error("rank did not start")
+        procs["gate"] = start_rank()
     # the scores of LOG for --resume: (epoch of the samples of PLAN, plan, structure) -> (z, stopped), and the margins
     logged, margins = {}, {}
     if a.resume and os.path.exists(a.log):
@@ -243,12 +252,24 @@ def main():
             return True
         st = arx.to_string(ops)
         if st not in margins:
-            p = procs["gate"]
-            p.stdin.write(st + "\n")
-            p.stdin.flush()
-            line = p.stdout.readline()
-            if not line:
-                raise RuntimeError("the gate exited")
+            for attempt in range(3):
+                p = procs["gate"]
+                p.stdin.write(st + "\n")
+                p.stdin.flush()
+                # a line per structure, so nothing is buffered before it; a rank stuck (e.g. in a wait of the GPU
+                # driver) is killed after GATE_TIMEOUT seconds and started again
+                if select.select([p.stdout], [], [], a.gate_timeout)[0]:
+                    line = p.stdout.readline()
+                    if line:
+                        break
+                    print(f"the gate exited ({p.wait()}), again", file=sys.stderr, flush=True)
+                else:
+                    print(f"the gate is stuck on {st}, again", file=sys.stderr, flush=True)
+                    p.kill()
+                    p.wait()
+                procs["gate"] = start_rank()
+            else:
+                raise RuntimeError("the gate failed 3 times")
             margins[st] = int(line.split("\t")[0])
             print(f"gate\t{margins[st]}\t{st}", file=log, flush=True)
         return margins[st] >= a.gate
