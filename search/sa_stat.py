@@ -36,6 +36,9 @@ stages (testu01_stest --log_sum), a test failing completely (e.g. running out of
 for structures failing completely somewhere, whose largest z-score is infinite (and so ranks nothing); the
 temperatures and the limits are then in that unit, and the stopping of the tests at the threshold is kept.
 
+With --touch LO:HI, every word is used (as the destination or the source of an op) by LO to HI ops of a candidate, so
+that the structure does not lean on a few words (the structure must be so too).
+
 With --gate M, a candidate is first judged by the differential metric (rank, reading the candidates from stdin: the
 largest bias over 32 keys at 2^24 counter pairs, at the last 11 depths), and rejected without the tests unless its
 margin (the length minus the last biased depth) is at least M: the metric is a necessary condition, cheap (a few
@@ -149,6 +152,7 @@ def main():
                     "whose z-scores span orders of magnitude; the temperatures are then in that unit)")
     ap.add_argument("--log-sum", dest="logsum", action="store_true",
                     help="anneal the sum of log(1 + z) of testu01_stest --log_sum instead of the largest z (see above)")
+    ap.add_argument("--touch", metavar="LO:HI", help="every word used by LO to HI ops (see above)")
     ap.add_argument("--gate", type=int, metavar="M",
                     help="reject the candidates whose margin by rank is below M (see above)")
     ap.add_argument("--stest", default=DEFAULT_STEST, help="testu01_stest (default build/testu01_stest)")
@@ -172,6 +176,18 @@ def main():
     if a.chain and (v := chain.violation(cur)):
         ap.error(f"the structure is not chained: {v}")
     nsub = lambda ops: sum(o.kind is Kind.Sub for o in ops)
+    tlo, thi = map(int, a.touch.split(":")) if a.touch else (0, 1 << 30)
+
+    def balanced(ops):
+        # every word used by tlo to thi ops
+        n = [0] * arx.NUM_WORDS
+        for o in ops:
+            n[o.d] += 1
+            n[o.s] += 1
+        return tlo <= min(n) and max(n) <= thi
+
+    if not balanced(cur):
+        ap.error(f"the structure does not use every word by {a.touch} ops")
     if a.max_sub is not None and nsub(cur) > a.max_sub:
         ap.error(f"the structure has more than {a.max_sub} S ops")
     if a.pidfile:
@@ -319,7 +335,7 @@ def main():
                 else:
                     c = mutate(cur, a.freeze, m0, rnd, kinds, a.alt)
                 if c and arx.valid(c) and arx.keys_propagated_by(c, a.deadline) and not arx.repeated(c) and \
-                        alternates(c, a.alt) and (a.max_sub is None or nsub(c) <= a.max_sub):
+                        alternates(c, a.alt) and (a.max_sub is None or nsub(c) <= a.max_sub) and balanced(c):
                     cand = c
             limit = cz - temp * math.log(1 - rnd.random())  # accepted if z <= limit (Metropolis, by PLAN)
             z = score("plan", cand, limit) if gated(cand) else math.inf
