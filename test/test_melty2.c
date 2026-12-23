@@ -61,14 +61,14 @@ int main(void) {
     melty2_init(&key, 0, 0, 0, 0);
     uint32_t result8[8];
     melty2_gen(&key, 0, 8, result8);
-    n_err += check_number32("ctr=0", result8[0], UINT32_C(0xd97ce047));
-    n_err += check_number32("ctr=1", result8[1], UINT32_C(0x7b4ad437));
-    n_err += check_number32("ctr=2", result8[2], UINT32_C(0x45c9b258));
-    n_err += check_number32("ctr=3", result8[3], UINT32_C(0x3d7bc10f));
-    n_err += check_number32("ctr=4", result8[4], UINT32_C(0x61829fb0));
-    n_err += check_number32("ctr=5", result8[5], UINT32_C(0xb518a90e));
-    n_err += check_number32("ctr=6", result8[6], UINT32_C(0x47479248));
-    n_err += check_number32("ctr=7", result8[7], UINT32_C(0x95b9bcd5));
+    n_err += check_number32("ctr=0", result8[0], UINT32_C(0xfa518880));
+    n_err += check_number32("ctr=1", result8[1], UINT32_C(0xde275870));
+    n_err += check_number32("ctr=2", result8[2], UINT32_C(0x1f483ad1));
+    n_err += check_number32("ctr=3", result8[3], UINT32_C(0x8de58f8c));
+    n_err += check_number32("ctr=4", result8[4], UINT32_C(0xef0210c1));
+    n_err += check_number32("ctr=5", result8[5], UINT32_C(0x1527d838));
+    n_err += check_number32("ctr=6", result8[6], UINT32_C(0x7361f1fa));
+    n_err += check_number32("ctr=7", result8[7], UINT32_C(0x7280cc66));
 
     for (size_t t = 0; t < sizeof(test_cases) / sizeof(TestCase); ++t) {
         n_err += test_init(&test_cases[t]);

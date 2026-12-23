@@ -92,7 +92,7 @@ target_include_directories(melty2_gpu INTERFACE
 install(TARGETS melty2 melty2_gpu EXPORT melty2-config)
 install(DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/../include/ DESTINATION include)
 install(EXPORT melty2-config DESTINATION lib/cmake/melty2)
-# find_package(melty2 0.1) takes any 0.1.x, whose outputs are the same, and not 0.2 or later
+# find_package(melty2 0.2) takes any 0.2.x, whose outputs are the same, and not 0.1 or 0.3 or later
 include(CMakePackageConfigHelpers)
 write_basic_package_version_file(${CMAKE_CURRENT_BINARY_DIR}/melty2-config-version.cmake
                                  COMPATIBILITY SameMinorVersion)

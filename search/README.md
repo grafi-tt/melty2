@@ -43,7 +43,7 @@ A structure is written as ops separated by `;`, after the counter injection `v0 
 * `R d s r`: `v[d] = rotl(v[d] ^ v[s], r)`
 * `S d s`: `v[d] -= v[s]` (used by the search only with `sa --subtract`)
 
-The kernel of melty2 0.1 is `arx::kMelty2` in [arx.h](arx.h), and `build/check` confirms that it computes the same outputs as `include/melty2_internal_kernel.h`. [candidates.txt](candidates.txt) lists the structures compared in the search.
+The kernel of melty2 0.2 is `arx::kMelty2` in [arx.h](arx.h) (that of melty2 0.1 `arx::kMelty2V01`), and `build/check` confirms that it computes the same outputs as `include/melty2_internal_kernel.h`. [candidates.txt](candidates.txt) lists the structures compared in the search.
 
 ## Tools
 
@@ -101,7 +101,7 @@ The C++ tools but `prof` and `check` stop at their next safe point on SIGINT or 
 
   The tools on the output stream of a structure, given by their common flags ([verify/dynrng_stream.h](verify/dynrng_stream.h)):
 
-  * `--structure=S`: the ops themselves, a name `kXxx` of [arx.h](arx.h) (e.g. `kMelty2`, the kernel of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
+  * `--structure=S`: the ops themselves, a name `kXxx` of [arx.h](arx.h) (e.g. `kMelty2`, the kernel of melty2 0.2, `kMelty2V01`, that of melty2 0.1, or `kMelty2Dev20`), or `@FILE`, the ops in `FILE` (separated by `;` or lines, `#` starting a comment); `kMelty2` by default.
   * `--m=M`: the first `M` ops of the structure (all of them by default).
   * `--seed=N`: the key of `melty2_init(N, 0, 0, 0)` (0 by default), modified by the environment variable `MELTY2_KEYMOD`.
   * `--swap`: the halves of the counter swapped (the upper 32bit incrementing first).

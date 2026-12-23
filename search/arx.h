@@ -228,9 +228,12 @@ inline std::string to_string(const Arx& a) {
     return s;
 }
 
-// the kernel of melty2 0.1 (19 steps, a7w of the search), the 20-step kernel of the development versions before it,
-// and the original 22-step kernel the 20-step one was derived from
+// the kernel of melty2 0.2 (19 steps, hyb7595 of the search), the 19-step kernel of melty2 0.1 (a7w), the 20-step
+// kernel of the development versions before 0.1, and the original 22-step kernel the 20-step one was derived from
 inline constexpr std::string_view kMelty2 =
+    "R2 3 6;S1 2;R0 1 19;A1 0;R3 1 22;S1 3;R5 1 11;A4 5;R4 1 19;S4 3;R5 4 25;S4 5;R0 4 16;S4 0;R2 4 11;S2 4;R5 2 31;A5 "
+    "0;R5 2 6";
+inline constexpr std::string_view kMelty2V01 =
     "R1 3 7;S2 1;R3 2 18;X1 3;R4 1 4;A3 4;R5 3 16;S0 5;R0 3 19;A1 0;R2 0 26;A0 2;R3 0 10;R0 3 29;R1 0 19;S0 1;R0 2 "
     "24;R0 3 23;A0 1";
 inline constexpr std::string_view kMelty2Dev20 =
@@ -243,6 +246,7 @@ inline constexpr std::string_view kMelty2Orig22 =
 // the structure of a name of the constants above (e.g. "kMelty2"); throws std::invalid_argument for another name
 inline std::string_view named(std::string_view name) {
     if (name == "kMelty2") return kMelty2;
+    if (name == "kMelty2V01") return kMelty2V01;
     if (name == "kMelty2Dev20") return kMelty2Dev20;
     if (name == "kMelty2Orig22") return kMelty2Orig22;
     throw std::invalid_argument(std::format("no structure {} in arx.h", name));
