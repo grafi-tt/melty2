@@ -1,36 +1,37 @@
+practrand: the first 19 ops of "R2 3 6;S1 2;R0 1 19;A1 0;R3 1 22;S1 3;R5 1 11;A4 5;R4 1 19;S4 3;R5 4 25;S4 5;R0 4 16;S4 0;R2 4 11;S2 4;R5 2 31;A5 0;R5 2 6", seed 1, MELTY2_KEYMOD 0=r2:18
 RNG_test using PractRand version 0.94
 RNG = RNG_stdin32, seed = unknown
 test set = core, folding = standard (32 bit)
 
 rng=RNG_stdin32, seed=unknown
-length= 512 megabytes (2^29 bytes), time= 2.4 seconds
+length= 512 megabytes (2^29 bytes), time= 2.1 seconds
   no anomalies in 178 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 1 gigabyte (2^30 bytes), time= 5.0 seconds
+length= 1 gigabyte (2^30 bytes), time= 4.3 seconds
   no anomalies in 192 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 2 gigabytes (2^31 bytes), time= 9.8 seconds
+length= 2 gigabytes (2^31 bytes), time= 8.6 seconds
   no anomalies in 204 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 4 gigabytes (2^32 bytes), time= 19.4 seconds
+length= 4 gigabytes (2^32 bytes), time= 16.9 seconds
   no anomalies in 216 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 8 gigabytes (2^33 bytes), time= 38.4 seconds
+length= 8 gigabytes (2^33 bytes), time= 34.0 seconds
   no anomalies in 229 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 16 gigabytes (2^34 bytes), time= 78.9 seconds
+length= 16 gigabytes (2^34 bytes), time= 67.6 seconds
   no anomalies in 240 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 32 gigabytes (2^35 bytes), time= 158 seconds
+length= 32 gigabytes (2^35 bytes), time= 132 seconds
   no anomalies in 251 test result(s)
 
 rng=RNG_stdin32, seed=unknown
-length= 64 gigabytes (2^36 bytes), time= 316 seconds
+length= 64 gigabytes (2^36 bytes), time= 267 seconds
   no anomalies in 263 test result(s)
 

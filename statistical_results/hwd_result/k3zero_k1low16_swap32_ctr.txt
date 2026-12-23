@@ -1,0 +1,889 @@
+hwd32: the first 19 ops of "R2 3 6;S1 2;R0 1 19;A1 0;R3 1 22;S1 3;R5 1 11;A4 5;R4 1 19;S4 3;R5 4 25;S4 5;R0 4 16;S4 0;R2 4 11;S2 4;R5 2 31;A5 0;R5 2 6", seed 1, MELTY2_KEYMOD 3=z,1=a0x0000ffff, the halves of the counter swapped
+Allocating memory via calloc()... OK.
+mix3 extreme = 1.68681 (sig = 00000200) weight 1 (16), p-value = 0.785
+mix3 extreme = 3.39097 (sig = 00001010) weight 2 (112), p-value = 0.0751
+mix3 extreme = 3.65384 (sig = 20001010) weight 3 (448), p-value = 0.109
+mix3 extreme = 3.40179 (sig = 00011102) weight 4 (1120), p-value = 0.528
+mix3 extreme = 3.55887 (sig = 11012010) weight >=5 (4864), p-value = 0.837
+bits per word = 32 (analyzing bits); min category p-value = 0.0751
+
+processed 1.25e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.323
+------
+
+mix3 extreme = 2.21296 (sig = 00000100) weight 1 (16), p-value = 0.354
+mix3 extreme = 2.76024 (sig = 12000000) weight 2 (112), p-value = 0.477
+mix3 extreme = 3.54442 (sig = 20001010) weight 3 (448), p-value = 0.162
+mix3 extreme = 3.22024 (sig = 12100010) weight 4 (1120), p-value = 0.762
+mix3 extreme = 3.77946 (sig = 20200122) weight >=5 (4864), p-value = 0.534
+bits per word = 32 (analyzing bits); min category p-value = 0.162
+
+processed 1.56e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.586
+------
+
+mix3 extreme = 2.61655 (sig = 00000100) weight 1 (16), p-value = 0.133
+mix3 extreme = 2.28784 (sig = 00012000) weight 2 (112), p-value = 0.919
+mix3 extreme = 3.68407 (sig = 10002020) weight 3 (448), p-value = 0.0977
+mix3 extreme = 2.98615 (sig = 01021020) weight 4 (1120), p-value = 0.958
+mix3 extreme = 3.88635 (sig = 20200122) weight >=5 (4864), p-value = 0.39
+bits per word = 32 (analyzing bits); min category p-value = 0.0977
+
+processed 1.88e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.402
+------
+
+mix3 extreme = 2.41797 (sig = 00000100) weight 1 (16), p-value = 0.223
+mix3 extreme = 2.73101 (sig = 00000110) weight 2 (112), p-value = 0.508
+mix3 extreme = 3.62783 (sig = 10002020) weight 3 (448), p-value = 0.12
+mix3 extreme = 3.38751 (sig = 10021200) weight 4 (1120), p-value = 0.546
+mix3 extreme = 3.72110 (sig = 20200122) weight >=5 (4864), p-value = 0.619
+bits per word = 32 (analyzing bits); min category p-value = 0.12
+
+processed 2.19e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.473
+------
+
+mix3 extreme = 2.18877 (sig = 00000020) weight 1 (16), p-value = 0.372
+mix3 extreme = 2.51847 (sig = 20100000) weight 2 (112), p-value = 0.735
+mix3 extreme = 3.62892 (sig = 01002010) weight 3 (448), p-value = 0.12
+mix3 extreme = 3.70985 (sig = 10021200) weight 4 (1120), p-value = 0.207
+mix3 extreme = 3.56888 (sig = 20200122) weight >=5 (4864), p-value = 0.825
+bits per word = 32 (analyzing bits); min category p-value = 0.12
+
+processed 2.5e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.471
+------
+
+mix3 extreme = 2.30242 (sig = 00000100) weight 1 (16), p-value = 0.292
+mix3 extreme = 2.64039 (sig = 02000020) weight 2 (112), p-value = 0.606
+mix3 extreme = 3.29358 (sig = 00022100) weight 3 (448), p-value = 0.358
+mix3 extreme = 3.39890 (sig = 10021200) weight 4 (1120), p-value = 0.531
+mix3 extreme = 3.65876 (sig = 10200222) weight >=5 (4864), p-value = 0.709
+bits per word = 32 (analyzing bits); min category p-value = 0.292
+
+processed 2.81e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.822
+------
+
+mix3 extreme = 2.17392 (sig = 00000020) weight 1 (16), p-value = 0.383
+mix3 extreme = 2.38344 (sig = 02000020) weight 2 (112), p-value = 0.856
+mix3 extreme = 3.09846 (sig = 20100001) weight 3 (448), p-value = 0.582
+mix3 extreme = 3.08068 (sig = 02001220) weight 4 (1120), p-value = 0.901
+mix3 extreme = 3.97316 (sig = 20200122) weight >=5 (4864), p-value = 0.292
+bits per word = 32 (analyzing bits); min category p-value = 0.292
+
+processed 3.13e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.822
+------
+
+mix3 extreme = 2.06122 (sig = 00000100) weight 1 (16), p-value = 0.473
+mix3 extreme = 2.97826 (sig = 01020000) weight 2 (112), p-value = 0.278
+mix3 extreme = 3.26758 (sig = 20100001) weight 3 (448), p-value = 0.385
+mix3 extreme = 2.94672 (sig = 00220011) weight 4 (1120), p-value = 0.973
+mix3 extreme = 4.19914 (sig = 20200122) weight >=5 (4864), p-value = 0.122
+bits per word = 32 (analyzing bits); min category p-value = 0.122
+
+processed 4.06e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.479
+------
+
+mix3 extreme = 1.61849 (sig = 00000020) weight 1 (16), p-value = 0.832
+mix3 extreme = 2.53441 (sig = 02001000) weight 2 (112), p-value = 0.719
+mix3 extreme = 2.72442 (sig = 01100001) weight 3 (448), p-value = 0.945
+mix3 extreme = 3.39591 (sig = 20011200) weight 4 (1120), p-value = 0.535
+mix3 extreme = 3.94756 (sig = 10210220) weight >=5 (4864), p-value = 0.319
+bits per word = 32 (analyzing bits); min category p-value = 0.319
+
+processed 5e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.853
+------
+
+mix3 extreme = 1.60462 (sig = 00010000) weight 1 (16), p-value = 0.841
+mix3 extreme = 2.53961 (sig = 02000002) weight 2 (112), p-value = 0.713
+mix3 extreme = 2.79699 (sig = 01100001) weight 3 (448), p-value = 0.901
+mix3 extreme = 3.60885 (sig = 20011200) weight 4 (1120), p-value = 0.291
+mix3 extreme = 3.75117 (sig = 10210220) weight >=5 (4864), p-value = 0.575
+bits per word = 32 (analyzing bits); min category p-value = 0.291
+
+processed 6.25e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.821
+------
+
+mix3 extreme = 1.57594 (sig = 00000001) weight 1 (16), p-value = 0.858
+mix3 extreme = 2.89270 (sig = 02001000) weight 2 (112), p-value = 0.349
+mix3 extreme = 3.41964 (sig = 01100001) weight 3 (448), p-value = 0.245
+mix3 extreme = 2.99324 (sig = 20010210) weight 4 (1120), p-value = 0.955
+mix3 extreme = 3.65217 (sig = 21222201) weight >=5 (4864), p-value = 0.718
+bits per word = 32 (analyzing bits); min category p-value = 0.245
+
+processed 7.19e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.755
+------
+
+mix3 extreme = 1.42388 (sig = 00000001) weight 1 (16), p-value = 0.932
+mix3 extreme = 3.27937 (sig = 11000000) weight 2 (112), p-value = 0.11
+mix3 extreme = 3.26384 (sig = 00001201) weight 3 (448), p-value = 0.389
+mix3 extreme = 3.25098 (sig = 12010001) weight 4 (1120), p-value = 0.724
+mix3 extreme = 4.05513 (sig = 11121000) weight >=5 (4864), p-value = 0.216
+bits per word = 32 (analyzing bits); min category p-value = 0.11
+
+processed 8.75e+08 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.442
+------
+
+mix3 extreme = 1.74787 (sig = 00002000) weight 1 (16), p-value = 0.739
+mix3 extreme = 3.01978 (sig = 11000000) weight 2 (112), p-value = 0.247
+mix3 extreme = 3.38979 (sig = 01100001) weight 3 (448), p-value = 0.269
+mix3 extreme = 3.31720 (sig = 12010001) weight 4 (1120), p-value = 0.639
+mix3 extreme = 3.92813 (sig = 00022211) weight >=5 (4864), p-value = 0.341
+bits per word = 32 (analyzing bits); min category p-value = 0.247
+
+processed 1e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.758
+------
+
+mix3 extreme = 1.83033 (sig = 00000001) weight 1 (16), p-value = 0.671
+mix3 extreme = 3.25435 (sig = 11000000) weight 2 (112), p-value = 0.12
+mix3 extreme = 2.66677 (sig = 12000200) weight 3 (448), p-value = 0.968
+mix3 extreme = 3.42963 (sig = 12200002) weight 4 (1120), p-value = 0.492
+mix3 extreme = 3.89077 (sig = 21022012) weight >=5 (4864), p-value = 0.385
+bits per word = 32 (analyzing bits); min category p-value = 0.12
+
+processed 1.25e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.471
+------
+
+mix3 extreme = 1.75876 (sig = 00000001) weight 1 (16), p-value = 0.73
+mix3 extreme = 2.62361 (sig = 00200200) weight 2 (112), p-value = 0.624
+mix3 extreme = 2.65621 (sig = 00001201) weight 3 (448), p-value = 0.971
+mix3 extreme = 3.73221 (sig = 02020110) weight 4 (1120), p-value = 0.192
+mix3 extreme = 3.62871 (sig = 21022012) weight >=5 (4864), p-value = 0.75
+bits per word = 32 (analyzing bits); min category p-value = 0.192
+
+processed 1.5e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.655
+------
+
+mix3 extreme = 1.51881 (sig = 00000001) weight 1 (16), p-value = 0.89
+mix3 extreme = 2.86997 (sig = 00200200) weight 2 (112), p-value = 0.369
+mix3 extreme = 3.17256 (sig = 00001201) weight 3 (448), p-value = 0.492
+mix3 extreme = 3.47928 (sig = 12200002) weight 4 (1120), p-value = 0.431
+mix3 extreme = 3.94008 (sig = 11210010) weight >=5 (4864), p-value = 0.327
+bits per word = 32 (analyzing bits); min category p-value = 0.327
+
+processed 1.75e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.862
+------
+
+mix3 extreme = 1.51078 (sig = 00002000) weight 1 (16), p-value = 0.894
+mix3 extreme = 2.66889 (sig = 00200200) weight 2 (112), p-value = 0.575
+mix3 extreme = 3.13399 (sig = 20200002) weight 3 (448), p-value = 0.538
+mix3 extreme = 3.61574 (sig = 12200002) weight 4 (1120), p-value = 0.285
+mix3 extreme = 4.10096 (sig = 11210010) weight >=5 (4864), p-value = 0.181
+bits per word = 32 (analyzing bits); min category p-value = 0.181
+
+processed 2e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.632
+------
+
+mix3 extreme = 1.58866 (sig = 00000001) weight 1 (16), p-value = 0.851
+mix3 extreme = 2.84160 (sig = 00200200) weight 2 (112), p-value = 0.396
+mix3 extreme = 3.30724 (sig = 00001201) weight 3 (448), p-value = 0.344
+mix3 extreme = 3.21754 (sig = 12200002) weight 4 (1120), p-value = 0.765
+mix3 extreme = 3.97371 (sig = 11210010) weight >=5 (4864), p-value = 0.291
+bits per word = 32 (analyzing bits); min category p-value = 0.291
+
+processed 2.5e+09 bytes in 0 seconds (inf GB/s, inf TB/h). Sat Dec 19 22:50:51 2026
+
+p = 0.821
+------
+
+mix3 extreme = 1.50653 (sig = 00000001) weight 1 (16), p-value = 0.896
+mix3 extreme = 2.38774 (sig = 00200200) weight 2 (112), p-value = 0.853
+mix3 extreme = 2.99772 (sig = 02000102) weight 3 (448), p-value = 0.705
+mix3 extreme = 3.48730 (sig = 02020110) weight 4 (1120), p-value = 0.421
+mix3 extreme = 4.35784 (sig = 12222220) weight >=5 (4864), p-value = 0.0619
+bits per word = 32 (analyzing bits); min category p-value = 0.0619
+
+processed 3e+09 bytes in 1 seconds (3.001 GB/s, 10.8 TB/h). Sat Dec 19 22:50:52 2026
+
+p = 0.273
+------
+
+mix3 extreme = 1.41982 (sig = 00000100) weight 1 (16), p-value = 0.933
+mix3 extreme = 3.01876 (sig = 01100000) weight 2 (112), p-value = 0.248
+mix3 extreme = 3.21035 (sig = 02000102) weight 3 (448), p-value = 0.448
+mix3 extreme = 2.83126 (sig = 20010101) weight 4 (1120), p-value = 0.995
+mix3 extreme = 4.11291 (sig = 21012020) weight >=5 (4864), p-value = 0.173
+bits per word = 32 (analyzing bits); min category p-value = 0.173
+
+processed 4e+09 bytes in 1 seconds (4.002 GB/s, 14.41 TB/h). Sat Dec 19 22:50:52 2026
+
+p = 0.613
+------
+
+mix3 extreme = 1.74372 (sig = 00000200) weight 1 (16), p-value = 0.742
+mix3 extreme = 2.66444 (sig = 00200200) weight 2 (112), p-value = 0.58
+mix3 extreme = 3.37233 (sig = 20200002) weight 3 (448), p-value = 0.284
+mix3 extreme = 3.33628 (sig = 01120020) weight 4 (1120), p-value = 0.614
+mix3 extreme = 4.19027 (sig = 00102211) weight >=5 (4864), p-value = 0.127
+bits per word = 32 (analyzing bits); min category p-value = 0.127
+
+processed 5e+09 bytes in 1 seconds (5.002 GB/s, 18.01 TB/h). Sat Dec 19 22:50:52 2026
+
+p = 0.492
+------
+
+mix3 extreme = 2.38065 (sig = 00200000) weight 1 (16), p-value = 0.243
+mix3 extreme = 2.61428 (sig = 01010000) weight 2 (112), p-value = 0.634
+mix3 extreme = 3.39456 (sig = 20200002) weight 3 (448), p-value = 0.265
+mix3 extreme = 3.40309 (sig = 00212002) weight 4 (1120), p-value = 0.526
+mix3 extreme = 3.86837 (sig = 10122001) weight >=5 (4864), p-value = 0.413
+bits per word = 32 (analyzing bits); min category p-value = 0.243
+
+processed 6e+09 bytes in 1 seconds (6.003 GB/s, 21.61 TB/h). Sat Dec 19 22:50:52 2026
+
+p = 0.752
+------
+
+mix3 extreme = 2.48648 (sig = 00200000) weight 1 (16), p-value = 0.188
+mix3 extreme = 2.94614 (sig = 00020010) weight 2 (112), p-value = 0.303
+mix3 extreme = 3.15800 (sig = 20000012) weight 3 (448), p-value = 0.509
+mix3 extreme = 3.57454 (sig = 00121001) weight 4 (1120), p-value = 0.325
+mix3 extreme = 3.78797 (sig = 00102211) weight >=5 (4864), p-value = 0.522
+bits per word = 32 (analyzing bits); min category p-value = 0.188
+
+processed 7e+09 bytes in 2 seconds (3.502 GB/s, 12.61 TB/h). Sat Dec 19 22:50:53 2026
+
+p = 0.646
+------
+
+mix3 extreme = 2.51701 (sig = 00200000) weight 1 (16), p-value = 0.173
+mix3 extreme = 3.52064 (sig = 10000020) weight 2 (112), p-value = 0.0471
+mix3 extreme = 3.14853 (sig = 01200100) weight 3 (448), p-value = 0.521
+mix3 extreme = 3.32884 (sig = 00212002) weight 4 (1120), p-value = 0.624
+mix3 extreme = 3.65963 (sig = 11210010) weight >=5 (4864), p-value = 0.707
+bits per word = 32 (analyzing bits); min category p-value = 0.0471
+
+processed 8.5e+09 bytes in 2 seconds (4.252 GB/s, 15.31 TB/h). Sat Dec 19 22:50:53 2026
+
+p = 0.214
+------
+
+mix3 extreme = 2.13981 (sig = 00200000) weight 1 (16), p-value = 0.409
+mix3 extreme = 3.30091 (sig = 10000020) weight 2 (112), p-value = 0.102
+mix3 extreme = 3.23811 (sig = 01200100) weight 3 (448), p-value = 0.417
+mix3 extreme = 3.18615 (sig = 21102000) weight 4 (1120), p-value = 0.801
+mix3 extreme = 3.64833 (sig = 20211221) weight >=5 (4864), p-value = 0.723
+bits per word = 32 (analyzing bits); min category p-value = 0.102
+
+processed 1e+10 bytes in 3 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:50:54 2026
+
+p = 0.417
+------
+
+mix3 extreme = 2.35329 (sig = 00200000) weight 1 (16), p-value = 0.26
+mix3 extreme = 3.10512 (sig = 10000020) weight 2 (112), p-value = 0.192
+mix3 extreme = 3.78428 (sig = 01200100) weight 3 (448), p-value = 0.0667
+mix3 extreme = 3.75100 (sig = 21102000) weight 4 (1120), p-value = 0.179
+mix3 extreme = 3.62281 (sig = 00021221) weight >=5 (4864), p-value = 0.758
+bits per word = 32 (analyzing bits); min category p-value = 0.0667
+
+processed 1.25e+10 bytes in 3 seconds (4.169 GB/s, 15.01 TB/h). Sat Dec 19 22:50:54 2026
+
+p = 0.292
+------
+
+mix3 extreme = 2.49551 (sig = 00200000) weight 1 (16), p-value = 0.183
+mix3 extreme = 3.09925 (sig = 01100000) weight 2 (112), p-value = 0.195
+mix3 extreme = 3.52771 (sig = 01200100) weight 3 (448), p-value = 0.171
+mix3 extreme = 3.42330 (sig = 10012010) weight 4 (1120), p-value = 0.5
+mix3 extreme = 3.72390 (sig = 22220122) weight >=5 (4864), p-value = 0.615
+bits per word = 32 (analyzing bits); min category p-value = 0.171
+
+processed 1.5e+10 bytes in 4 seconds (3.752 GB/s, 13.51 TB/h). Sat Dec 19 22:50:55 2026
+
+p = 0.609
+------
+
+mix3 extreme = 2.27365 (sig = 00200000) weight 1 (16), p-value = 0.311
+mix3 extreme = 3.34353 (sig = 01100000) weight 2 (112), p-value = 0.0885
+mix3 extreme = 3.51595 (sig = 01200100) weight 3 (448), p-value = 0.178
+mix3 extreme = 3.28146 (sig = 12021000) weight 4 (1120), p-value = 0.686
+mix3 extreme = 3.78365 (sig = 01220122) weight >=5 (4864), p-value = 0.528
+bits per word = 32 (analyzing bits); min category p-value = 0.0885
+
+processed 1.75e+10 bytes in 5 seconds (3.502 GB/s, 12.61 TB/h). Sat Dec 19 22:50:56 2026
+
+p = 0.371
+------
+
+mix3 extreme = 2.88613 (sig = 00200000) weight 1 (16), p-value = 0.0606
+mix3 extreme = 3.51888 (sig = 01100000) weight 2 (112), p-value = 0.0474
+mix3 extreme = 2.86289 (sig = 02220000) weight 3 (448), p-value = 0.848
+mix3 extreme = 3.22484 (sig = 02020012) weight 4 (1120), p-value = 0.756
+mix3 extreme = 3.81409 (sig = 21021100) weight >=5 (4864), p-value = 0.486
+bits per word = 32 (analyzing bits); min category p-value = 0.0474
+
+processed 2e+10 bytes in 6 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:50:57 2026
+
+p = 0.216
+------
+
+mix3 extreme = 2.35648 (sig = 00200000) weight 1 (16), p-value = 0.258
+mix3 extreme = 3.05969 (sig = 01100000) weight 2 (112), p-value = 0.22
+mix3 extreme = 2.99724 (sig = 10000120) weight 3 (448), p-value = 0.705
+mix3 extreme = 3.73920 (sig = 02020012) weight 4 (1120), p-value = 0.187
+mix3 extreme = 3.77133 (sig = 21022111) weight >=5 (4864), p-value = 0.546
+bits per word = 32 (analyzing bits); min category p-value = 0.187
+
+processed 2.5e+10 bytes in 7 seconds (3.573 GB/s, 12.86 TB/h). Sat Dec 19 22:50:58 2026
+
+p = 0.644
+------
+
+mix3 extreme = 2.93332 (sig = 00200000) weight 1 (16), p-value = 0.0523
+mix3 extreme = 3.03778 (sig = 01100000) weight 2 (112), p-value = 0.235
+mix3 extreme = 3.44765 (sig = 10000120) weight 3 (448), p-value = 0.224
+mix3 extreme = 3.30915 (sig = 11202000) weight 4 (1120), p-value = 0.65
+mix3 extreme = 3.84927 (sig = 21100110) weight >=5 (4864), p-value = 0.438
+bits per word = 32 (analyzing bits); min category p-value = 0.0523
+
+processed 3e+10 bytes in 9 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:51:00 2026
+
+p = 0.236
+------
+
+mix3 extreme = 2.02259 (sig = 00002000) weight 1 (16), p-value = 0.506
+mix3 extreme = 3.26088 (sig = 00020010) weight 2 (112), p-value = 0.117
+mix3 extreme = 2.59680 (sig = 10000120) weight 3 (448), p-value = 0.986
+mix3 extreme = 3.51259 (sig = 00121001) weight 4 (1120), p-value = 0.392
+mix3 extreme = 3.88340 (sig = 12101012) weight >=5 (4864), p-value = 0.394
+bits per word = 32 (analyzing bits); min category p-value = 0.117
+
+processed 4e+10 bytes in 12 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:51:03 2026
+
+p = 0.463
+------
+
+mix3 extreme = 2.72862 (sig = 20000000) weight 1 (16), p-value = 0.097
+mix3 extreme = 2.69487 (sig = 20020000) weight 2 (112), p-value = 0.547
+mix3 extreme = 2.75518 (sig = 01102000) weight 3 (448), p-value = 0.928
+mix3 extreme = 3.41878 (sig = 00121001) weight 4 (1120), p-value = 0.506
+mix3 extreme = 4.42707 (sig = 10110201) weight >=5 (4864), p-value = 0.0454
+bits per word = 32 (analyzing bits); min category p-value = 0.0454
+
+processed 5e+10 bytes in 15 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:51:06 2026
+
+p = 0.207
+------
+
+mix3 extreme = 2.31486 (sig = 00010000) weight 1 (16), p-value = 0.284
+mix3 extreme = 2.93312 (sig = 00001020) weight 2 (112), p-value = 0.314
+mix3 extreme = 3.36510 (sig = 01102000) weight 3 (448), p-value = 0.29
+mix3 extreme = 3.71264 (sig = 20101002) weight 4 (1120), p-value = 0.205
+mix3 extreme = 4.72385 (sig = 12101012) weight >=5 (4864), p-value = 0.0112
+bits per word = 32 (analyzing bits); min category p-value = 0.0112
+
+processed 6e+10 bytes in 18 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:51:09 2026
+
+p = 0.0547
+------
+
+mix3 extreme = 1.87820 (sig = 00200000) weight 1 (16), p-value = 0.631
+mix3 extreme = 3.29408 (sig = 00020010) weight 2 (112), p-value = 0.105
+mix3 extreme = 3.18661 (sig = 10000102) weight 3 (448), p-value = 0.476
+mix3 extreme = 4.22213 (sig = 20101002) weight 4 (1120), p-value = 0.0267
+mix3 extreme = 4.49944 (sig = 10110201) weight >=5 (4864), p-value = 0.0326
+bits per word = 32 (analyzing bits); min category p-value = 0.0267
+
+processed 7e+10 bytes in 21 seconds (3.335 GB/s, 12.01 TB/h). Sat Dec 19 22:51:12 2026
+
+p = 0.127
+------
+
+mix3 extreme = 1.79159 (sig = 00200000) weight 1 (16), p-value = 0.704
+mix3 extreme = 2.97534 (sig = 00001020) weight 2 (112), p-value = 0.28
+mix3 extreme = 3.57964 (sig = 10000102) weight 3 (448), p-value = 0.143
+mix3 extreme = 3.74687 (sig = 20101002) weight 4 (1120), p-value = 0.182
+mix3 extreme = 4.62777 (sig = 10110201) weight >=5 (4864), p-value = 0.0178
+bits per word = 32 (analyzing bits); min category p-value = 0.0178
+
+processed 8.5e+10 bytes in 26 seconds (3.269 GB/s, 11.77 TB/h). Sat Dec 19 22:51:17 2026
+
+p = 0.086
+------
+
+mix3 extreme = 2.48236 (sig = 00000002) weight 1 (16), p-value = 0.19
+mix3 extreme = 3.11443 (sig = 00001020) weight 2 (112), p-value = 0.187
+mix3 extreme = 3.25436 (sig = 01002100) weight 3 (448), p-value = 0.399
+mix3 extreme = 3.22293 (sig = 20101002) weight 4 (1120), p-value = 0.759
+mix3 extreme = 3.82541 (sig = 21110120) weight >=5 (4864), p-value = 0.47
+bits per word = 32 (analyzing bits); min category p-value = 0.187
+
+processed 1e+11 bytes in 30 seconds (3.334 GB/s, 12 TB/h). Sat Dec 19 22:51:21 2026
+
+p = 0.644
+------
+
+mix3 extreme = 2.07282 (sig = 00000002) weight 1 (16), p-value = 0.464
+mix3 extreme = 2.94556 (sig = 00001020) weight 2 (112), p-value = 0.303
+mix3 extreme = 3.36507 (sig = 01002100) weight 3 (448), p-value = 0.29
+mix3 extreme = 3.44632 (sig = 20101002) weight 4 (1120), p-value = 0.471
+mix3 extreme = 3.79799 (sig = 12210212) weight >=5 (4864), p-value = 0.508
+bits per word = 32 (analyzing bits); min category p-value = 0.29
+
+processed 1.25e+11 bytes in 38 seconds (3.29 GB/s, 11.84 TB/h). Sat Dec 19 22:51:29 2026
+
+p = 0.82
+------
+
+mix3 extreme = 1.81760 (sig = 00200000) weight 1 (16), p-value = 0.682
+mix3 extreme = 2.84088 (sig = 00001020) weight 2 (112), p-value = 0.397
+mix3 extreme = 3.43005 (sig = 01001100) weight 3 (448), p-value = 0.237
+mix3 extreme = 3.64949 (sig = 20101002) weight 4 (1120), p-value = 0.255
+mix3 extreme = 3.71001 (sig = 11122022) weight >=5 (4864), p-value = 0.635
+bits per word = 32 (analyzing bits); min category p-value = 0.237
+
+processed 1.5e+11 bytes in 46 seconds (3.261 GB/s, 11.74 TB/h). Sat Dec 19 22:51:37 2026
+
+p = 0.741
+------
+
+mix3 extreme = 1.95191 (sig = 00200000) weight 1 (16), p-value = 0.567
+mix3 extreme = 3.08380 (sig = 20020000) weight 2 (112), p-value = 0.205
+mix3 extreme = 2.97686 (sig = 01002100) weight 3 (448), p-value = 0.729
+mix3 extreme = 3.60048 (sig = 00111100) weight 4 (1120), p-value = 0.299
+mix3 extreme = 3.81570 (sig = 11122022) weight >=5 (4864), p-value = 0.483
+bits per word = 32 (analyzing bits); min category p-value = 0.205
+
+processed 1.75e+11 bytes in 53 seconds (3.302 GB/s, 11.89 TB/h). Sat Dec 19 22:51:44 2026
+
+p = 0.682
+------
+
+mix3 extreme = 1.97446 (sig = 00200000) weight 1 (16), p-value = 0.547
+mix3 extreme = 3.44597 (sig = 00001020) weight 2 (112), p-value = 0.0618
+mix3 extreme = 2.90906 (sig = 00001101) weight 3 (448), p-value = 0.803
+mix3 extreme = 3.62547 (sig = 00111100) weight 4 (1120), p-value = 0.276
+mix3 extreme = 3.86552 (sig = 12111120) weight >=5 (4864), p-value = 0.417
+bits per word = 32 (analyzing bits); min category p-value = 0.0618
+
+processed 2e+11 bytes in 61 seconds (3.279 GB/s, 11.8 TB/h). Sat Dec 19 22:51:52 2026
+
+p = 0.273
+------
+
+mix3 extreme = 1.50178 (sig = 10000000) weight 1 (16), p-value = 0.898
+mix3 extreme = 3.23125 (sig = 20020000) weight 2 (112), p-value = 0.129
+mix3 extreme = 3.32619 (sig = 10000120) weight 3 (448), p-value = 0.326
+mix3 extreme = 3.66678 (sig = 00102201) weight 4 (1120), p-value = 0.241
+mix3 extreme = 3.96066 (sig = 21220010) weight >=5 (4864), p-value = 0.305
+bits per word = 32 (analyzing bits); min category p-value = 0.129
+
+processed 2.5e+11 bytes in 76 seconds (3.29 GB/s, 11.84 TB/h). Sat Dec 19 22:52:07 2026
+
+p = 0.499
+------
+
+mix3 extreme = 2.04212 (sig = 00020000) weight 1 (16), p-value = 0.489
+mix3 extreme = 3.14075 (sig = 00001020) weight 2 (112), p-value = 0.172
+mix3 extreme = 3.14105 (sig = 01001100) weight 3 (448), p-value = 0.53
+mix3 extreme = 3.45835 (sig = 22002010) weight 4 (1120), p-value = 0.456
+mix3 extreme = 3.66807 (sig = 21220010) weight >=5 (4864), p-value = 0.695
+bits per word = 32 (analyzing bits); min category p-value = 0.172
+
+processed 3e+11 bytes in 92 seconds (3.261 GB/s, 11.74 TB/h). Sat Dec 19 22:52:23 2026
+
+p = 0.611
+------
+
+mix3 extreme = 1.91181 (sig = 00020000) weight 1 (16), p-value = 0.602
+mix3 extreme = 3.22107 (sig = 00001020) weight 2 (112), p-value = 0.133
+mix3 extreme = 3.30129 (sig = 01200100) weight 3 (448), p-value = 0.35
+mix3 extreme = 3.29062 (sig = 22002010) weight 4 (1120), p-value = 0.674
+mix3 extreme = 3.79635 (sig = 02222002) weight >=5 (4864), p-value = 0.51
+bits per word = 32 (analyzing bits); min category p-value = 0.133
+
+processed 4e+11 bytes in 122 seconds (3.279 GB/s, 11.8 TB/h). Sat Dec 19 22:52:53 2026
+
+p = 0.511
+------
+
+mix3 extreme = 1.61366 (sig = 00002000) weight 1 (16), p-value = 0.835
+mix3 extreme = 2.90372 (sig = 00001020) weight 2 (112), p-value = 0.339
+mix3 extreme = 3.62395 (sig = 01001100) weight 3 (448), p-value = 0.122
+mix3 extreme = 3.29517 (sig = 00102201) weight 4 (1120), p-value = 0.668
+mix3 extreme = 3.87781 (sig = 02222002) weight >=5 (4864), p-value = 0.401
+bits per word = 32 (analyzing bits); min category p-value = 0.122
+
+processed 5e+11 bytes in 153 seconds (3.268 GB/s, 11.76 TB/h). Sat Dec 19 22:53:24 2026
+
+p = 0.478
+------
+
+mix3 extreme = 1.71167 (sig = 20000000) weight 1 (16), p-value = 0.767
+mix3 extreme = 2.42138 (sig = 10010000) weight 2 (112), p-value = 0.825
+mix3 extreme = 3.39124 (sig = 01001100) weight 3 (448), p-value = 0.268
+mix3 extreme = 3.84903 (sig = 00012011) weight 4 (1120), p-value = 0.124
+mix3 extreme = 4.24798 (sig = 02222002) weight >=5 (4864), p-value = 0.0996
+bits per word = 32 (analyzing bits); min category p-value = 0.0996
+
+processed 6e+11 bytes in 184 seconds (3.261 GB/s, 11.74 TB/h). Sat Dec 19 22:53:55 2026
+
+p = 0.408
+------
+
+mix3 extreme = 2.01582 (sig = 00000200) weight 1 (16), p-value = 0.512
+mix3 extreme = 2.67938 (sig = 00001002) weight 2 (112), p-value = 0.564
+mix3 extreme = 3.58806 (sig = 01001100) weight 3 (448), p-value = 0.139
+mix3 extreme = 3.62031 (sig = 00012011) weight 4 (1120), p-value = 0.281
+mix3 extreme = 5.05935 (sig = 02222002) weight >=5 (4864), p-value = 0.00204
+bits per word = 32 (analyzing bits); min category p-value = 0.00204
+
+processed 7e+11 bytes in 214 seconds (3.271 GB/s, 11.78 TB/h). Sat Dec 19 22:54:25 2026
+
+p = 0.0102
+------
+
+mix3 extreme = 2.06103 (sig = 20000000) weight 1 (16), p-value = 0.473
+mix3 extreme = 2.98056 (sig = 10000010) weight 2 (112), p-value = 0.276
+mix3 extreme = 3.80669 (sig = 01001100) weight 3 (448), p-value = 0.0612
+mix3 extreme = 4.16818 (sig = 00012011) weight 4 (1120), p-value = 0.0338
+mix3 extreme = 4.70728 (sig = 02222002) weight >=5 (4864), p-value = 0.0121
+bits per word = 32 (analyzing bits); min category p-value = 0.0121
+
+processed 8.5e+11 bytes in 260 seconds (3.269 GB/s, 11.77 TB/h). Sat Dec 19 22:55:11 2026
+
+p = 0.0592
+------
+
+mix3 extreme = 1.87551 (sig = 20000000) weight 1 (16), p-value = 0.633
+mix3 extreme = 2.68821 (sig = 01000010) weight 2 (112), p-value = 0.554
+mix3 extreme = 3.34579 (sig = 20010100) weight 3 (448), p-value = 0.308
+mix3 extreme = 4.14382 (sig = 00012011) weight 4 (1120), p-value = 0.0375
+mix3 extreme = 4.56595 (sig = 02222002) weight >=5 (4864), p-value = 0.0239
+bits per word = 32 (analyzing bits); min category p-value = 0.0239
+
+processed 1e+12 bytes in 307 seconds (3.257 GB/s, 11.73 TB/h). Sat Dec 19 22:55:58 2026
+
+p = 0.114
+------
+
+mix3 extreme = 1.93246 (sig = 00002000) weight 1 (16), p-value = 0.584
+mix3 extreme = 2.79619 (sig = 10000100) weight 2 (112), p-value = 0.44
+mix3 extreme = 3.09617 (sig = 00011010) weight 3 (448), p-value = 0.585
+mix3 extreme = 3.66715 (sig = 00012011) weight 4 (1120), p-value = 0.24
+mix3 extreme = 3.84417 (sig = 02222002) weight >=5 (4864), p-value = 0.445
+bits per word = 32 (analyzing bits); min category p-value = 0.24
+
+processed 1.25e+12 bytes in 383 seconds (3.264 GB/s, 11.75 TB/h). Sat Dec 19 22:57:14 2026
+
+p = 0.747
+------
+
+mix3 extreme = 1.94867 (sig = 00002000) weight 1 (16), p-value = 0.57
+mix3 extreme = 3.20251 (sig = 10000100) weight 2 (112), p-value = 0.142
+mix3 extreme = 3.44239 (sig = 01001100) weight 3 (448), p-value = 0.228
+mix3 extreme = 3.38914 (sig = 02012002) weight 4 (1120), p-value = 0.544
+mix3 extreme = 3.58383 (sig = 02222002) weight >=5 (4864), p-value = 0.807
+bits per word = 32 (analyzing bits); min category p-value = 0.142
+
+processed 1.5e+12 bytes in 460 seconds (3.261 GB/s, 11.74 TB/h). Sat Dec 19 22:58:31 2026
+
+p = 0.534
+------
+
+mix3 extreme = 2.08225 (sig = 00002000) weight 1 (16), p-value = 0.456
+mix3 extreme = 2.79301 (sig = 00200001) weight 2 (112), p-value = 0.444
+mix3 extreme = 3.01695 (sig = 10100020) weight 3 (448), p-value = 0.682
+mix3 extreme = 3.31867 (sig = 02012002) weight 4 (1120), p-value = 0.637
+mix3 extreme = 3.75929 (sig = 02222002) weight >=5 (4864), p-value = 0.563
+bits per word = 32 (analyzing bits); min category p-value = 0.444
+
+processed 1.75e+12 bytes in 537 seconds (3.259 GB/s, 11.73 TB/h). Sat Dec 19 22:59:48 2026
+
+p = 0.947
+------
+
+mix3 extreme = 1.94509 (sig = 00002000) weight 1 (16), p-value = 0.573
+mix3 extreme = 2.83694 (sig = 00200001) weight 2 (112), p-value = 0.4
+mix3 extreme = 3.36153 (sig = 10100020) weight 3 (448), p-value = 0.293
+mix3 extreme = 3.44745 (sig = 02012002) weight 4 (1120), p-value = 0.47
+mix3 extreme = 3.66036 (sig = 11200222) weight >=5 (4864), p-value = 0.706
+bits per word = 32 (analyzing bits); min category p-value = 0.293
+
+processed 2e+12 bytes in 613 seconds (3.263 GB/s, 11.75 TB/h). Sat Dec 19 23:01:04 2026
+
+p = 0.824
+------
+
+mix3 extreme = 1.69646 (sig = 10000000) weight 1 (16), p-value = 0.778
+mix3 extreme = 2.90592 (sig = 00200001) weight 2 (112), p-value = 0.337
+mix3 extreme = 3.59848 (sig = 01000021) weight 3 (448), p-value = 0.134
+mix3 extreme = 3.01167 (sig = 00022220) weight 4 (1120), p-value = 0.946
+mix3 extreme = 3.59692 (sig = 02222002) weight >=5 (4864), p-value = 0.791
+bits per word = 32 (analyzing bits); min category p-value = 0.134
+
+processed 2.5e+12 bytes in 765 seconds (3.268 GB/s, 11.76 TB/h). Sat Dec 19 23:03:36 2026
+
+p = 0.512
+------
+
+mix3 extreme = 1.58327 (sig = 10000000) weight 1 (16), p-value = 0.854
+mix3 extreme = 2.56047 (sig = 00200001) weight 2 (112), p-value = 0.692
+mix3 extreme = 3.86598 (sig = 01000021) weight 3 (448), p-value = 0.0484
+mix3 extreme = 3.27599 (sig = 00210120) weight 4 (1120), p-value = 0.693
+mix3 extreme = 3.43307 (sig = 10122210) weight >=5 (4864), p-value = 0.945
+bits per word = 32 (analyzing bits); min category p-value = 0.0484
+
+processed 3e+12 bytes in 917 seconds (3.272 GB/s, 11.78 TB/h). Sat Dec 19 23:06:08 2026
+
+p = 0.22
+------
+
+mix3 extreme = 2.18111 (sig = 10000000) weight 1 (16), p-value = 0.377
+mix3 extreme = 2.81489 (sig = 00201000) weight 2 (112), p-value = 0.422
+mix3 extreme = 2.97115 (sig = 12000001) weight 3 (448), p-value = 0.736
+mix3 extreme = 3.28196 (sig = 00200212) weight 4 (1120), p-value = 0.685
+mix3 extreme = 3.92605 (sig = 20022121) weight >=5 (4864), p-value = 0.343
+bits per word = 32 (analyzing bits); min category p-value = 0.343
+
+processed 4e+12 bytes in 1.22e+03 seconds (3.287 GB/s, 11.83 TB/h). Sat Dec 19 23:11:08 2026
+
+p = 0.878
+------
+
+mix3 extreme = 1.89058 (sig = 10000000) weight 1 (16), p-value = 0.62
+mix3 extreme = 2.48841 (sig = 00201000) weight 2 (112), p-value = 0.765
+mix3 extreme = 3.15370 (sig = 01000021) weight 3 (448), p-value = 0.515
+mix3 extreme = 3.68559 (sig = 00021012) weight 4 (1120), p-value = 0.226
+mix3 extreme = 4.12605 (sig = 11200202) weight >=5 (4864), p-value = 0.164
+bits per word = 32 (analyzing bits); min category p-value = 0.164
+
+processed 5e+12 bytes in 1.52e+03 seconds (3.298 GB/s, 11.87 TB/h). Sat Dec 19 23:16:07 2026
+
+p = 0.592
+------
+
+mix3 extreme = 1.48171 (sig = 00000200) weight 1 (16), p-value = 0.908
+mix3 extreme = 2.40378 (sig = 00120000) weight 2 (112), p-value = 0.84
+mix3 extreme = 3.19835 (sig = 01000021) weight 3 (448), p-value = 0.462
+mix3 extreme = 3.43091 (sig = 00200212) weight 4 (1120), p-value = 0.49
+mix3 extreme = 4.25900 (sig = 11200202) weight >=5 (4864), p-value = 0.0951
+bits per word = 32 (analyzing bits); min category p-value = 0.0951
+
+processed 6e+12 bytes in 1.81e+03 seconds (3.308 GB/s, 11.91 TB/h). Sat Dec 19 23:21:05 2026
+
+p = 0.393
+------
+
+mix3 extreme = 1.45034 (sig = 10000000) weight 1 (16), p-value = 0.921
+mix3 extreme = 3.05743 (sig = 00201000) weight 2 (112), p-value = 0.221
+mix3 extreme = 3.21635 (sig = 20200200) weight 3 (448), p-value = 0.441
+mix3 extreme = 3.39376 (sig = 00220011) weight 4 (1120), p-value = 0.538
+mix3 extreme = 3.96259 (sig = 11200202) weight >=5 (4864), p-value = 0.303
+bits per word = 32 (analyzing bits); min category p-value = 0.221
+
+processed 7e+12 bytes in 2.11e+03 seconds (3.313 GB/s, 11.93 TB/h). Sat Dec 19 23:26:04 2026
+
+p = 0.714
+------
+
+mix3 extreme = 1.60881 (sig = 10000000) weight 1 (16), p-value = 0.838
+mix3 extreme = 2.59698 (sig = 01000010) weight 2 (112), p-value = 0.653
+mix3 extreme = 3.33901 (sig = 20200200) weight 3 (448), p-value = 0.314
+mix3 extreme = 3.54789 (sig = 01012001) weight 4 (1120), p-value = 0.353
+mix3 extreme = 3.50707 (sig = 01212101) weight >=5 (4864), p-value = 0.89
+bits per word = 32 (analyzing bits); min category p-value = 0.314
+
+processed 8.5e+12 bytes in 2.56e+03 seconds (3.319 GB/s, 11.95 TB/h). Sat Dec 19 23:33:32 2026
+
+p = 0.848
+------
+
+mix3 extreme = 1.49124 (sig = 10000000) weight 1 (16), p-value = 0.903
+mix3 extreme = 2.42435 (sig = 01000010) weight 2 (112), p-value = 0.823
+mix3 extreme = 3.03672 (sig = 01000021) weight 3 (448), p-value = 0.658
+mix3 extreme = 3.05621 (sig = 00120210) weight 4 (1120), p-value = 0.919
+mix3 extreme = 3.82754 (sig = 22101200) weight >=5 (4864), p-value = 0.467
+bits per word = 32 (analyzing bits); min category p-value = 0.467
+
+processed 1e+13 bytes in 3.01e+03 seconds (3.322 GB/s, 11.96 TB/h). Sat Dec 19 23:41:01 2026
+
+p = 0.957
+------
+
+mix3 extreme = 1.13970 (sig = 00200000) weight 1 (16), p-value = 0.991
+mix3 extreme = 2.98659 (sig = 00020020) weight 2 (112), p-value = 0.271
+mix3 extreme = 3.28013 (sig = 01000021) weight 3 (448), p-value = 0.372
+mix3 extreme = 3.29986 (sig = 00220011) weight 4 (1120), p-value = 0.662
+mix3 extreme = 3.49596 (sig = 22210012) weight >=5 (4864), p-value = 0.9
+bits per word = 32 (analyzing bits); min category p-value = 0.271
+
+processed 1.25e+13 bytes in 3.76e+03 seconds (3.329 GB/s, 11.98 TB/h). Sat Dec 19 23:53:26 2026
+
+p = 0.794
+------
+
+mix3 extreme = 1.52487 (sig = 00000020) weight 1 (16), p-value = 0.887
+mix3 extreme = 3.08568 (sig = 00020020) weight 2 (112), p-value = 0.204
+mix3 extreme = 3.13146 (sig = 01000021) weight 3 (448), p-value = 0.542
+mix3 extreme = 3.21301 (sig = 00220011) weight 4 (1120), p-value = 0.771
+mix3 extreme = 4.09640 (sig = 21101001) weight >=5 (4864), p-value = 0.185
+bits per word = 32 (analyzing bits); min category p-value = 0.185
+
+processed 1.5e+13 bytes in 4.5e+03 seconds (3.334 GB/s, 12 TB/h). Sun Dec 20 00:05:50 2026
+
+p = 0.64
+------
+
+mix3 extreme = 1.68390 (sig = 20000000) weight 1 (16), p-value = 0.787
+mix3 extreme = 2.48744 (sig = 00020020) weight 2 (112), p-value = 0.766
+mix3 extreme = 3.28219 (sig = 20020020) weight 3 (448), p-value = 0.37
+mix3 extreme = 3.51961 (sig = 00120210) weight 4 (1120), p-value = 0.384
+mix3 extreme = 3.87103 (sig = 21101001) weight >=5 (4864), p-value = 0.41
+bits per word = 32 (analyzing bits); min category p-value = 0.37
+
+processed 1.75e+13 bytes in 5.25e+03 seconds (3.336 GB/s, 12.01 TB/h). Sun Dec 20 00:18:17 2026
+
+p = 0.901
+------
+
+mix3 extreme = 1.60995 (sig = 10000000) weight 1 (16), p-value = 0.838
+mix3 extreme = 2.31731 (sig = 01000010) weight 2 (112), p-value = 0.902
+mix3 extreme = 3.11774 (sig = 00110020) weight 3 (448), p-value = 0.558
+mix3 extreme = 3.16951 (sig = 00120210) weight 4 (1120), p-value = 0.819
+mix3 extreme = 3.74370 (sig = 22210012) weight >=5 (4864), p-value = 0.586
+bits per word = 32 (analyzing bits); min category p-value = 0.558
+
+processed 2e+13 bytes in 5.99e+03 seconds (3.338 GB/s, 12.02 TB/h). Sun Dec 20 00:30:43 2026
+
+p = 0.983
+------
+
+mix3 extreme = 1.92790 (sig = 00100000) weight 1 (16), p-value = 0.588
+mix3 extreme = 2.57809 (sig = 00000220) weight 2 (112), p-value = 0.673
+mix3 extreme = 2.89619 (sig = 01200100) weight 3 (448), p-value = 0.816
+mix3 extreme = 3.34010 (sig = 00101120) weight 4 (1120), p-value = 0.609
+mix3 extreme = 3.53244 (sig = 22210012) weight >=5 (4864), p-value = 0.865
+bits per word = 32 (analyzing bits); min category p-value = 0.588
+
+processed 2.5e+13 bytes in 7.48e+03 seconds (3.34 GB/s, 12.03 TB/h). Sun Dec 20 00:55:35 2026
+
+p = 0.988
+------
+
+mix3 extreme = 1.55591 (sig = 00001000) weight 1 (16), p-value = 0.87
+mix3 extreme = 2.31094 (sig = 00000220) weight 2 (112), p-value = 0.905
+mix3 extreme = 2.99611 (sig = 01200100) weight 3 (448), p-value = 0.707
+mix3 extreme = 3.18150 (sig = 00101120) weight 4 (1120), p-value = 0.806
+mix3 extreme = 3.62293 (sig = 10101011) weight >=5 (4864), p-value = 0.758
+bits per word = 32 (analyzing bits); min category p-value = 0.707
+
+processed 3e+13 bytes in 8.97e+03 seconds (3.344 GB/s, 12.04 TB/h). Sun Dec 20 01:20:22 2026
+
+p = 0.998
+------
+
+mix3 extreme = 1.64983 (sig = 10000000) weight 1 (16), p-value = 0.811
+mix3 extreme = 2.92844 (sig = 00001020) weight 2 (112), p-value = 0.318
+mix3 extreme = 2.97420 (sig = 01200100) weight 3 (448), p-value = 0.732
+mix3 extreme = 3.24871 (sig = 00220011) weight 4 (1120), p-value = 0.727
+mix3 extreme = 3.70439 (sig = 10101011) weight >=5 (4864), p-value = 0.643
+bits per word = 32 (analyzing bits); min category p-value = 0.318
+
+processed 4e+13 bytes in 1.19e+04 seconds (3.35 GB/s, 12.06 TB/h). Sun Dec 20 02:09:53 2026
+
+p = 0.852
+------
+
+mix3 extreme = 1.96441 (sig = 00100000) weight 1 (16), p-value = 0.556
+mix3 extreme = 2.98873 (sig = 00100001) weight 2 (112), p-value = 0.27
+mix3 extreme = 2.95262 (sig = 20001200) weight 3 (448), p-value = 0.757
+mix3 extreme = 3.14160 (sig = 11010200) weight 4 (1120), p-value = 0.848
+mix3 extreme = 4.08311 (sig = 02121120) weight >=5 (4864), p-value = 0.194
+bits per word = 32 (analyzing bits); min category p-value = 0.194
+
+processed 5e+13 bytes in 1.49e+04 seconds (3.353 GB/s, 12.07 TB/h). Sun Dec 20 02:59:22 2026
+
+p = 0.661
+------
+
+mix3 extreme = 1.95004 (sig = 00100000) weight 1 (16), p-value = 0.568
+mix3 extreme = 2.68760 (sig = 20002000) weight 2 (112), p-value = 0.555
+mix3 extreme = 3.37319 (sig = 01200100) weight 3 (448), p-value = 0.283
+mix3 extreme = 3.59080 (sig = 02001120) weight 4 (1120), p-value = 0.309
+mix3 extreme = 3.77181 (sig = 10101011) weight >=5 (4864), p-value = 0.545
+bits per word = 32 (analyzing bits); min category p-value = 0.283
+
+processed 6e+13 bytes in 1.79e+04 seconds (3.356 GB/s, 12.08 TB/h). Sun Dec 20 03:48:50 2026
+
+p = 0.811
+------
+
+mix3 extreme = 1.58328 (sig = 00100000) weight 1 (16), p-value = 0.854
+mix3 extreme = 2.54257 (sig = 00001020) weight 2 (112), p-value = 0.71
+mix3 extreme = 3.03125 (sig = 01200002) weight 3 (448), p-value = 0.665
+mix3 extreme = 3.39428 (sig = 01200012) weight 4 (1120), p-value = 0.537
+mix3 extreme = 3.85362 (sig = 01220220) weight >=5 (4864), p-value = 0.432
+bits per word = 32 (analyzing bits); min category p-value = 0.432
+
+processed 7e+13 bytes in 2.08e+04 seconds (3.358 GB/s, 12.09 TB/h). Sun Dec 20 04:38:19 2026
+
+p = 0.941
+------
+
+mix3 extreme = 2.09552 (sig = 00020000) weight 1 (16), p-value = 0.445
+mix3 extreme = 2.81424 (sig = 10000200) weight 2 (112), p-value = 0.422
+mix3 extreme = 2.95394 (sig = 10020200) weight 3 (448), p-value = 0.755
+mix3 extreme = 3.01552 (sig = 02001120) weight 4 (1120), p-value = 0.944
+mix3 extreme = 3.49773 (sig = 10220102) weight >=5 (4864), p-value = 0.898
+bits per word = 32 (analyzing bits); min category p-value = 0.422
+
+processed 8.5e+13 bytes in 2.53e+04 seconds (3.36 GB/s, 12.09 TB/h). Sun Dec 20 05:52:32 2026
+
+p = 0.936
+------
+
+mix3 extreme = 2.06675 (sig = 00020000) weight 1 (16), p-value = 0.469
+mix3 extreme = 2.70984 (sig = 00020020) weight 2 (112), p-value = 0.531
+mix3 extreme = 2.82979 (sig = 20001200) weight 3 (448), p-value = 0.877
+mix3 extreme = 3.12703 (sig = 12001020) weight 4 (1120), p-value = 0.862
+mix3 extreme = 3.63724 (sig = 21112020) weight >=5 (4864), p-value = 0.738
+bits per word = 32 (analyzing bits); min category p-value = 0.469
+
+processed 1e+14 bytes in 2.97e+04 seconds (3.362 GB/s, 12.1 TB/h). Sun Dec 20 07:06:38 2026
+
+p = 0.958
+------
+
+mix3 extreme = 2.06675 (sig = 00020000) weight 1 (16), p-value = 0.469
+mix3 extreme = 2.70984 (sig = 00020020) weight 2 (112), p-value = 0.531
+mix3 extreme = 2.82979 (sig = 20001200) weight 3 (448), p-value = 0.877
+mix3 extreme = 3.12703 (sig = 12001020) weight 4 (1120), p-value = 0.862
+mix3 extreme = 3.63724 (sig = 21112020) weight >=5 (4864), p-value = 0.738
+bits per word = 32 (analyzing bits); min category p-value = 0.469
+
+processed 1e+14 bytes in 2.97e+04 seconds (3.362 GB/s, 12.1 TB/h). Sun Dec 20 07:06:38 2026
+
+final
+p = 0.958

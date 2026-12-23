@@ -1,3 +1,4 @@
+bcsub: the first 19 ops of "R2 3 6;S1 2;R0 1 19;A1 0;R3 1 22;S1 3;R5 1 11;A4 5;R4 1 19;S4 3;R5 4 25;S4 5;R0 4 16;S4 0;R2 4 11;S2 4;R5 2 31;A5 0;R5 2 6", seed 13
 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
                  Starting BigCrush
                  Version: TestU01 1.2.3
@@ -8,7 +9,7 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 Test smarsa_SerialOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -32,11 +33,11 @@ Test Results for Delta =   1.0000
 
 Number of degrees of freedom          : 16711680
 Value of the statistic                : 1.67e+7
-p-value of test                       :    0.74
+p-value of test                       :    0.36
 
 
 -----------------------------------------------
-CPU time used                    :  00:02:17.84
+CPU time used                    :  00:00:34.85
 
 Generator state:
 
@@ -47,7 +48,7 @@ Generator state:
 Test smarsa_SerialOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -71,11 +72,11 @@ Test Results for Delta =   1.0000
 
 Number of degrees of freedom          : 16711680
 Value of the statistic                : 1.67e+7
-p-value of test                       :    0.41
+p-value of test                       :    0.64
 
 
 -----------------------------------------------
-CPU time used                    :  00:02:13.77
+CPU time used                    :  00:00:35.73
 
 Generator state:
 
@@ -86,7 +87,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -113,21 +114,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1371
-p-value of test                       :    0.43
+Observed number of collisions         :     1391
+p-value of test                       :    0.24
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334491
-  j =  1                              :        599997258
-  j =  2                              :             1371
+  j =  0                              :  131940795334511
+  j =  1                              :        599997218
+  j =  2                              :             1391
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:06:20.84
+CPU time used                    :  00:01:33.16
 
 Generator state:
 
@@ -138,7 +139,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -165,21 +166,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1401
-p-value of test                       :    0.16
+Observed number of collisions         :     1369
+p-value of test                       :    0.45
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334521
-  j =  1                              :        599997198
-  j =  2                              :             1401
+  j =  0                              :  131940795334489
+  j =  1                              :        599997262
+  j =  2                              :             1369
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:06:15.56
+CPU time used                    :  00:01:37.99
 
 Generator state:
 
@@ -190,7 +191,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -217,21 +218,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1370
-p-value of test                       :    0.44
+Observed number of collisions         :     1316
+p-value of test                       :    0.90
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334490
-  j =  1                              :        599997260
-  j =  2                              :             1370
+  j =  0                              :  131940795334436
+  j =  1                              :        599997368
+  j =  2                              :             1316
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:08:43.05
+CPU time used                    :  00:02:01.22
 
 Generator state:
 
@@ -242,7 +243,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -269,21 +270,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1380
-p-value of test                       :    0.34
+Observed number of collisions         :     1336
+p-value of test                       :    0.77
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334500
-  j =  1                              :        599997240
-  j =  2                              :             1380
+  j =  0                              :  131940795334456
+  j =  1                              :        599997328
+  j =  2                              :             1336
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:09:09.90
+CPU time used                    :  00:02:02.49
 
 Generator state:
 
@@ -294,7 +295,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -321,21 +322,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1298
-p-value of test                       :    0.96
+Observed number of collisions         :     1308
+p-value of test                       :    0.94
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334418
-  j =  1                              :        599997404
-  j =  2                              :             1298
+  j =  0                              :  131940795334428
+  j =  1                              :        599997384
+  j =  2                              :             1308
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:07:40.17
+CPU time used                    :  00:02:08.85
 
 Generator state:
 
@@ -346,7 +347,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -373,21 +374,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1333
-p-value of test                       :    0.80
+Observed number of collisions         :     1330
+p-value of test                       :    0.82
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334453
-  j =  1                              :        599997334
-  j =  2                              :             1333
+  j =  0                              :  131940795334450
+  j =  1                              :        599997340
+  j =  2                              :             1330
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:07:01.67
+CPU time used                    :  00:02:09.51
 
 Generator state:
 
@@ -398,7 +399,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -425,21 +426,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1360
-p-value of test                       :    0.54
+Observed number of collisions         :     1352
+p-value of test                       :    0.62
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334480
-  j =  1                              :        599997280
-  j =  2                              :             1360
+  j =  0                              :  131940795334472
+  j =  1                              :        599997296
+  j =  2                              :             1352
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:07:26.53
+CPU time used                    :  00:01:54.48
 
 Generator state:
 
@@ -450,7 +451,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -477,21 +478,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1382
-p-value of test                       :    0.32
+Observed number of collisions         :     1312
+p-value of test                       :    0.92
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334502
-  j =  1                              :        599997236
-  j =  2                              :             1382
+  j =  0                              :  131940795334432
+  j =  1                              :        599997376
+  j =  2                              :             1312
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:08:25.40
+CPU time used                    :  00:01:49.53
 
 Generator state:
 
@@ -502,7 +503,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -529,21 +530,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1330
-p-value of test                       :    0.82
+Observed number of collisions         :     1321
+p-value of test                       :    0.88
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334450
-  j =  1                              :        599997340
-  j =  2                              :             1330
+  j =  0                              :  131940795334441
+  j =  1                              :        599997358
+  j =  2                              :             1321
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:08:16.88
+CPU time used                    :  00:01:41.58
 
 Generator state:
 
@@ -554,7 +555,7 @@ Generator state:
 Test smarsa_CollisionOver calling smultin_MultinomialOver
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -581,21 +582,21 @@ Results of CollisionOver test:
 
 POISSON approximation                 :
 Expected number of collisions = N*Mu  :     1364.24
-Observed number of collisions         :     1330
-p-value of test                       :    0.82
+Observed number of collisions         :     1366
+p-value of test                       :    0.48
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :  131940795334450
-  j =  1                              :        599997340
-  j =  2                              :             1330
+  j =  0                              :  131940795334486
+  j =  1                              :        599997268
+  j =  2                              :             1366
   j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:07:14.43
+CPU time used                    :  00:01:31.70
 
 Generator state:
 
@@ -603,7 +604,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -619,12 +620,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    5421.01
-Total observed number                 :    5460
-p-value of test                       :    0.30
+Total observed number                 :    5474
+p-value of test                       :    0.24
 
 
 -----------------------------------------------
-CPU time used                    :  00:03:51.88
+CPU time used                    :  00:02:10.70
 
 Generator state:
 
@@ -632,7 +633,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -648,12 +649,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    4336.81
-Total observed number                 :    4364
-p-value of test                       :    0.34
+Total observed number                 :    4407
+p-value of test                       :    0.15
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:36.21
+CPU time used                    :  00:00:55.53
 
 Generator state:
 
@@ -661,7 +662,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -677,12 +678,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    7318.36
-Total observed number                 :    7319
-p-value of test                       :    0.50
+Total observed number                 :    7413
+p-value of test                       :    0.14
 
 
 -----------------------------------------------
-CPU time used                    :  00:02:36.64
+CPU time used                    :  00:01:26.03
 
 Generator state:
 
@@ -690,7 +691,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -706,12 +707,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    4336.81
-Total observed number                 :    4283
-p-value of test                       :    0.79
+Total observed number                 :    4245
+p-value of test                       :    0.92
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:44.15
+CPU time used                    :  00:01:00.44
 
 Generator state:
 
@@ -719,7 +720,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -735,12 +736,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    4336.81
-Total observed number                 :    4283
-p-value of test                       :    0.79
+Total observed number                 :    4394
+p-value of test                       :    0.19
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:48.68
+CPU time used                    :  00:01:00.36
 
 Generator state:
 
@@ -748,7 +749,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -764,12 +765,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    7318.36
-Total observed number                 :    7469
-p-value of test                       :    0.04
+Total observed number                 :    7396
+p-value of test                       :    0.18
 
 
 -----------------------------------------------
-CPU time used                    :  00:02:51.06
+CPU time used                    :  00:01:33.29
 
 Generator state:
 
@@ -777,7 +778,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -793,12 +794,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    7318.36
-Total observed number                 :    7322
-p-value of test                       :    0.48
+Total observed number                 :    7298
+p-value of test                       :    0.59
 
 
 -----------------------------------------------
-CPU time used                    :  00:03:07.30
+CPU time used                    :  00:01:32.73
 
 Generator state:
 
@@ -806,7 +807,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -822,12 +823,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    7318.36
-Total observed number                 :    7371
-p-value of test                       :    0.27
+Total observed number                 :    7439
+p-value of test                       :    0.08
 
 
 -----------------------------------------------
-CPU time used                    :  00:03:32.14
+CPU time used                    :  00:01:47.48
 
 Generator state:
 
@@ -835,7 +836,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -851,12 +852,12 @@ smarsa_BirthdaySpacings test:
 
 ----------------------------------------------------
 Total expected number = N*Lambda      :    7318.36
-Total observed number                 :    7303
-p-value of test                       :    0.57
+Total observed number                 :    7490
+p-value of test                       :    0.02
 
 
 -----------------------------------------------
-CPU time used                    :  00:03:29.81
+CPU time used                    :  00:01:47.57
 
 Generator state:
 
@@ -864,7 +865,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -877,34 +878,34 @@ snpair_ClosePairs test:
 ---------------------------------------
 Test based on the 2 nearest points (NP):
 
-Stat. AD on the N values (NP)         :    0.29
-p-value of test                       :    0.95
+Stat. AD on the N values (NP)         :    4.20
+p-value of test                       :  7.1e-3
 
 
 A2 test based on the spacings between the
    successive jump times of process Y_n(t):
 
-A2 test on the values of A2 (m-NP)    :    0.74
-p-value of test                       :    0.52
+A2 test on the values of A2 (m-NP)    :    0.58
+p-value of test                       :    0.67
 
-Test on the Nm values of W_{n,i}(mNP1):    2.65
-p-value of test                       :    0.04
+Test on the Nm values of W_{n,i}(mNP1):    1.00
+p-value of test                       :    0.36
 
 Test on the jump times of Y
    (superposition of Yn):
 
 Expected number of jumps of Y = mN    :     900
-Number of jumps of Y                  :     839
-p-value of test                       :    0.98
+Number of jumps of Y                  :     891
+p-value of test                       :    0.61
 
-Stat. AD (mNP2)                       :    0.35
-p-value of test                       :    0.90
+Stat. AD (mNP2)                       :    0.98
+p-value of test                       :    0.37
 
-Stat. AD after spacings (mNP2-S)      :    1.76
-p-value of test                       :    0.12
+Stat. AD after spacings (mNP2-S)      :    0.51
+p-value of test                       :    0.73
 
 -----------------------------------------------
-CPU time used                    :  00:03:22.65
+CPU time used                    :  00:00:52.02
 
 Generator state:
 
@@ -912,7 +913,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -925,34 +926,34 @@ snpair_ClosePairs test:
 ---------------------------------------
 Test based on the 2 nearest points (NP):
 
-Stat. AD on the N values (NP)         :    1.07
-p-value of test                       :    0.32
+Stat. AD on the N values (NP)         :    0.82
+p-value of test                       :    0.47
 
 
 A2 test based on the spacings between the
    successive jump times of process Y_n(t):
 
-A2 test on the values of A2 (m-NP)    :    0.67
-p-value of test                       :    0.58
+A2 test on the values of A2 (m-NP)    :    1.39
+p-value of test                       :    0.21
 
-Test on the Nm values of W_{n,i}(mNP1):    1.18
-p-value of test                       :    0.28
+Test on the Nm values of W_{n,i}(mNP1):    0.31
+p-value of test                       :    0.93
 
 Test on the jump times of Y
    (superposition of Yn):
 
 Expected number of jumps of Y = mN    :     600
-Number of jumps of Y                  :     631
-p-value of test                       :    0.11
+Number of jumps of Y                  :     607
+p-value of test                       :    0.39
 
-Stat. AD (mNP2)                       :    1.02
-p-value of test                       :    0.35
+Stat. AD (mNP2)                       :    0.30
+p-value of test                       :    0.94
 
-Stat. AD after spacings (mNP2-S)      :    0.36
-p-value of test                       :    0.88
+Stat. AD after spacings (mNP2-S)      :    1.81
+p-value of test                       :    0.12
 
 -----------------------------------------------
-CPU time used                    :  00:01:58.97
+CPU time used                    :  00:00:35.86
 
 Generator state:
 
@@ -960,7 +961,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -973,34 +974,34 @@ snpair_ClosePairs test:
 ---------------------------------------
 Test based on the 2 nearest points (NP):
 
-Stat. AD on the N values (NP)         :    0.66
-p-value of test                       :    0.59
+Stat. AD on the N values (NP)         :    1.49
+p-value of test                       :    0.18
 
 
 A2 test based on the spacings between the
    successive jump times of process Y_n(t):
 
-A2 test on the values of A2 (m-NP)    :    0.58
-p-value of test                       :    0.66
+A2 test on the values of A2 (m-NP)    :    0.73
+p-value of test                       :    0.53
 
-Test on the Nm values of W_{n,i}(mNP1):    0.85
-p-value of test                       :    0.45
+Test on the Nm values of W_{n,i}(mNP1):    1.56
+p-value of test                       :    0.16
 
 Test on the jump times of Y
    (superposition of Yn):
 
 Expected number of jumps of Y = mN    :     300
-Number of jumps of Y                  :     285
-p-value of test                       :    0.80
+Number of jumps of Y                  :     287
+p-value of test                       :    0.76
 
-Stat. AD (mNP2)                       :    0.66
-p-value of test                       :    0.59
+Stat. AD (mNP2)                       :    1.29
+p-value of test                       :    0.24
 
-Stat. AD after spacings (mNP2-S)      :    1.38
-p-value of test                       :    0.21
+Stat. AD after spacings (mNP2-S)      :    0.62
+p-value of test                       :    0.63
 
 -----------------------------------------------
-CPU time used                    :  00:02:49.09
+CPU time used                    :  00:01:04.82
 
 Generator state:
 
@@ -1008,7 +1009,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1021,34 +1022,34 @@ snpair_ClosePairs test:
 ---------------------------------------
 Test based on the 2 nearest points (NP):
 
-Stat. AD on the N values (NP)         :    1.08
-p-value of test                       :    0.31
+Stat. AD on the N values (NP)         :    4.62
+p-value of test                       :  4.9e-3
 
 
 A2 test based on the spacings between the
    successive jump times of process Y_n(t):
 
-A2 test on the values of A2 (m-NP)    :    1.28
-p-value of test                       :    0.24
+A2 test on the values of A2 (m-NP)    :    0.40
+p-value of test                       :    0.84
 
-Test on the Nm values of W_{n,i}(mNP1):    1.95
-p-value of test                       :    0.10
+Test on the Nm values of W_{n,i}(mNP1):    1.00
+p-value of test                       :    0.36
 
 Test on the jump times of Y
    (superposition of Yn):
 
 Expected number of jumps of Y = mN    :     150
-Number of jumps of Y                  :     136
-p-value of test                       :    0.87
+Number of jumps of Y                  :     148
+p-value of test                       :    0.54
 
-Stat. AD (mNP2)                       :    0.40
-p-value of test                       :    0.85
+Stat. AD (mNP2)                       :    1.68
+p-value of test                       :    0.14
 
-Stat. AD after spacings (mNP2-S)      :    0.68
-p-value of test                       :    0.57
+Stat. AD after spacings (mNP2-S)      :    1.92
+p-value of test                       :    0.10
 
 -----------------------------------------------
-CPU time used                    :  00:02:55.59
+CPU time used                    :  00:01:25.26
 
 Generator state:
 
@@ -1056,7 +1057,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1068,11 +1069,11 @@ sknuth_SimpPoker test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    7
-Chi-square statistic                  :    6.41
-p-value of test                       :    0.49
+Chi-square statistic                  :    4.97
+p-value of test                       :    0.66
 
 -----------------------------------------------
-CPU time used                    :  00:00:54.56
+CPU time used                    :  00:00:21.94
 
 Generator state:
 
@@ -1080,7 +1081,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1092,11 +1093,11 @@ sknuth_SimpPoker test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    7
-Chi-square statistic                  :   11.89
-p-value of test                       :    0.10
+Chi-square statistic                  :    6.28
+p-value of test                       :    0.51
 
 -----------------------------------------------
-CPU time used                    :  00:00:51.53
+CPU time used                    :  00:00:26.42
 
 Generator state:
 
@@ -1104,7 +1105,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1116,11 +1117,11 @@ sknuth_SimpPoker test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   18
-Chi-square statistic                  :   14.82
-p-value of test                       :    0.67
+Chi-square statistic                  :    6.53
+p-value of test                       :    0.9935
 
 -----------------------------------------------
-CPU time used                    :  00:00:46.06
+CPU time used                    :  00:00:23.84
 
 Generator state:
 
@@ -1128,7 +1129,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1140,11 +1141,11 @@ sknuth_SimpPoker test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   18
-Chi-square statistic                  :   18.67
-p-value of test                       :    0.41
+Chi-square statistic                  :    9.45
+p-value of test                       :    0.95
 
 -----------------------------------------------
-CPU time used                    :  00:00:53.51
+CPU time used                    :  00:00:28.96
 
 Generator state:
 
@@ -1152,7 +1153,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1164,11 +1165,11 @@ sknuth_CouponCollector test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   54
-Chi-square statistic                  :   55.72
-p-value of test                       :    0.41
+Chi-square statistic                  :   49.86
+p-value of test                       :    0.63
 
 -----------------------------------------------
-CPU time used                    :  00:00:49.39
+CPU time used                    :  00:00:28.51
 
 Generator state:
 
@@ -1176,7 +1177,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1188,11 +1189,11 @@ sknuth_CouponCollector test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   54
-Chi-square statistic                  :   57.56
-p-value of test                       :    0.34
+Chi-square statistic                  :   34.37
+p-value of test                       :    0.98
 
 -----------------------------------------------
-CPU time used                    :  00:01:06.67
+CPU time used                    :  00:00:32.69
 
 Generator state:
 
@@ -1200,7 +1201,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1212,11 +1213,11 @@ sknuth_CouponCollector test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   54
-Chi-square statistic                  :   49.52
-p-value of test                       :    0.65
+Chi-square statistic                  :   83.92
+p-value of test                       :  5.6e-3
 
 -----------------------------------------------
-CPU time used                    :  00:01:02.39
+CPU time used                    :  00:00:32.42
 
 Generator state:
 
@@ -1224,7 +1225,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1236,11 +1237,11 @@ sknuth_CouponCollector test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   54
-Chi-square statistic                  :   64.28
-p-value of test                       :    0.16
+Chi-square statistic                  :   73.75
+p-value of test                       :    0.04
 
 -----------------------------------------------
-CPU time used                    :  00:00:59.67
+CPU time used                    :  00:00:32.40
 
 Generator state:
 
@@ -1248,7 +1249,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1260,11 +1261,11 @@ sknuth_Gap test:
 
 -----------------------------------------------
 Number of degrees of freedom          :  232
-Chi-square statistic                  :  236.97
-p-value of test                       :    0.40
+Chi-square statistic                  :  247.69
+p-value of test                       :    0.23
 
 -----------------------------------------------
-CPU time used                    :  00:00:59.82
+CPU time used                    :  00:00:25.21
 
 Generator state:
 
@@ -1272,7 +1273,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1284,11 +1285,11 @@ sknuth_Gap test:
 
 -----------------------------------------------
 Number of degrees of freedom          :  434
-Chi-square statistic                  :  477.41
-p-value of test                       :    0.07
+Chi-square statistic                  :  392.30
+p-value of test                       :    0.93
 
 -----------------------------------------------
-CPU time used                    :  00:01:22.93
+CPU time used                    :  00:00:35.36
 
 Generator state:
 
@@ -1296,7 +1297,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1308,11 +1309,11 @@ sknuth_Gap test:
 
 -----------------------------------------------
 Number of degrees of freedom          : 1437
-Chi-square statistic                  : 1410.79
-p-value of test                       :    0.68
+Chi-square statistic                  : 1370.35
+p-value of test                       :    0.89
 
 -----------------------------------------------
-CPU time used                    :  00:01:16.72
+CPU time used                    :  00:00:32.03
 
 Generator state:
 
@@ -1320,7 +1321,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1332,11 +1333,11 @@ sknuth_Gap test:
 
 -----------------------------------------------
 Number of degrees of freedom          : 7046
-Chi-square statistic                  : 6977.87
-p-value of test                       :    0.72
+Chi-square statistic                  : 7061.98
+p-value of test                       :    0.44
 
 -----------------------------------------------
-CPU time used                    :  00:01:35.23
+CPU time used                    :  00:00:33.36
 
 Generator state:
 
@@ -1344,7 +1345,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1356,22 +1357,22 @@ sknuth_Run test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.20
-p-value of test                       :    0.57
+Kolmogorov-Smirnov+ statistic = D+    :    0.24
+p-value of test                       :    0.49
 
-Kolmogorov-Smirnov- statistic = D-    :   0.085
+Kolmogorov-Smirnov- statistic = D-    :    0.23
+p-value of test                       :    0.50
+
+Anderson-Darling statistic = A2       :    0.36
 p-value of test                       :    0.88
-
-Anderson-Darling statistic = A2       :    0.31
-p-value of test                       :    0.93
 
 Test on the sum of all N observations
 Number of degrees of freedom          :   30
-Chi-square statistic                  :   26.13
-p-value of test                       :    0.67
+Chi-square statistic                  :   28.18
+p-value of test                       :    0.56
 
 -----------------------------------------------
-CPU time used                    :  00:00:51.48
+CPU time used                    :  00:00:29.21
 
 Generator state:
 
@@ -1379,7 +1380,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1391,22 +1392,22 @@ sknuth_Run test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.053
-p-value of test                       :    0.91
+Kolmogorov-Smirnov+ statistic = D+    :    0.19
+p-value of test                       :    0.45
 
-Kolmogorov-Smirnov- statistic = D-    :    0.45
-p-value of test                       :    0.01
+Kolmogorov-Smirnov- statistic = D-    :    0.13
+p-value of test                       :    0.65
 
-Anderson-Darling statistic = A2       :    2.75
-p-value of test                       :    0.04
+Anderson-Darling statistic = A2       :    0.31
+p-value of test                       :    0.93
 
 Test on the sum of all N observations
 Number of degrees of freedom          :   60
-Chi-square statistic                  :   82.07
-p-value of test                       :    0.03
+Chi-square statistic                  :   56.14
+p-value of test                       :    0.62
 
 -----------------------------------------------
-CPU time used                    :  00:02:29.14
+CPU time used                    :  00:01:16.01
 
 Generator state:
 
@@ -1417,7 +1418,7 @@ Generator state:
 Test sknuth_Permutation calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1440,12 +1441,12 @@ smultin_Multinomial test:
 Test Results for Delta =   1.0000
 
 Number of degrees of freedom          :    5
-Value of the statistic                :   15.09
-p-value of test                       :  1.0e-2
+Value of the statistic                :    8.37
+p-value of test                       :    0.14
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:30.94
+CPU time used                    :  00:00:15.51
 
 Generator state:
 
@@ -1456,7 +1457,7 @@ Generator state:
 Test sknuth_Permutation calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1479,12 +1480,12 @@ smultin_Multinomial test:
 Test Results for Delta =   1.0000
 
 Number of degrees of freedom          :  119
-Value of the statistic                :  143.38
-p-value of test                       :    0.06
+Value of the statistic                :  131.35
+p-value of test                       :    0.21
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:06.73
+CPU time used                    :  00:00:31.03
 
 Generator state:
 
@@ -1495,7 +1496,7 @@ Generator state:
 Test sknuth_Permutation calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1518,12 +1519,12 @@ smultin_Multinomial test:
 Test Results for Delta =   1.0000
 
 Number of degrees of freedom          : 5039
-Value of the statistic                : 5086.80
-p-value of test                       :    0.32
+Value of the statistic                : 4970.66
+p-value of test                       :    0.75
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:44.25
+CPU time used                    :  00:00:22.80
 
 Generator state:
 
@@ -1534,7 +1535,7 @@ Generator state:
 Test sknuth_Permutation calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1558,11 +1559,11 @@ Test Results for Delta =   1.0000
 
 Number of degrees of freedom          : 3628799
 Value of the statistic                : 3.63e+6
-p-value of test                       :    0.15
+p-value of test                       :    0.74
 
 
 -----------------------------------------------
-CPU time used                    :  00:02:11.37
+CPU time used                    :  00:01:18.30
 
 Generator state:
 
@@ -1573,7 +1574,7 @@ Generator state:
 Test sknuth_CollisionPermut calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1597,22 +1598,22 @@ Test Results for Collisions
 For the total number of collisions, we use
       the Poisson approximation:
 Expected number of collisions = N*Mu  :    45879.47
-Observed number of collisions         :    46136
-p-value of test                       :    0.12
+Observed number of collisions         :    45908
+p-value of test                       :    0.45
 
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :    1743165870136
-  j =  1                              :        399907731
-  j =  2                              :            46130
-  j =  3                              :                3
+  j =  0                              :    1743165869908
+  j =  1                              :        399908184
+  j =  2                              :            45908
+  j =  3                              :                0
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:03:22.57
+CPU time used                    :  00:02:09.59
 
 Generator state:
 
@@ -1623,7 +1624,7 @@ Generator state:
 Test sknuth_CollisionPermut calling smultin_Multinomial
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1647,22 +1648,22 @@ Test Results for Collisions
 For the total number of collisions, we use
       the Poisson approximation:
 Expected number of collisions = N*Mu  :    45879.47
-Observed number of collisions         :    45800
-p-value of test                       :    0.64
+Observed number of collisions         :    45999
+p-value of test                       :    0.29
 
 
 -----------------------------
 Total number of cells containing j balls
 
-  j =  0                              :    1743165869800
-  j =  1                              :        399908403
-  j =  2                              :            45794
-  j =  3                              :                3
+  j =  0                              :    1743165869999
+  j =  1                              :        399908004
+  j =  2                              :            45995
+  j =  3                              :                2
   j =  4                              :                0
   j =  5                              :                0
 
 -----------------------------------------------
-CPU time used                    :  00:03:34.75
+CPU time used                    :  00:02:10.09
 
 Generator state:
 
@@ -1670,7 +1671,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1686,36 +1687,36 @@ sknuth_MaxOft test:
 -----------------------------------------------
 Test results for chi2 with 99999 degrees of freedom:
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.052
-p-value of test                       :    0.78
+Kolmogorov-Smirnov+ statistic = D+    :   0.025
+p-value of test                       :    0.94
 
-Kolmogorov-Smirnov- statistic = D-    :   0.070
-p-value of test                       :    0.65
+Kolmogorov-Smirnov- statistic = D-    :    0.17
+p-value of test                       :    0.09
 
-Anderson-Darling statistic = A2       :    0.22
-p-value of test                       :    0.98
+Anderson-Darling statistic = A2       :    1.34
+p-value of test                       :    0.22
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 3999960
 Chi-square statistic                  : 4.00e+6
-p-value of test                       :    0.40
+p-value of test                       :    0.11
 
 
 -----------------------------------------------
 Test results for Anderson-Darling:
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.095
-p-value of test                       :    0.46
+Kolmogorov-Smirnov+ statistic = D+    :   0.036
+p-value of test                       :    0.88
 
-Kolmogorov-Smirnov- statistic = D-    :   0.088
-p-value of test                       :    0.51
+Kolmogorov-Smirnov- statistic = D-    :    0.11
+p-value of test                       :    0.37
 
-Anderson-Darling statistic = A2       :    0.63
-p-value of test                       :    0.62
+Anderson-Darling statistic = A2       :    0.50
+p-value of test                       :    0.75
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:15.37
+CPU time used                    :  00:00:46.88
 
 Generator state:
 
@@ -1723,7 +1724,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1739,36 +1740,36 @@ sknuth_MaxOft test:
 -----------------------------------------------
 Test results for chi2 with 99999 degrees of freedom:
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.072
-p-value of test                       :    0.70
+Kolmogorov-Smirnov+ statistic = D+    :    0.12
+p-value of test                       :    0.39
 
-Kolmogorov-Smirnov- statistic = D-    :   0.088
-p-value of test                       :    0.59
+Kolmogorov-Smirnov- statistic = D-    :   0.067
+p-value of test                       :    0.73
 
-Anderson-Darling statistic = A2       :    0.21
-p-value of test                       :    0.99
+Anderson-Darling statistic = A2       :    0.44
+p-value of test                       :    0.81
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 2999970
 Chi-square statistic                  : 3.00e+6
-p-value of test                       :    0.47
+p-value of test                       :    0.69
 
 
 -----------------------------------------------
 Test results for Anderson-Darling:
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.032
-p-value of test                       :    0.92
+Kolmogorov-Smirnov+ statistic = D+    :    0.11
+p-value of test                       :    0.43
 
-Kolmogorov-Smirnov- statistic = D-    :    0.16
-p-value of test                       :    0.20
+Kolmogorov-Smirnov- statistic = D-    :    0.12
+p-value of test                       :    0.38
 
-Anderson-Darling statistic = A2       :    0.85
-p-value of test                       :    0.45
+Anderson-Darling statistic = A2       :    0.71
+p-value of test                       :    0.55
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:07.01
+CPU time used                    :  00:00:42.76
 
 Generator state:
 
@@ -1776,7 +1777,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1792,36 +1793,36 @@ sknuth_MaxOft test:
 -----------------------------------------------
 Test results for chi2 with 99999 degrees of freedom:
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.15
-p-value of test                       :    0.36
+Kolmogorov-Smirnov+ statistic = D+    :    0.14
+p-value of test                       :    0.42
 
-Kolmogorov-Smirnov- statistic = D-    :   0.064
-p-value of test                       :    0.81
+Kolmogorov-Smirnov- statistic = D-    :    0.12
+p-value of test                       :    0.55
 
-Anderson-Darling statistic = A2       :    0.49
-p-value of test                       :    0.76
+Anderson-Darling statistic = A2       :    0.50
+p-value of test                       :    0.74
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 1999980
 Chi-square statistic                  : 2.00e+6
-p-value of test                       :    0.76
+p-value of test                       :    0.53
 
 
 -----------------------------------------------
 Test results for Anderson-Darling:
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.071
-p-value of test                       :    0.78
+Kolmogorov-Smirnov+ statistic = D+    :    0.29
+p-value of test                       :    0.03
 
-Kolmogorov-Smirnov- statistic = D-    :    0.16
-p-value of test                       :    0.33
+Kolmogorov-Smirnov- statistic = D-    :   0.090
+p-value of test                       :    0.68
 
-Anderson-Darling statistic = A2       :    0.72
-p-value of test                       :    0.54
+Anderson-Darling statistic = A2       :    1.77
+p-value of test                       :    0.12
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:51.81
+CPU time used                    :  00:00:32.34
 
 Generator state:
 
@@ -1829,7 +1830,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1845,36 +1846,36 @@ sknuth_MaxOft test:
 -----------------------------------------------
 Test results for chi2 with 99999 degrees of freedom:
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.26
-p-value of test                       :    0.06
+Kolmogorov-Smirnov+ statistic = D+    :    0.17
+p-value of test                       :    0.29
 
-Kolmogorov-Smirnov- statistic = D-    :   0.066
-p-value of test                       :    0.81
+Kolmogorov-Smirnov- statistic = D-    :    0.11
+p-value of test                       :    0.60
 
-Anderson-Darling statistic = A2       :    2.99
-p-value of test                       :    0.03
+Anderson-Darling statistic = A2       :    0.60
+p-value of test                       :    0.64
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 1999980
 Chi-square statistic                  : 2.00e+6
-p-value of test                       :    0.96
+p-value of test                       :    0.75
 
 
 -----------------------------------------------
 Test results for Anderson-Darling:
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.24
-p-value of test                       :    0.08
+Kolmogorov-Smirnov+ statistic = D+    :    0.10
+p-value of test                       :    0.62
 
-Kolmogorov-Smirnov- statistic = D-    :   0.047
-p-value of test                       :    0.89
+Kolmogorov-Smirnov- statistic = D-    :    0.13
+p-value of test                       :    0.46
 
-Anderson-Darling statistic = A2       :    2.05
-p-value of test                       :    0.09
+Anderson-Darling statistic = A2       :    0.54
+p-value of test                       :    0.71
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:59.04
+CPU time used                    :  00:00:36.34
 
 Generator state:
 
@@ -1882,7 +1883,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1894,17 +1895,17 @@ svaria_SampleProd test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.18
-p-value of test                       :    0.07
+Kolmogorov-Smirnov+ statistic = D+    :    0.22
+p-value of test                       :    0.02
 
-Kolmogorov-Smirnov- statistic = D-    :   0.042
-p-value of test                       :    0.85
+Kolmogorov-Smirnov- statistic = D-    :   0.058
+p-value of test                       :    0.74
 
-Anderson-Darling statistic = A2       :    1.03
-p-value of test                       :    0.34
+Anderson-Darling statistic = A2       :    2.87
+p-value of test                       :    0.03
 
 -----------------------------------------------
-CPU time used                    :  00:01:02.72
+CPU time used                    :  00:00:43.63
 
 Generator state:
 
@@ -1912,7 +1913,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1924,17 +1925,17 @@ svaria_SampleProd test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.22
-p-value of test                       :    0.12
+Kolmogorov-Smirnov+ statistic = D+    :    0.18
+p-value of test                       :    0.24
 
-Kolmogorov-Smirnov- statistic = D-    :   0.079
-p-value of test                       :    0.74
+Kolmogorov-Smirnov- statistic = D-    :   0.048
+p-value of test                       :    0.88
 
-Anderson-Darling statistic = A2       :    1.55
-p-value of test                       :    0.17
+Anderson-Darling statistic = A2       :    1.15
+p-value of test                       :    0.29
 
 -----------------------------------------------
-CPU time used                    :  00:00:40.13
+CPU time used                    :  00:00:26.40
 
 Generator state:
 
@@ -1942,7 +1943,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1954,17 +1955,17 @@ svaria_SampleProd test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.23
-p-value of test                       :    0.10
+Kolmogorov-Smirnov+ statistic = D+    :    0.10
+p-value of test                       :    0.61
 
-Kolmogorov-Smirnov- statistic = D-    :    0.18
-p-value of test                       :    0.24
+Kolmogorov-Smirnov- statistic = D-    :   0.092
+p-value of test                       :    0.67
 
-Anderson-Darling statistic = A2       :    1.58
-p-value of test                       :    0.16
+Anderson-Darling statistic = A2       :    0.31
+p-value of test                       :    0.93
 
 -----------------------------------------------
-CPU time used                    :  00:00:50.07
+CPU time used                    :  00:00:31.21
 
 Generator state:
 
@@ -1972,7 +1973,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -1984,17 +1985,17 @@ svaria_SampleMean test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    : 1.91e-4
-p-value of test                       :    0.23
+Kolmogorov-Smirnov+ statistic = D+    : 5.45e-5
+p-value of test                       :    0.89
 
-Kolmogorov-Smirnov- statistic = D-    : 1.51e-4
-p-value of test                       :    0.40
+Kolmogorov-Smirnov- statistic = D-    : 2.47e-4
+p-value of test                       :    0.09
 
-Anderson-Darling statistic = A2       :    1.02
-p-value of test                       :    0.35
+Anderson-Darling statistic = A2       :    0.97
+p-value of test                       :    0.37
 
 -----------------------------------------------
-CPU time used                    :  00:00:09.46
+CPU time used                    :  00:00:04.88
 
 Generator state:
 
@@ -2002,7 +2003,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2014,17 +2015,17 @@ svaria_SampleMean test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    : 2.20e-4
-p-value of test                       :    0.14
+Kolmogorov-Smirnov+ statistic = D+    : 8.59e-5
+p-value of test                       :    0.74
 
-Kolmogorov-Smirnov- statistic = D-    : 7.01e-5
-p-value of test                       :    0.82
+Kolmogorov-Smirnov- statistic = D-    : 1.29e-4
+p-value of test                       :    0.51
 
-Anderson-Darling statistic = A2       :    0.81
-p-value of test                       :    0.48
+Anderson-Darling statistic = A2       :    0.33
+p-value of test                       :    0.92
 
 -----------------------------------------------
-CPU time used                    :  00:00:10.35
+CPU time used                    :  00:00:05.28
 
 Generator state:
 
@@ -2032,7 +2033,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2043,11 +2044,11 @@ svaria_SampleCorr test:
 
 
 -----------------------------------------------
-Normal statistic                      :    2.27
-p-value of test                       :    0.01
+Normal statistic                      :   0.025
+p-value of test                       :    0.49
 
 -----------------------------------------------
-CPU time used                    :  00:00:16.03
+CPU time used                    :  00:00:05.34
 
 Generator state:
 
@@ -2055,7 +2056,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2066,11 +2067,11 @@ svaria_SampleCorr test:
 
 
 -----------------------------------------------
-Normal statistic                      :   -1.56
-p-value of test                       :    0.94
+Normal statistic                      :   -0.47
+p-value of test                       :    0.68
 
 -----------------------------------------------
-CPU time used                    :  00:00:16.03
+CPU time used                    :  00:00:05.34
 
 Generator state:
 
@@ -2078,7 +2079,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2095,11 +2096,11 @@ svaria_AppearanceSpacings test:
 
 
 -----------------------------------------------
-Normal statistic                      :    1.07
-p-value of test                       :    0.14
+Normal statistic                      :    0.43
+p-value of test                       :    0.33
 
 -----------------------------------------------
-CPU time used                    :  00:00:42.45
+CPU time used                    :  00:00:16.30
 
 Generator state:
 
@@ -2107,7 +2108,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2124,11 +2125,11 @@ svaria_AppearanceSpacings test:
 
 
 -----------------------------------------------
-Normal statistic                      :   -1.45
-p-value of test                       :    0.93
+Normal statistic                      :    0.59
+p-value of test                       :    0.28
 
 -----------------------------------------------
-CPU time used                    :  00:00:42.95
+CPU time used                    :  00:00:17.53
 
 Generator state:
 
@@ -2136,7 +2137,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2148,11 +2149,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   67
-Chi-square statistic                  :   57.46
-p-value of test                       :    0.79
+Chi-square statistic                  :   63.92
+p-value of test                       :    0.58
 
 -----------------------------------------------
-CPU time used                    :  00:00:24.55
+CPU time used                    :  00:00:11.36
 
 Generator state:
 
@@ -2160,7 +2161,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2172,11 +2173,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   67
-Chi-square statistic                  :   75.24
-p-value of test                       :    0.23
+Chi-square statistic                  :   67.63
+p-value of test                       :    0.46
 
 -----------------------------------------------
-CPU time used                    :  00:00:30.54
+CPU time used                    :  00:00:15.25
 
 Generator state:
 
@@ -2184,7 +2185,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2196,11 +2197,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   67
-Chi-square statistic                  :   84.44
-p-value of test                       :    0.07
+Chi-square statistic                  :   70.87
+p-value of test                       :    0.35
 
 -----------------------------------------------
-CPU time used                    :  00:00:30.53
+CPU time used                    :  00:00:14.36
 
 Generator state:
 
@@ -2208,7 +2209,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2220,11 +2221,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   37
-Chi-square statistic                  :   35.72
-p-value of test                       :    0.53
+Chi-square statistic                  :   51.35
+p-value of test                       :    0.06
 
 -----------------------------------------------
-CPU time used                    :  00:00:31.79
+CPU time used                    :  00:00:11.55
 
 Generator state:
 
@@ -2232,7 +2233,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2244,11 +2245,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   37
-Chi-square statistic                  :   26.20
-p-value of test                       :    0.91
+Chi-square statistic                  :   39.42
+p-value of test                       :    0.36
 
 -----------------------------------------------
-CPU time used                    :  00:00:39.28
+CPU time used                    :  00:00:15.34
 
 Generator state:
 
@@ -2256,7 +2257,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2268,11 +2269,11 @@ svaria_WeightDistrib test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   37
-Chi-square statistic                  :   21.47
-p-value of test                       :    0.98
+Chi-square statistic                  :   44.27
+p-value of test                       :    0.19
 
 -----------------------------------------------
-CPU time used                    :  00:00:31.12
+CPU time used                    :  00:00:14.67
 
 Generator state:
 
@@ -2280,7 +2281,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2292,11 +2293,11 @@ svaria_SumCollector test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   29
-Chi-square statistic                  :   32.46
-p-value of test                       :    0.30
+Chi-square statistic                  :   22.15
+p-value of test                       :    0.81
 
 -----------------------------------------------
-CPU time used                    :  00:00:53.47
+CPU time used                    :  00:00:32.46
 
 Generator state:
 
@@ -2304,7 +2305,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2316,22 +2317,22 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.28
-p-value of test                       :    0.18
+Kolmogorov-Smirnov+ statistic = D+    :    0.15
+p-value of test                       :    0.57
 
-Kolmogorov-Smirnov- statistic = D-    :   0.087
-p-value of test                       :    0.82
+Kolmogorov-Smirnov- statistic = D-    :    0.19
+p-value of test                       :    0.42
 
-Anderson-Darling statistic = A2       :    0.91
-p-value of test                       :    0.40
+Anderson-Darling statistic = A2       :    0.50
+p-value of test                       :    0.75
 
 Test on the sum of all N observations
 Number of degrees of freedom          :   40
-Chi-square statistic                  :   34.75
-p-value of test                       :    0.71
+Chi-square statistic                  :   38.66
+p-value of test                       :    0.53
 
 -----------------------------------------------
-CPU time used                    :  00:00:54.03
+CPU time used                    :  00:00:30.80
 
 Generator state:
 
@@ -2339,7 +2340,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2351,22 +2352,22 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.25
-p-value of test                       :    0.23
+Kolmogorov-Smirnov+ statistic = D+    :    0.15
+p-value of test                       :    0.60
 
-Kolmogorov-Smirnov- statistic = D-    :    0.11
-p-value of test                       :    0.72
+Kolmogorov-Smirnov- statistic = D-    :    0.26
+p-value of test                       :    0.22
 
-Anderson-Darling statistic = A2       :    0.68
-p-value of test                       :    0.57
+Anderson-Darling statistic = A2       :    0.73
+p-value of test                       :    0.53
 
 Test on the sum of all N observations
 Number of degrees of freedom          :   40
-Chi-square statistic                  :   31.07
-p-value of test                       :    0.84
+Chi-square statistic                  :   40.00
+p-value of test                       :    0.47
 
 -----------------------------------------------
-CPU time used                    :  00:00:53.00
+CPU time used                    :  00:00:31.19
 
 Generator state:
 
@@ -2374,7 +2375,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2386,11 +2387,11 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    3
-Chi-square statistic                  :    8.53
-p-value of test                       :    0.04
+Chi-square statistic                  :    2.68
+p-value of test                       :    0.44
 
 -----------------------------------------------
-CPU time used                    :  00:01:23.10
+CPU time used                    :  00:00:38.73
 
 Generator state:
 
@@ -2398,7 +2399,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2410,11 +2411,11 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    3
-Chi-square statistic                  :    2.90
-p-value of test                       :    0.41
+Chi-square statistic                  :    1.46
+p-value of test                       :    0.69
 
 -----------------------------------------------
-CPU time used                    :  00:01:24.37
+CPU time used                    :  00:00:38.73
 
 Generator state:
 
@@ -2422,7 +2423,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2434,11 +2435,11 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    2
-Chi-square statistic                  :    7.65
-p-value of test                       :    0.02
+Chi-square statistic                  :    0.78
+p-value of test                       :    0.68
 
 -----------------------------------------------
-CPU time used                    :  00:01:12.23
+CPU time used                    :  00:00:29.80
 
 Generator state:
 
@@ -2446,7 +2447,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2458,11 +2459,11 @@ smarsa_MatrixRank test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    2
-Chi-square statistic                  :    3.46
-p-value of test                       :    0.18
+Chi-square statistic                  :    5.19
+p-value of test                       :    0.07
 
 -----------------------------------------------
-CPU time used                    :  00:01:03.12
+CPU time used                    :  00:00:25.90
 
 Generator state:
 
@@ -2470,7 +2471,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2482,22 +2483,22 @@ smarsa_Savir2 test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.33
-p-value of test                       :    0.08
+Kolmogorov-Smirnov+ statistic = D+    :    0.24
+p-value of test                       :    0.29
 
-Kolmogorov-Smirnov- statistic = D-    : 6.25e-3
-p-value of test                       :    0.9934
+Kolmogorov-Smirnov- statistic = D-    :   0.073
+p-value of test                       :    0.86
 
-Anderson-Darling statistic = A2       :    2.15
-p-value of test                       :    0.08
+Anderson-Darling statistic = A2       :    0.50
+p-value of test                       :    0.75
 
 Test on the sum of all N observations
 Number of degrees of freedom          :  130
-Chi-square statistic                  :   98.38
-p-value of test                       :    0.98
+Chi-square statistic                  :  117.25
+p-value of test                       :    0.78
 
 -----------------------------------------------
-CPU time used                    :  00:00:20.31
+CPU time used                    :  00:00:11.19
 
 Generator state:
 
@@ -2505,7 +2506,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2518,24 +2519,24 @@ smarsa_GCD test:
 -----------------------------------------------
 Test results for GCD values:
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.19
-p-value of test                       :    0.42
+Kolmogorov-Smirnov+ statistic = D+    :    0.24
+p-value of test                       :    0.27
 
-Kolmogorov-Smirnov- statistic = D-    :    0.10
-p-value of test                       :    0.76
+Kolmogorov-Smirnov- statistic = D-    :    0.31
+p-value of test                       :    0.13
 
-Anderson-Darling statistic = A2       :    0.52
-p-value of test                       :    0.72
+Anderson-Darling statistic = A2       :    1.17
+p-value of test                       :    0.28
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 17430
-Chi-square statistic                  :17320.99
-p-value of test                       :    0.72
+Chi-square statistic                  :17490.07
+p-value of test                       :    0.37
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:23.97
+CPU time used                    :  00:00:28.00
 
 Generator state:
 
@@ -2543,7 +2544,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2558,44 +2559,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :   36
-ChiSquare statistic                   :   30.62
-p-value of test                       :    0.72
+ChiSquare statistic                   :   31.46
+p-value of test                       :    0.68
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :   35
-ChiSquare statistic                   :   35.53
-p-value of test                       :    0.44
+ChiSquare statistic                   :   27.51
+p-value of test                       :    0.81
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          :   25
-ChiSquare statistic                   :   39.49
-p-value of test                       :    0.03
+ChiSquare statistic                   :   28.13
+p-value of test                       :    0.30
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :   24
-ChiSquare statistic                   :   23.59
-p-value of test                       :    0.49
+ChiSquare statistic                   :   20.20
+p-value of test                       :    0.69
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :   17
-ChiSquare statistic                   :   30.63
-p-value of test                       :    0.02
+ChiSquare statistic                   :   19.93
+p-value of test                       :    0.28
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:27.50
+CPU time used                    :  00:00:15.96
 
 Generator state:
 
@@ -2603,7 +2604,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2618,44 +2619,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :   36
-ChiSquare statistic                   :   51.46
-p-value of test                       :    0.05
+ChiSquare statistic                   :   32.07
+p-value of test                       :    0.66
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :   35
-ChiSquare statistic                   :   55.95
-p-value of test                       :    0.01
+ChiSquare statistic                   :   47.34
+p-value of test                       :    0.08
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          :   25
-ChiSquare statistic                   :   31.49
-p-value of test                       :    0.17
+ChiSquare statistic                   :   34.93
+p-value of test                       :    0.09
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :   24
-ChiSquare statistic                   :   30.44
-p-value of test                       :    0.17
+ChiSquare statistic                   :   18.79
+p-value of test                       :    0.76
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :   17
-ChiSquare statistic                   :   20.13
-p-value of test                       :    0.27
+ChiSquare statistic                   :   12.45
+p-value of test                       :    0.77
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:27.60
+CPU time used                    :  00:00:16.25
 
 Generator state:
 
@@ -2663,7 +2664,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2678,44 +2679,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :  146
-ChiSquare statistic                   :  164.49
-p-value of test                       :    0.14
+ChiSquare statistic                   :  143.55
+p-value of test                       :    0.54
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :  146
-ChiSquare statistic                   :  142.05
-p-value of test                       :    0.58
+ChiSquare statistic                   :  128.40
+p-value of test                       :    0.85
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          :  500
-ChiSquare statistic                   :  511.60
-p-value of test                       :    0.35
+ChiSquare statistic                   :  522.09
+p-value of test                       :    0.24
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :  136
-ChiSquare statistic                   :  114.95
-p-value of test                       :    0.90
+ChiSquare statistic                   :  118.82
+p-value of test                       :    0.85
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :   74
-ChiSquare statistic                   :   83.69
-p-value of test                       :    0.21
+ChiSquare statistic                   :   84.19
+p-value of test                       :    0.20
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:31.03
+CPU time used                    :  00:00:16.51
 
 Generator state:
 
@@ -2723,7 +2724,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2738,44 +2739,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :  146
-ChiSquare statistic                   :  154.26
-p-value of test                       :    0.30
+ChiSquare statistic                   :  153.70
+p-value of test                       :    0.31
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :  146
-ChiSquare statistic                   :  147.01
-p-value of test                       :    0.46
+ChiSquare statistic                   :  163.70
+p-value of test                       :    0.15
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          :  500
-ChiSquare statistic                   :  504.03
-p-value of test                       :    0.44
+ChiSquare statistic                   :  444.23
+p-value of test                       :    0.97
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :  136
-ChiSquare statistic                   :  145.99
-p-value of test                       :    0.26
+ChiSquare statistic                   :  144.22
+p-value of test                       :    0.30
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :   74
-ChiSquare statistic                   :   54.70
-p-value of test                       :    0.95
+ChiSquare statistic                   :   89.59
+p-value of test                       :    0.10
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:32.09
+CPU time used                    :  00:00:16.67
 
 Generator state:
 
@@ -2783,7 +2784,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2798,44 +2799,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :  384
-ChiSquare statistic                   :  427.23
-p-value of test                       :    0.06
+ChiSquare statistic                   :  372.80
+p-value of test                       :    0.65
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :  384
-ChiSquare statistic                   :  380.25
-p-value of test                       :    0.54
+ChiSquare statistic                   :  449.62
+p-value of test                       :    0.01
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          : 5000
-ChiSquare statistic                   : 4930.95
-p-value of test                       :    0.75
+ChiSquare statistic                   : 5104.30
+p-value of test                       :    0.15
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :  378
-ChiSquare statistic                   :  350.59
-p-value of test                       :    0.84
+ChiSquare statistic                   :  391.51
+p-value of test                       :    0.31
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :  200
-ChiSquare statistic                   :  202.53
-p-value of test                       :    0.44
+ChiSquare statistic                   :  192.86
+p-value of test                       :    0.63
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:25.27
+CPU time used                    :  00:00:12.71
 
 Generator state:
 
@@ -2843,7 +2844,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2858,44 +2859,44 @@ swalk_RandomWalk1 test:
 Test on the values of the Statistic H
 
 Number of degrees of freedom          :  384
-ChiSquare statistic                   :  369.77
-p-value of test                       :    0.69
+ChiSquare statistic                   :  349.61
+p-value of test                       :    0.90
 
 
 -----------------------------------------------
 Test on the values of the Statistic M
 
 Number of degrees of freedom          :  384
-ChiSquare statistic                   :  393.70
-p-value of test                       :    0.36
+ChiSquare statistic                   :  392.20
+p-value of test                       :    0.38
 
 
 -----------------------------------------------
 Test on the values of the Statistic J
 
 Number of degrees of freedom          : 5000
-ChiSquare statistic                   : 5122.11
-p-value of test                       :    0.11
+ChiSquare statistic                   : 5097.08
+p-value of test                       :    0.17
 
 
 -----------------------------------------------
 Test on the values of the Statistic R
 
 Number of degrees of freedom          :  378
-ChiSquare statistic                   :  368.06
-p-value of test                       :    0.63
+ChiSquare statistic                   :  353.42
+p-value of test                       :    0.81
 
 
 -----------------------------------------------
 Test on the values of the Statistic C
 
 Number of degrees of freedom          :  200
-ChiSquare statistic                   :  204.05
-p-value of test                       :    0.41
+ChiSquare statistic                   :  171.15
+p-value of test                       :    0.93
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:25.60
+CPU time used                    :  00:00:13.03
 
 Generator state:
 
@@ -2903,7 +2904,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2916,18 +2917,18 @@ scomp_LinearComp test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   12
-Chi2 statistic for size of jumps      :    7.61
-p-value of test                       :    0.81
+Chi2 statistic for size of jumps      :   13.09
+p-value of test                       :    0.36
 
 
 -----------------------------------------------
-Normal statistic for number of jumps  :   -1.13
-p-value of test                       :    0.87
+Normal statistic for number of jumps  :    0.79
+p-value of test                       :    0.21
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:36.35
+CPU time used                    :  00:01:14.71
 
 Generator state:
 
@@ -2935,7 +2936,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2948,18 +2949,18 @@ scomp_LinearComp test:
 
 -----------------------------------------------
 Number of degrees of freedom          :   12
-Chi2 statistic for size of jumps      :   12.37
-p-value of test                       :    0.42
+Chi2 statistic for size of jumps      :   15.57
+p-value of test                       :    0.21
 
 
 -----------------------------------------------
-Normal statistic for number of jumps  :   -0.14
-p-value of test                       :    0.56
+Normal statistic for number of jumps  :   -1.19
+p-value of test                       :    0.88
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:36.02
+CPU time used                    :  00:01:15.05
 
 Generator state:
 
@@ -2967,7 +2968,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -2979,24 +2980,24 @@ scomp_LempelZiv test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.20
-p-value of test                       :    0.38
+Kolmogorov-Smirnov+ statistic = D+    :    0.24
+p-value of test                       :    0.28
 
-Kolmogorov-Smirnov- statistic = D-    :    0.21
-p-value of test                       :    0.36
+Kolmogorov-Smirnov- statistic = D-    :   0.075
+p-value of test                       :    0.86
 
-Anderson-Darling statistic = A2       :    0.71
-p-value of test                       :    0.55
+Anderson-Darling statistic = A2       :    0.61
+p-value of test                       :    0.63
 
 Tests on the sum of all N observations
-Standardized normal statistic         :    0.11
-p-value of test                       :    0.45
+Standardized normal statistic         :   -0.80
+p-value of test                       :    0.79
 
-Sample variance                       :    0.40
-p-value of test                       :    0.94
+Sample variance                       :    0.91
+p-value of test                       :    0.51
 
 -----------------------------------------------
-CPU time used                    :  00:01:24.68
+CPU time used                    :  00:00:49.26
 
 Generator state:
 
@@ -3004,7 +3005,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3016,24 +3017,24 @@ scomp_LempelZiv test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.17
-p-value of test                       :    0.49
+Kolmogorov-Smirnov+ statistic = D+    :    0.21
+p-value of test                       :    0.35
 
-Kolmogorov-Smirnov- statistic = D-    :    0.14
-p-value of test                       :    0.62
+Kolmogorov-Smirnov- statistic = D-    :    0.12
+p-value of test                       :    0.70
 
-Anderson-Darling statistic = A2       :    0.67
-p-value of test                       :    0.58
+Anderson-Darling statistic = A2       :    0.61
+p-value of test                       :    0.63
 
 Tests on the sum of all N observations
-Standardized normal statistic         :   -0.82
-p-value of test                       :    0.79
+Standardized normal statistic         :   -0.34
+p-value of test                       :    0.63
 
-Sample variance                       :    1.30
-p-value of test                       :    0.23
+Sample variance                       :    0.40
+p-value of test                       :    0.93
 
 -----------------------------------------------
-CPU time used                    :  00:01:24.90
+CPU time used                    :  00:00:53.40
 
 Generator state:
 
@@ -3041,7 +3042,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3053,17 +3054,17 @@ sspectral_Fourier3 test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    : 8.06e-3
-p-value of test                       :    0.58
+Kolmogorov-Smirnov+ statistic = D+    :   0.016
+p-value of test                       :    0.11
 
-Kolmogorov-Smirnov- statistic = D-    :   0.011
-p-value of test                       :    0.39
+Kolmogorov-Smirnov- statistic = D-    : 6.51e-3
+p-value of test                       :    0.70
 
-Anderson-Darling statistic = A2       :    0.75
-p-value of test                       :    0.51
+Anderson-Darling statistic = A2       :    0.84
+p-value of test                       :    0.45
 
 -----------------------------------------------
-CPU time used                    :  00:00:29.23
+CPU time used                    :  00:00:20.63
 
 Generator state:
 
@@ -3071,7 +3072,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3083,17 +3084,17 @@ sspectral_Fourier3 test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    : 4.59e-3
-p-value of test                       :    0.84
+Kolmogorov-Smirnov+ statistic = D+    :   0.013
+p-value of test                       :    0.25
 
-Kolmogorov-Smirnov- statistic = D-    :   0.014
-p-value of test                       :    0.20
+Kolmogorov-Smirnov- statistic = D-    : 2.74e-3
+p-value of test                       :    0.94
 
-Anderson-Darling statistic = A2       :    0.54
-p-value of test                       :    0.71
+Anderson-Darling statistic = A2       :    0.60
+p-value of test                       :    0.64
 
 -----------------------------------------------
-CPU time used                    :  00:00:29.45
+CPU time used                    :  00:00:20.80
 
 Generator state:
 
@@ -3101,7 +3102,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3113,17 +3114,17 @@ sstring_LongestHeadRun test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    8
-Chi-square statistic                  :    4.88
-p-value of test                       :    0.77
+Chi-square statistic                  :    5.46
+p-value of test                       :    0.71
 
 -----------------------------------------------
-Global longest run of 1               :   30.00
-p-value of test                       :    0.90
+Global longest run of 1               :   36.00
+p-value of test                       :    0.07
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:01.90
+CPU time used                    :  00:00:45.31
 
 Generator state:
 
@@ -3131,7 +3132,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3143,8 +3144,8 @@ sstring_LongestHeadRun test:
 
 -----------------------------------------------
 Number of degrees of freedom          :    8
-Chi-square statistic                  :    6.91
-p-value of test                       :    0.55
+Chi-square statistic                  :    7.09
+p-value of test                       :    0.53
 
 -----------------------------------------------
 Global longest run of 1               :   33.00
@@ -3153,7 +3154,7 @@ p-value of test                       :    0.44
 
 
 -----------------------------------------------
-CPU time used                    :  00:01:02.07
+CPU time used                    :  00:00:46.02
 
 Generator state:
 
@@ -3161,7 +3162,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3173,22 +3174,22 @@ sstring_PeriodsInStrings test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.040
+Kolmogorov-Smirnov+ statistic = D+    :    0.14
+p-value of test                       :    0.62
+
+Kolmogorov-Smirnov- statistic = D-    :    0.15
+p-value of test                       :    0.59
+
+Anderson-Darling statistic = A2       :    0.29
 p-value of test                       :    0.94
-
-Kolmogorov-Smirnov- statistic = D-    :    0.39
-p-value of test                       :    0.04
-
-Anderson-Darling statistic = A2       :    2.19
-p-value of test                       :    0.07
 
 Test on the sum of all N observations
 Number of degrees of freedom          :  200
-Chi-square statistic                  :  237.58
-p-value of test                       :    0.04
+Chi-square statistic                  :  197.64
+p-value of test                       :    0.53
 
 -----------------------------------------------
-CPU time used                    :  00:01:38.76
+CPU time used                    :  00:01:02.81
 
 Generator state:
 
@@ -3196,7 +3197,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3208,22 +3209,22 @@ sstring_PeriodsInStrings test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.35
-p-value of test                       :    0.07
+Kolmogorov-Smirnov+ statistic = D+    :    0.32
+p-value of test                       :    0.10
 
-Kolmogorov-Smirnov- statistic = D-    :    0.20
-p-value of test                       :    0.39
+Kolmogorov-Smirnov- statistic = D-    :   0.088
+p-value of test                       :    0.81
 
-Anderson-Darling statistic = A2       :    1.31
-p-value of test                       :    0.23
+Anderson-Darling statistic = A2       :    2.32
+p-value of test                       :    0.06
 
 Test on the sum of all N observations
 Number of degrees of freedom          :  200
-Chi-square statistic                  :  194.51
-p-value of test                       :    0.60
+Chi-square statistic                  :  162.68
+p-value of test                       :    0.98
 
 -----------------------------------------------
-CPU time used                    :  00:01:42.01
+CPU time used                    :  00:01:03.60
 
 Generator state:
 
@@ -3231,7 +3232,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3243,22 +3244,22 @@ sstring_HammingWeight2 test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.23
-p-value of test                       :    0.30
+Kolmogorov-Smirnov+ statistic = D+    :    0.17
+p-value of test                       :    0.52
 
-Kolmogorov-Smirnov- statistic = D-    :    0.24
-p-value of test                       :    0.28
+Kolmogorov-Smirnov- statistic = D-    :   0.062
+p-value of test                       :    0.89
 
-Anderson-Darling statistic = A2       :    0.91
-p-value of test                       :    0.41
+Anderson-Darling statistic = A2       :    0.34
+p-value of test                       :    0.90
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 10000
-Chi-square statistic                  :10063.58
-p-value of test                       :    0.33
+Chi-square statistic                  : 9923.02
+p-value of test                       :    0.71
 
 -----------------------------------------------
-CPU time used                    :  00:00:33.62
+CPU time used                    :  00:00:23.19
 
 Generator state:
 
@@ -3266,7 +3267,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3278,22 +3279,22 @@ sstring_HammingWeight2 test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.42
-p-value of test                       :    0.02
+Kolmogorov-Smirnov+ statistic = D+    :    0.35
+p-value of test                       :    0.06
 
-Kolmogorov-Smirnov- statistic = D-    :   0.085
-p-value of test                       :    0.82
+Kolmogorov-Smirnov- statistic = D-    :    0.14
+p-value of test                       :    0.63
 
-Anderson-Darling statistic = A2       :    2.90
-p-value of test                       :    0.03
+Anderson-Darling statistic = A2       :    1.29
+p-value of test                       :    0.23
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 10000
-Chi-square statistic                  : 9738.30
-p-value of test                       :    0.97
+Chi-square statistic                  : 9888.25
+p-value of test                       :    0.78
 
 -----------------------------------------------
-CPU time used                    :  00:00:35.95
+CPU time used                    :  00:00:25.32
 
 Generator state:
 
@@ -3301,7 +3302,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3313,11 +3314,11 @@ sstring_HammingCorr test:
 
 
 -----------------------------------------------
-Normal statistic                      :   -1.38
-p-value of test                       :    0.92
+Normal statistic                      :    1.99
+p-value of test                       :    0.02
 
 -----------------------------------------------
-CPU time used                    :  00:00:43.26
+CPU time used                    :  00:00:29.90
 
 Generator state:
 
@@ -3325,7 +3326,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3337,11 +3338,11 @@ sstring_HammingCorr test:
 
 
 -----------------------------------------------
-Normal statistic                      :   -0.34
+Normal statistic                      :   -0.33
 p-value of test                       :    0.63
 
 -----------------------------------------------
-CPU time used                    :  00:00:42.31
+CPU time used                    :  00:00:29.48
 
 Generator state:
 
@@ -3349,7 +3350,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3361,11 +3362,11 @@ sstring_HammingCorr test:
 
 
 -----------------------------------------------
-Normal statistic                      :   -2.18
-p-value of test                       :    0.99
+Normal statistic                      :    0.59
+p-value of test                       :    0.28
 
 -----------------------------------------------
-CPU time used                    :  00:02:48.27
+CPU time used                    :  00:02:01.01
 
 Generator state:
 
@@ -3373,7 +3374,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3387,22 +3388,22 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :   0.013
-p-value of test                       :    0.98
+Kolmogorov-Smirnov+ statistic = D+    :    0.29
+p-value of test                       :    0.15
 
-Kolmogorov-Smirnov- statistic = D-    :    0.35
-p-value of test                       :    0.07
+Kolmogorov-Smirnov- statistic = D-    :   0.089
+p-value of test                       :    0.81
 
-Anderson-Darling statistic = A2       :    3.94
-p-value of test                       :  9.7e-3
+Anderson-Darling statistic = A2       :    1.02
+p-value of test                       :    0.34
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 4890
-Chi-square statistic                  : 5166.31
-p-value of test                       :  3.0e-3
+Chi-square statistic                  : 4813.10
+p-value of test                       :    0.78
 
 -----------------------------------------------
-CPU time used                    :  00:01:09.63
+CPU time used                    :  00:00:48.11
 
 Generator state:
 
@@ -3410,7 +3411,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3424,22 +3425,22 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.10
-p-value of test                       :    0.75
+Kolmogorov-Smirnov+ statistic = D+    :    0.17
+p-value of test                       :    0.50
 
-Kolmogorov-Smirnov- statistic = D-    :    0.33
-p-value of test                       :    0.09
+Kolmogorov-Smirnov- statistic = D-    :    0.22
+p-value of test                       :    0.33
 
-Anderson-Darling statistic = A2       :    1.62
-p-value of test                       :    0.15
+Anderson-Darling statistic = A2       :    0.52
+p-value of test                       :    0.73
 
 Test on the sum of all N observations
 Number of degrees of freedom          : 4890
-Chi-square statistic                  : 5038.15
-p-value of test                       :    0.07
+Chi-square statistic                  : 4921.98
+p-value of test                       :    0.37
 
 -----------------------------------------------
-CPU time used                    :  00:01:14.47
+CPU time used                    :  00:00:50.17
 
 Generator state:
 
@@ -3447,7 +3448,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3461,11 +3462,11 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 Number of degrees of freedom          : 4117
-Chi-square statistic                  : 4122.11
-p-value of test                       :    0.47
+Chi-square statistic                  : 4130.82
+p-value of test                       :    0.44
 
 -----------------------------------------------
-CPU time used                    :  00:00:50.45
+CPU time used                    :  00:00:35.21
 
 Generator state:
 
@@ -3473,7 +3474,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3487,11 +3488,11 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 Number of degrees of freedom          : 4117
-Chi-square statistic                  : 4054.51
-p-value of test                       :    0.75
+Chi-square statistic                  : 4250.38
+p-value of test                       :    0.07
 
 -----------------------------------------------
-CPU time used                    :  00:00:54.77
+CPU time used                    :  00:00:35.65
 
 Generator state:
 
@@ -3499,7 +3500,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3513,11 +3514,11 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 Number of degrees of freedom          : 11825
-Chi-square statistic                  :11914.48
-p-value of test                       :    0.28
+Chi-square statistic                  :11623.62
+p-value of test                       :    0.91
 
 -----------------------------------------------
-CPU time used                    :  00:00:55.96
+CPU time used                    :  00:00:38.93
 
 Generator state:
 
@@ -3525,7 +3526,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3539,11 +3540,11 @@ sstring_HammingIndep test:
 Counters with expected numbers >= 10
 -----------------------------------------------
 Number of degrees of freedom          : 11825
-Chi-square statistic                  :12111.21
-p-value of test                       :    0.03
+Chi-square statistic                  :11748.83
+p-value of test                       :    0.69
 
 -----------------------------------------------
-CPU time used                    :  00:01:01.30
+CPU time used                    :  00:00:40.35
 
 Generator state:
 
@@ -3551,7 +3552,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3565,20 +3566,20 @@ sstring_Run test:
 Total number of 1 runs:  2000000000
 
 Number of degrees of freedom          :   54
-Chi2 statistic for number of runs     :   50.25
-p-value of test                       :    0.62
+Chi2 statistic for number of runs     :   44.45
+p-value of test                       :    0.82
 
 
 -----------------------------------------------
-Total number of bits:  8000023677
+Total number of bits:  8000106708
 
-Normal statistic for number of bits   :    0.19
-p-value of test                       :    0.43
+Normal statistic for number of bits   :    0.84
+p-value of test                       :    0.20
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:51.95
+CPU time used                    :  00:00:33.85
 
 Generator state:
 
@@ -3586,7 +3587,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3600,20 +3601,20 @@ sstring_Run test:
 Total number of 1 runs:  2000000000
 
 Number of degrees of freedom          :   54
-Chi2 statistic for number of runs     :   42.76
-p-value of test                       :    0.86
+Chi2 statistic for number of runs     :   61.10
+p-value of test                       :    0.24
 
 
 -----------------------------------------------
-Total number of bits:  8000031177
+Total number of bits:  7999969689
 
-Normal statistic for number of bits   :    0.25
-p-value of test                       :    0.40
+Normal statistic for number of bits   :   -0.24
+p-value of test                       :    0.59
 
 
 
 -----------------------------------------------
-CPU time used                    :  00:00:49.95
+CPU time used                    :  00:00:35.07
 
 Generator state:
 
@@ -3621,7 +3622,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3633,24 +3634,24 @@ sstring_AutoCor test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.18
-p-value of test                       :    0.45
+Kolmogorov-Smirnov+ statistic = D+    :    0.26
+p-value of test                       :    0.22
 
-Kolmogorov-Smirnov- statistic = D-    :    0.24
-p-value of test                       :    0.28
+Kolmogorov-Smirnov- statistic = D-    :    0.19
+p-value of test                       :    0.42
 
-Anderson-Darling statistic = A2       :    0.62
-p-value of test                       :    0.63
+Anderson-Darling statistic = A2       :    0.86
+p-value of test                       :    0.44
 
 Tests on the sum of all N observations
-Standardized normal statistic         :    0.37
-p-value of test                       :    0.35
+Standardized normal statistic         :   -0.43
+p-value of test                       :    0.67
 
-Sample variance                       :    1.41
-p-value of test                       :    0.18
+Sample variance                       :    0.31
+p-value of test                       :    0.97
 
 -----------------------------------------------
-CPU time used                    :  00:01:47.67
+CPU time used                    :  00:00:44.81
 
 Generator state:
 
@@ -3658,7 +3659,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3670,24 +3671,24 @@ sstring_AutoCor test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.21
-p-value of test                       :    0.37
+Kolmogorov-Smirnov+ statistic = D+    :    0.17
+p-value of test                       :    0.49
 
-Kolmogorov-Smirnov- statistic = D-    :    0.22
-p-value of test                       :    0.32
+Kolmogorov-Smirnov- statistic = D-    :    0.17
+p-value of test                       :    0.51
 
-Anderson-Darling statistic = A2       :    0.93
-p-value of test                       :    0.39
+Anderson-Darling statistic = A2       :    0.46
+p-value of test                       :    0.78
 
 Tests on the sum of all N observations
-Standardized normal statistic         :    0.39
-p-value of test                       :    0.35
+Standardized normal statistic         :    0.19
+p-value of test                       :    0.42
 
-Sample variance                       :    0.68
-p-value of test                       :    0.73
+Sample variance                       :    0.50
+p-value of test                       :    0.88
 
 -----------------------------------------------
-CPU time used                    :  00:01:35.45
+CPU time used                    :  00:00:35.14
 
 Generator state:
 
@@ -3695,7 +3696,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3707,24 +3708,24 @@ sstring_AutoCor test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.15
-p-value of test                       :    0.60
+Kolmogorov-Smirnov+ statistic = D+    :    0.19
+p-value of test                       :    0.43
 
-Kolmogorov-Smirnov- statistic = D-    :   0.068
-p-value of test                       :    0.88
+Kolmogorov-Smirnov- statistic = D-    :    0.13
+p-value of test                       :    0.64
 
 Anderson-Darling statistic = A2       :    0.41
-p-value of test                       :    0.83
+p-value of test                       :    0.84
 
 Tests on the sum of all N observations
-Standardized normal statistic         :   -0.70
-p-value of test                       :    0.76
+Standardized normal statistic         :    0.12
+p-value of test                       :    0.45
 
-Sample variance                       :    1.46
-p-value of test                       :    0.16
+Sample variance                       :    0.96
+p-value of test                       :    0.47
 
 -----------------------------------------------
-CPU time used                    :  00:01:47.29
+CPU time used                    :  00:00:43.21
 
 Generator state:
 
@@ -3732,7 +3733,7 @@ Generator state:
 
 
 ***********************************************************
-HOST = shokaku, Linux
+HOST = zuikaku, Linux
 
 M=19 seed0=13
 
@@ -3744,24 +3745,24 @@ sstring_AutoCor test:
 
 -----------------------------------------------
 
-Kolmogorov-Smirnov+ statistic = D+    :    0.19
-p-value of test                       :    0.42
-
-Kolmogorov-Smirnov- statistic = D-    :    0.14
-p-value of test                       :    0.63
-
-Anderson-Darling statistic = A2       :    0.42
-p-value of test                       :    0.82
-
-Tests on the sum of all N observations
-Standardized normal statistic         :    0.34
-p-value of test                       :    0.37
-
-Sample variance                       :    0.77
+Kolmogorov-Smirnov+ statistic = D+    :    0.13
 p-value of test                       :    0.65
 
+Kolmogorov-Smirnov- statistic = D-    :    0.23
+p-value of test                       :    0.30
+
+Anderson-Darling statistic = A2       :    0.63
+p-value of test                       :    0.61
+
+Tests on the sum of all N observations
+Standardized normal statistic         :    0.36
+p-value of test                       :    0.36
+
+Sample variance                       :    1.63
+p-value of test                       :    0.10
+
 -----------------------------------------------
-CPU time used                    :  00:01:35.63
+CPU time used                    :  00:00:33.55
 
 Generator state:
 
@@ -3774,7 +3775,7 @@ Generator state:
  Version:          TestU01 1.2.3
  Generator:        M=19 seed0=13
  Number of statistics:  160
- Total CPU time:   03:21:13.38
+ Total CPU time:   01:24:09.50
 
  All tests were passed
 
