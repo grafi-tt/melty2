@@ -129,7 +129,7 @@ simulate<<<blocks, threads>>>(key, out);
 
 If the counter is given by the index of a work item instead of the thread ID, e.g. `melty2::gpu::gen(key, (uint64_t)item << 32 | i)` for the `i`-th number of the work item `item`, the result doesn't depend on how the work items are assigned to threads.
 
-Alternatively, each thread can derive its own key from a seed containing the thread ID, e.g. `melty2::gpu::generator gen(seed, tid, 0, 0)`. This is useful when it is hard to assign counter ranges in advance, e.g. when the work is divided among threads irregularly, or the division changes during the program. In such cases, a seed containing the ID of a logical unit (such as a particle or a task) instead of the thread ID gives each unit its own stream regardless of the division, and the whole 64bit counter remains available for the numbers of the unit. The key derivation computes one ChaCha8 block (384 ARX operations) once per thread, which takes about as long as generating 10 numbers (9.4 on GeForce RTX 4070 Laptop GPU).
+Alternatively, each thread can derive its own key from a seed containing the thread ID, e.g. `melty2::gpu::generator gen(seed, tid, 0, 0)`. This is useful when it is hard to assign counter ranges in advance, e.g. when the work is divided among threads irregularly, or the division changes during the program. In such cases, a seed containing the ID of a logical unit (such as a particle or a task) instead of the thread ID gives each unit its own stream regardless of the division, and the whole 64bit counter remains available for the numbers of the unit. The key derivation computes one ChaCha8 block (384 ARX operations) once per thread, which takes about as long as generating 10 numbers (10.8 on GeForce RTX 4070 Laptop GPU).
 
 It provides the following functions and class in the namespace `melty2::gpu`, all of which are callable from both host and device code except `fill`.
 
@@ -228,22 +228,20 @@ key  2a333ca4 8f796a69 04a1065b 8458d96d 329e894d 9387f08e
 
 ### GPU
 
-The following results compare melty2 with Philox4x32-10 and Threefry4x32-20 on GeForce RTX 4070 Laptop GPU (Ada, sm_89), compiled by CUDA 12.9 with `CMAKE_BUILD_TYPE=Release` ([results](bench/bench_result); `bench_gpu 42`, starting from the counter 42, built with `MELTY2_GPU_BENCHMARK=CUDA`). As in the CPU benchmark, Philox and Threefry are implemented for the benchmark following their specifications, and verified by the known-answer test vectors of Random123. Each benchmark generates 2^28 numbers. melty2 fills device memory by `melty2::gpu::fill`, and the others by a kernel with the same launch configuration, which writes each 128bit block by one store. When generating numbers in a kernel, each of 2^20 threads xors the numbers for its own range of counters, and writes only the result to memory. Unlike the CPU benchmark, the time for one 32bit number per counter is measured directly by a kernel using only the first word of each block.
-
-These CUDA results are still those of the kernel of melty2 0.1 (19 steps, 34 instructions), which is slightly slower than that of melty2 0.2 (33 instructions; see the HIP results below).
+The following results compare melty2 with Philox4x32-10 and Threefry4x32-20 on GeForce RTX 4070 Laptop GPU (Ada, sm_89), compiled by CUDA 13.1 (driver 621.47 on WSL2) with `CMAKE_BUILD_TYPE=Release` and `CMAKE_CUDA_ARCHITECTURES=89` ([results](bench/bench_result); `bench_gpu 42`, starting from the counter 42, built with `MELTY2_GPU_BENCHMARK=CUDA`). As in the CPU benchmark, Philox and Threefry are implemented for the benchmark following their specifications, and verified by the known-answer test vectors of Random123. Each benchmark generates 2^28 numbers. melty2 fills device memory by `melty2::gpu::fill`, and the others by a kernel with the same launch configuration, which writes each 128bit block by one store. When generating numbers in a kernel, each of 2^20 threads xors the numbers for its own range of counters, and writes only the result to memory. Unlike the CPU benchmark, the time for one 32bit number per counter is measured directly by a kernel using only the first word of each block.
 
 ![GPU benchmark](bench/bench_result/cuda.png)
 
 | Benchmark | melty2 | Philox4x32-10 | Threefry4x32-20 |
 |---|---|---|---|
-| Fill device memory | 62.8 Gnum/s (251 GB/s) | 62.9 Gnum/s (251 GB/s) | 62.8 Gnum/s (251 GB/s) |
-| Generate in kernel, using all outputs | 174 Gnum/s | 468 Gnum/s | 189 Gnum/s |
-| Generate in kernel, one 32bit number per counter | 174 Gnum/s | 133 Gnum/s | 51.9 Gnum/s |
+| Fill device memory | 62.6 Gnum/s (250 GB/s) | 62.7 Gnum/s (251 GB/s) | 62.6 Gnum/s (250 GB/s) |
+| Generate in kernel, using all outputs | 200 Gnum/s | 467 Gnum/s | 192 Gnum/s |
+| Generate in kernel, one 32bit number per counter | 200 Gnum/s | 133 Gnum/s | 53.1 Gnum/s |
 
-* Filling memory is limited by the memory bandwidth for all of them (`memset` achieves 251 GB/s).
-* When all outputs are used, Philox is 2.7 times faster than melty2. The throughput roughly follows the number of instructions in the generated code: one 32bit number takes about 11.5 instructions for Philox, and about 36.5 and 35.5 for melty2 and Threefry respectively. On this GPU, 32bit multiplications run at a throughput comparable to additions, xors and rotations.
-* When only one 32bit number is needed for each counter (e.g. random access, or a single draw per particle), melty2 is 1.3 times faster than Philox and 3.4 times faster than Threefry, as the others compute most of a 128bit block for each number.
-* Deriving keys from seeds runs at 18.5 Gkey/s, i.e. a key takes as long as 9.4 numbers to generate, so it is negligible when a thread uses hundreds of numbers or more.
+* Filling memory is limited by the memory bandwidth for all of them (`memset` achieves 250 GB/s).
+* When all outputs are used, Philox is 2.3 times faster than melty2. The throughput roughly follows the number of instructions in the generated code: one 32bit number takes about 11.5 instructions for Philox, and about 33.5 and 34.5 for melty2 and Threefry respectively. On this GPU, 32bit multiplications run at a throughput comparable to additions, xors and rotations.
+* When only one 32bit number is needed for each counter (e.g. random access, or a single draw per particle), melty2 is 1.5 times faster than Philox and 3.8 times faster than Threefry, as the others compute most of a 128bit block for each number.
+* Deriving keys from seeds runs at 18.5 Gkey/s, i.e. a key takes as long as 10.8 numbers to generate, so it is negligible when a thread uses hundreds of numbers or more.
 
 The following results are on AMD Radeon RX 6800 (RDNA2, gfx1030) by the same benchmark, compiled by HIP 7.16 (Clang 23.1.4) with `CMAKE_BUILD_TYPE=Release` and `CMAKE_HIP_ARCHITECTURES=gfx1030` (`bench_gpu 42`, built with `MELTY2_GPU_BENCHMARK=HIP`).
 
