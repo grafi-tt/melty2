@@ -2,6 +2,7 @@
 // CPU implementation of metric::bias_per_key() in metric.h. The statistic is the same as the GPU
 // version, though the random counters differ, so the results agree only statistically.
 #include <array>
+#include <bit>
 #include <cstring>
 
 #include "metric.h"
@@ -41,7 +42,7 @@ void trace(const arx::Arx& a, int mlo, int mhi, const Key& k, const std::array<u
                 for (int l = 0; l < kLanes; ++l) x[l] -= y[l];
                 break;
             default:
-                for (int l = 0; l < kLanes; ++l) x[l] = arx::rotl(x[l] ^ y[l], o.r);
+                for (int l = 0; l < kLanes; ++l) x[l] = std::rotl(x[l] ^ y[l], o.r);
                 break;
         }
         if (i + 1 >= mlo) out[i + 1 - mlo] = x;
@@ -82,8 +83,8 @@ std::vector<double> bias_per_key(const arx::Arx& a, int mlo, int mhi, const std:
                     for (int l = 0; l < kLanes; ++l) {
                         const uint32_t ad = o1[m][l] - o0[m][l], xd = o1[m][l] ^ o0[m][l];
                         for (int w = 0; w < kWindows; ++w) {
-                            h[m][0][w][arx::rotl(ad, 4 * w) >> 24]++;
-                            h[m][1][w][arx::rotl(xd, 4 * w) >> 24]++;
+                            h[m][0][w][std::rotl(ad, 4 * w) >> 24]++;
+                            h[m][1][w][std::rotl(xd, 4 * w) >> 24]++;
                         }
                     }
             }

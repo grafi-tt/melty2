@@ -11,6 +11,7 @@
 #pragma once
 
 #include <algorithm>
+#include <bit>
 #include <cstdlib>
 #include <format>
 #include <iterator>
@@ -94,7 +95,7 @@ inline void apply(arx::Key& k, std::string_view spec) {
                     break;
                 case 'r':
                     if (r < 0 || r > 31) bad("invalid rotation in the key modification spec");
-                    ki = arx::rotl(k[word(j)], static_cast<int>(r));
+                    ki = std::rotl(k[word(j)], static_cast<int>(r));
                     break;
                 default:
                     bad(std::format("invalid key modification '{}'", c));

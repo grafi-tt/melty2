@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The parts of metric.h shared by the CPU and the GPU metric.
 #include <algorithm>
+#include <bit>
 
 #include "metric.h"
 
@@ -20,7 +21,7 @@ std::vector<Key> random_keys(int nk, uint64_t seed, int weak_words) {
             do j = next() % ww;
             while (j == i);
             const int r = static_cast<int>(1 + next() % 31);
-            k[i] = arx::rotl(k[j], r);
+            k[i] = std::rotl(k[j], r);
         }
     }
     return keys;

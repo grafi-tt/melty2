@@ -9,6 +9,7 @@
 #pragma once
 
 #include <array>
+#include <bit>
 #include <cctype>
 #include <cstdint>
 #include <cstdlib>
@@ -40,10 +41,6 @@ struct Op {
 
 using Arx = std::vector<Op>;
 
-constexpr uint32_t rotl(uint32_t x, int r) {
-    return r ? (x << r | x >> (32 - r)) : x;
-}
-
 // output of the prefix of m ops for the key k and the counter ctr
 inline uint32_t eval(const Arx& a, int m, const Key& k, uint64_t ctr) {
     const uint32_t lo = static_cast<uint32_t>(ctr), hi = static_cast<uint32_t>(ctr >> 32);
@@ -64,7 +61,7 @@ inline uint32_t eval(const Arx& a, int m, const Key& k, uint64_t ctr) {
                 v[d] -= s;
                 break;
             default:
-                v[d] = rotl(v[d] ^ s, o.r);
+                v[d] = std::rotl(v[d] ^ s, o.r);
                 break;
         }
     }

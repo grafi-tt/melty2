@@ -27,6 +27,7 @@
 //   --verbose          a line per key and delta
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cmath>
 #include <csignal>
 #include <format>
@@ -91,7 +92,7 @@ void state(const arx::Arx& a, int m, const arx::Key& k, uint64_t ctr, uint32_t (
                 v[o.d] -= s;
                 break;
             default:
-                v[o.d] = arx::rotl(v[o.d] ^ s, o.r);
+                v[o.d] = std::rotl(v[o.d] ^ s, o.r);
                 break;
         }
     }
